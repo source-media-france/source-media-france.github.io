@@ -4,6 +4,7 @@ import os, sys, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svg import *
 from liens import L, F   # liens et chiffres vérifiés, remplis à part
+from legendes import LEG  # textes publiés sous les vidéos
 
 SITE = os.getcwd()
 EXPL = {
@@ -17,6 +18,9 @@ EXPL = {
  "tribunaux-specialises.html": "En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves.",
  "loyer-et-violences.html": "Ce qu'une étude sur San Francisco a trouvé : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences.",
  "migrant-ou-refugie.html": "Pourquoi « migrant » est un mot large et « réfugié » un statut précis, défini par la Convention de Genève de 1951.",
+ "un-million-un-milliard.html": "Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, puis les 54 milliards du budget 2027 ramenés à chaque habitant.",
+ "ce-graphique-dit-il-la-verite.html": "Avant de croire un graphique, deux questions : d'où part l'échelle, et quelle durée il montre. Avec le chômage, sur un an puis sur dix ans.",
+ "corruption-c-est-quoi.html": "Ce que les chercheurs appellent corruption, et ses trois formes dans une démocratie : la grande corruption, la corruption bureaucratique et la corruption législative.",
 }
 GRIS_C = ' class="gris"'
 MONO_C = ' class="mono"'
@@ -45,6 +49,9 @@ def verif(cle):
 
 def page(fname, titre, desc, sur, accroche, statut, fiche, explication, montre, sources, donnees, relecture):
     sections = []
+    if fname in LEG:
+        fiche = [r for r in fiche if r[0] != "Légende publiée"]
+        fiche.append(("Texte publié avec la vidéo", '<span class="gris">' + "<br>".join(esc(l) for l in LEG[fname]) + '</span>'))
     sections.append(("En une phrase", '<table class="fiche">\n' + "\n".join(f'    <tr><th>{k}</th><td>{v}</td></tr>' for k, v in fiche) + '\n  </table>'))
     sections.append(("L'explication, en images", explication))
     t_m, oui, non, lab_oui, lab_non = montre
@@ -118,12 +125,12 @@ etapes = svg("p1", "Trois étapes : un chiffre ou une actu, on lit la recherche,
 
 page("presentation-du-media.html", "Présentation du média",
      "Qu'est-ce que SOURCE ? Des chercheurs qui vont chercher la source de ce qu'on entend partout : un chiffre ou une actu, ce que la recherche en dit, une minute pour le raconter, la source à l'écran.",
-     "Le média · à paraître le mardi 1<sup>er</sup> décembre",
-     "« Les immigrés coûtent des milliards à l'État. » « Réduire les classes, ça ne change rien. » « Le chômage explose. » Ces phrases, vous les entendez partout. Mais qui est allé vérifier ?",
-     "à paraître le mardi 1<sup>er</sup> décembre 2026, 17 h",
+     "Le média · sortie le mardi 1<sup>er</sup> décembre",
+     "« Les immigrés coûtent des milliards à l'État. » « La dette est insoutenable. » « Le chômage explose. » Ces phrases-là, tu les as déjà entendues. Mais qui est allé les vérifier ?",
+     "sortie le mardi 1<sup>er</sup> décembre 2026, 17 h",
      [("La question", "Qu'est-ce que SOURCE ?, et comment ça marche ?"),
       ("La réponse", "Des chercheurs qui vont chercher la source de ce qu'on entend partout : un chiffre ou une actu, ce que la recherche en dit, et une minute pour le raconter, la source à l'écran."),
-      ("Résumé", "La vidéo s'ouvre sur trois phrases qu'on entend partout : « les immigrés coûtent des milliards à l'État », « réduire les classes, ça ne change rien », « le chômage explose ». Qui est allé vérifier ? Hanna se présente : doctorante en économie, elle travaille, avec d'autres chercheurs, toute l'année sur ces questions, mais dans les médias, ils n'ont pas la place de les expliquer. D'où SOURCE ? : on prend un chiffre ou une actualité, on va lire ce que la recherche en dit, et on le raconte en une minute, la source à l'écran. Le collectif est indépendant et bénévole : pas de financement, pas de parti. Il ne dit pas quoi penser : parfois c'est confirmé, parfois c'est démonté, et parfois, on ne sait pas. Elle termine en invitant chacun à proposer en commentaire un chiffre ou une actu qui l'intrigue."),
+      ("Résumé", "La vidéo s'ouvre sur trois phrases qu'on entend partout : « les immigrés coûtent des milliards à l'État », « la dette est insoutenable », « le chômage explose ». Qui est allé les vérifier ? Hanna se présente : doctorante en économie, elle travaille, avec d'autres chercheurs, toute l'année sur ces questions, mais dans les médias, ils n'ont pas forcément d'espace ni assez de temps pour les expliquer. D'où SOURCE ? : on prend un chiffre ou une actualité, on regarde ce que la recherche en dit, et on l'explique en moins d'une minute, avec toutes les sources à l'écran. Sur ce site, on retrouve les calculs, les données et les sources. Le collectif est indépendant et bénévole : pas de parti, pas de financement, et il ne dit pas quoi penser. Elle termine en invitant chacun à proposer en commentaire un chiffre ou une actu qui l'intrigue : plus d'une vidéo par semaine à partir de maintenant."),
       ("Avec", HB),
       ("La limite", "La vidéo ne répond à aucune des trois phrases : elle montre la démarche. Chacune a sa propre vidéo, ou sa série."),
       ("Thème", '<a href="le-media.html">Le média</a>'),
@@ -135,8 +142,8 @@ page("presentation-du-media.html", "Présentation du média",
   <div class="table-scroll"><table>
     <tr><th>La phrase</th><th>Ce qu'on va chercher</th><th>La vidéo qui y répond</th></tr>
     <tr><td><em>« Les immigrés coûtent des milliards à l'État. »</em></td><td>D'abord, de qui on parle : immigré, étranger, migrant, réfugié ne sont pas les mêmes personnes.</td><td><a href="immigration.html">la série Immigration</a>, de Marine de Talancé</td></tr>
-    <tr><td><em>« Réduire les classes, ça ne change rien. »</em></td><td>Ce qu'ont mesuré les expériences qui ont vraiment réduit les classes.</td><td><a href="taille-des-classes.html">Moins d'élèves par classe, ça marche ?</a></td></tr>
-    <tr><td><em>« Le chômage explose. »</em></td><td>D'où part l'échelle du graphique, et sur quelle durée on regarde.</td><td>Ce graphique dit-il la vérité ?, dans <a href="comprendre-les-chiffres.html">Comprendre les chiffres</a> (bientôt)</td></tr>
+    <tr><td><em>« La dette est insoutenable. »</em></td><td>D'abord, ce qu'est la dette publique, et pourquoi elle augmente.</td><td><a href="dette-publique.html">la série Dette publique</a>, de Marin Ferry</td></tr>
+    <tr><td><em>« Le chômage explose. »</em></td><td>D'où part l'échelle du graphique, et sur quelle durée on regarde.</td><td><a href="ce-graphique-dit-il-la-verite.html">Ce graphique dit-il la vérité ?</a></td></tr>
   </table></div>
 
   <figure class="figure">
@@ -180,9 +187,9 @@ venn = svg("i1", f"Deux cercles qui se chevauchent : les immigrés ({fi['immigre
 
 page("immigre-ou-etranger.html", "Immigré ou étranger : est-ce la même chose ?",
      "Immigré et étranger, ce n'est pas la même chose : un immigré est né étranger à l'étranger, un étranger n'a pas la nationalité française aujourd'hui. Résumé, explication en images et sources de la vidéo de Marine de Talancé.",
-     "Immigration · épisode 1 · à paraître le mardi 1<sup>er</sup> décembre",
+     "Immigration · épisode 1 · sortie le mardi 1<sup>er</sup> décembre",
      "Un immigré sur trois est français. Oui, français. Comment c'est possible ?",
-     "à paraître le mardi 1<sup>er</sup> décembre 2026 · carrousel le mercredi 2 décembre",
+     "sortie le mardi 1<sup>er</sup> décembre 2026 · carrousel le mercredi 2 décembre",
      [("La question", "Immigré et étranger, est-ce la même chose ?"),
       ("La réponse", "Non. Un immigré est né étranger, à l'étranger, et le reste toute sa vie. Un étranger est quelqu'un qui n'a pas la nationalité française aujourd'hui. On peut donc être immigré et français, ou étranger sans être immigré."),
       ("Résumé", f"En France, c'est l'Insee, l'institut national de la statistique, qui compte, et il compte avec des critères précis. Fatou est née au Sénégal de parents sénégalais et vient vivre à Lyon : elle est immigrée. Dix ans plus tard, elle devient française : elle cesse d'être étrangère, mais elle reste immigrée, car immigré, c'est pour la vie. Yanis, cinq ans, est né en France de parents marocains : il est étranger, mais pas immigré, puisqu'il est né en France. Au total, environ un immigré sur trois est français, comme Fatou, et {fi['etr_nes_france_phrase']} d'étrangers sont nés en France, comme Yanis. Selon le mot qu'on choisit, les chiffres et les personnes ne sont pas les mêmes."),
@@ -255,9 +262,9 @@ balance = svg("d2", "Les recettes publiques sont plus petites que les dépenses 
 
 page("dette-publique-c-est-quoi.html", "La dette publique, c'est quoi ?",
      "La dette publique, c'est l'argent que les administrations publiques empruntent quand leurs recettes ne couvrent pas leurs dépenses. Résumé, explication en images et sources de la vidéo de Marin Ferry.",
-     "Dette publique · épisode 1 · à paraître le mardi 1<sup>er</sup> décembre",
+     "Dette publique · épisode 1 · sortie le mardi 1<sup>er</sup> décembre",
      "Depuis plusieurs mois, on entend beaucoup parler de la dette publique française. Mais savez-vous vraiment ce que c'est ?",
-     "à paraître le mardi 1<sup>er</sup> décembre 2026 · carrousel le jeudi 3 décembre",
+     "sortie le mardi 1<sup>er</sup> décembre 2026 · carrousel le jeudi 3 décembre",
      [("La question", "La dette publique, c'est quoi ?"),
       ("La réponse", "L'argent que les administrations publiques empruntent quand leurs recettes ne couvrent pas leurs dépenses."),
       ("Résumé", "Une dette, c'est une somme d'argent empruntée, comme quand une personne ou une entreprise emprunte à sa banque. Pour la dette publique, ceux qui empruntent sont les administrations publiques : l'État et ses administrations centrales, les collectivités locales, et la sécurité sociale. La Banque de France et les entreprises publiques comme EDF n'en font pas partie. Ces administrations financent les services publics avec les impôts et les cotisations qu'elles collectent. Quand ces recettes ne suffisent pas à couvrir les dépenses, il manque de l'argent : c'est le déficit. Pour le combler, elles empruntent, auprès des banques ou sur les marchés financiers. Cet emprunt, qu'il faudra rembourser plus tard, c'est la dette publique."),
@@ -412,12 +419,12 @@ cp = barres_h("c2", "CP dans les écoles les plus défavorisées : 22 élèves p
 
 page("taille-des-classes.html", "Moins d'élèves par classe, ça marche ?",
      "Réduire la taille des classes aide les plus jeunes élèves ; au lycée, personne ne l'a mesuré. Résumé, graphiques et sources de la vidéo de Hanna Bony : Tennessee, et les CP dédoublés en France.",
-     "Éducation · à paraître le mardi 1<sup>er</sup> décembre",
+     "Éducation · sortie le mardi 1<sup>er</sup> décembre",
      "Au lycée général, en France, il y a en moyenne trente élèves par classe. En CP dans les quartiers les plus pauvres : treize. Est-ce que moins d'élèves, ça donne de meilleurs résultats ?",
-     "à paraître le mardi 1<sup>er</sup> décembre 2026 · carrousel le samedi 5 décembre",
+     "sortie le mardi 1<sup>er</sup> décembre 2026 · carrousel le samedi 5 décembre",
      [("La question", "Moins d'élèves par classe, est-ce que ça donne de meilleurs résultats ?"),
       ("La réponse", "Pour les plus jeunes, oui : deux expériences le montrent. Au lycée, personne ne l'a mesuré."),
-      ("Résumé", "À l'automne 2026, des lycéens bloquent leur lycée ; parmi leurs revendications, des classes trop chargées. Est-ce que moins d'élèves, ça donne de meilleurs résultats ? Ça a été testé. Au Tennessee, en 1985, 11 600 enfants de cinq à huit ans sont tirés au sort : une petite classe d'environ quinze élèves, ou une classe normale d'environ vingt-trois. Dès la première année, ceux des petites classes prennent de l'avance en lecture et en maths, cinq places de mieux sur un classement de cent, et encore plus chez les enfants des familles pauvres. À dix-huit ans, ils sont plus nombreux à passer l'examen d'entrée à l'université : 44 %, contre 40 %. La France l'a fait à partir de 2017 : dans les écoles les plus défavorisées, les CP puis les CE1 sont passés de vingt-deux à treize élèves. En fin de CE1, l'écart avec les autres écoles s'est réduit de 16 % en français et de 38 % en maths. Le ministère a suivi ces élèves jusqu'en sixième : en français, ce progrès a disparu ; en maths, il en reste parfois un peu. Conclusion : ça aide les plus jeunes, et surtout les plus défavorisés. Au lycée, personne n'a fait le test."),
+      ("Résumé", "En septembre 2026, des lycéens bloquent leur lycée ; parmi leurs revendications, des classes trop chargées. Est-ce que moins d'élèves, ça donne de meilleurs résultats ? Ça a été testé. Au Tennessee, en 1985, 11 600 enfants de cinq à huit ans sont tirés au sort : une petite classe d'environ quinze élèves, ou une classe normale d'environ vingt-trois. Dès la première année, ceux des petites classes prennent de l'avance en lecture et en maths, cinq places de mieux sur un classement de cent, et encore plus chez les enfants des familles pauvres. À dix-huit ans, ils sont plus nombreux à passer l'examen d'entrée à l'université : 44 %, contre 40 %. La France l'a fait à partir de 2017 : dans les écoles les plus défavorisées, les CP puis les CE1 sont passés de vingt-deux à treize élèves. En fin de CE1, l'écart avec les autres écoles s'est réduit de 16 % en français et de 38 % en maths. Le ministère a suivi ces élèves jusqu'en sixième : en français, ce progrès a disparu ; en maths, il en reste parfois un peu. Conclusion : ça aide les plus jeunes, et surtout les plus défavorisés. Au lycée, personne n'a fait le test."),
       ("Avec", HB),
       ("Source principale", f'<span class="crochet long">{a("krueger_whitmore", "Krueger et Whitmore, 2001, Economic Journal")}</span> <span class="crochet long">{a("depp_2026", "DEPP, Synthèse n° 8, 2026")}</span>'),
       ("La limite", "Les deux expériences portent sur l'école primaire. En France, l'effet est net en fin de CE1, puis s'estompe : à l'entrée en sixième, il a disparu en français et reste faible en maths. Pour une terminale à trente, la recherche ne sait pas encore répondre."),
@@ -669,8 +676,8 @@ SOURCES_LOYER = [
   f'<strong>Aizer A.</strong>, « The Gender Wage Gap and Domestic Violence », <em>American Economic Review</em>, vol. 100, n° 4, 2010 : les trois quarts des violences contre les femmes sont le fait d\'un partenaire. {a("aizer")}',
 ]
 DIFF_TRIB = """<div class="adecider">
-    <span class="etiquette">À AJUSTER DANS LE SCRIPT</span>
-    <p>Deux phrases du script viennent de la version de 2021 de l'étude, et l'article publié en 2024 les nuance. Le délai : « soixante et un pour cent » est le chiffre de 2021 ; l'article publié donne une baisse de 38 à 66 % selon le calcul. On peut dire « les affaires sont jugées beaucoup plus vite : jusqu'à deux mois de moins ». Les homicides : l'article publié ne trouve pas de résultat concluant, sans pouvoir exclure un effet ; « pas moins d'homicides » est plus affirmatif que l'étude. Cet encadré disparaîtra quand la vidéo sera tournée dans sa version corrigée.</p>
+    <span class="etiquette">PRÉCISIONS SUR LA VIDÉO</span>
+    <p>Deux phrases de la vidéo reprennent la première version de l'étude (2021), que l'article publié en 2024 nuance. « 61 % de délai en moins » : c'est le chiffre de 2021 ; l'article publié donne une baisse de 38 à 66 % selon le calcul, soit 40 à 69 jours de moins. « Pas moins d'homicides » : l'article publié ne trouve pas de résultat concluant sur les homicides, sans pouvoir exclure un effet. Le reste de la vidéo correspond à l'article publié.</p>
   </div>"""
 DIFF_LOYER = """<div class="adecider">
     <span class="etiquette">À AJUSTER DANS LE SCRIPT</span>
@@ -700,7 +707,7 @@ page("violences-conjugales-285000.html", "285 000 victimes : les violences augme
      "En 2025, 285 000 victimes de violences conjugales ont été enregistrées par la police et la gendarmerie, 5 % de plus qu'en 2024. Ce chiffre compte ce que la police voit, pas tout ce qui se passe. Résumé, graphiques et sources de la vidéo de Hanna Bony.",
      "Violences sexistes et sexuelles · bientôt",
      "",
-     "bientôt · script relu et validé par Daniel Pérez-Parra",
+     "bientôt · vidéo tournée et montée · script relu et validé par Daniel Pérez-Parra",
      [("La question", "285 000 victimes de violences conjugales enregistrées en 2025, 5 % de plus en un an : est-ce qu'il y a plus de violences ?"),
       ("La réponse", "Ce chiffre ne permet pas de le dire. Il compte les victimes que la police et la gendarmerie ont enregistrées, pas toutes les victimes : la plupart ne portent jamais plainte."),
       ("Résumé", "Le ministère de l'Intérieur a publié en novembre 2026 le nombre de victimes de violences conjugales enregistrées par la police et la gendarmerie en 2025 : 285 000, 5 % de plus qu'en 2024. Plus de huit sur dix sont des femmes, et le chiffre monte de près de 10 % par an depuis 2016. Mais il ne compte que ce que la police voit. Quand le ministère interroge directement la population, seules 13 % des victimes disent avoir porté plainte. Et parmi les victimes enregistrées en 2025, près d'une sur trois signale des violences subies avant 2025 : elle vient seulement de les dire à la police. Quand le chiffre monte, il y a donc deux explications possibles : plus de violences, ou plus de victimes qui parlent. Ce chiffre seul ne peut pas trancher. La vidéo se termine par le 3919."),
@@ -776,7 +783,7 @@ page("tribunaux-specialises.html", "Tribunaux spécialisés : ce que l'Espagne a
      "La loi intégrale crée un tribunal des violences sexuelles et intrafamiliales. En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves. Résumé, schémas et sources de la vidéo de Hanna Bony.",
      "Violences sexistes et sexuelles · bientôt",
      "",
-     "bientôt · script relu et validé par Daniel Pérez-Parra",
+     "bientôt · vidéo tournée et montée · script relu et validé par Daniel Pérez-Parra",
      [("La question", "La loi intégrale crée un tribunal spécialisé pour les violences sexuelles et intrafamiliales. L'Espagne en a depuis vingt ans : qu'est-ce que ça a changé ?"),
       ("La réponse", "Plus de plaintes, jugées plus vite. Pas plus de protection, du moins en Espagne."),
       ("Résumé", "La loi intégrale, adoptée par l'Assemblée nationale le 13 octobre 2026 et en cours d'examen au Sénat, crée un tribunal des violences sexuelles et intrafamiliales. L'Espagne a des tribunaux spécialisés depuis vingt ans, ouverts petit à petit, district par district. Des économistes ont comparé les districts qui en avaient un à ceux qui n'en avaient pas encore. Là où le tribunal ouvre, les plaintes augmentent de 28 %, sans que la justice en abandonne davantage : ce ne sont pas de fausses plaintes. Les affaires sont aussi jugées beaucoup plus vite : de 38 à 66 % de délai en moins selon l'article publié. Mais sur la protection des victimes, l'étude ne voit pas de changement : pas plus d'ordonnances de protection, pas moins de violences graves, et pas d'effet net sur les homicides. La vidéo se termine par le 3919."),
@@ -833,7 +840,7 @@ page("loyer-et-violences.html", "Le loyer protège-t-il des violences conjugales
      "À San Francisco, l'encadrement des loyers de 1994 a été suivi d'une baisse d'environ 10 % des hospitalisations de femmes après une agression : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences. Résumé, graphiques et sources de la vidéo de Hanna Bony.",
      "Violences sexistes et sexuelles · bientôt",
      "",
-     "bientôt · script relu et validé par Daniel Pérez-Parra",
+     "bientôt · script relu et validé par Daniel Pérez-Parra · pas encore tournée",
      [("La question", "Est-ce qu'un loyer moins cher peut faire reculer les violences conjugales ?"),
       ("La réponse", "À San Francisco, oui : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences. C'est une seule ville, et une seule étude."),
       ("Résumé", "En 1994, les habitants de San Francisco votent pour encadrer les loyers des petits immeubles anciens : le propriétaire ne peut plus augmenter le loyer comme il veut. Une étude publiée en 2026 compare les quartiers où beaucoup de logements sont concernés à ceux où il y en a peu, et compte les femmes hospitalisées après une agression. Dans les quartiers concernés, ce nombre baisse d'environ 10 % en moyenne ; chez les hommes, rien ne bouge. L'hôpital ne dit pas qui a frappé, mais pour les femmes, d'autres travaux montrent que la grande majorité des agressions sont le fait du conjoint. Protéger les victimes, c'est les aider à partir ; mais pas seulement. D'après l'étude, quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences. C'est une seule ville, et une seule étude : il reste du travail à faire. La vidéo se termine par le 3919."),
@@ -877,3 +884,223 @@ page("loyer-et-violences.html", "Le loyer protège-t-il des violences conjugales
        ["Part des violences contre les femmes commises par un partenaire", "3 sur 4", F_V["aizer"]],
      ]),
      rel_violences())
+
+# =====================================================================================
+# 11-13. Vidéos prêtes ajoutées le 1er décembre 2026 : million/milliard, graphique (Hanna), corruption 1 (Andrea)
+AR = '<span class="cartouche">Andrea Rouchon · Doctorant en économie · Université Gustave Eiffel</span>'
+def rel_simple(nom, chercheur="du chercheur"):
+    return [("Écriture du script", nom, "fait"), ("Tournage et montage", "comité", "fait"),
+            (f"Accord {chercheur} sur la version montée", nom, "fait")]
+PRETE = "bientôt · vidéo tournée et montée"
+
+# ---- 11. Un million, un milliard
+cote = 316  # un carré de 316 de côté a une surface environ mille fois celle d'un carré de 10
+carres = svg("mm1", "Un petit carré et un grand carré dont la surface est mille fois plus grande : un million à côté d'un milliard.", 640, 360,
+    f'<rect x="40" y="{20+cote-10}" width="10" height="10" fill="{ENCRE}"/>' +
+    texte(45, 20 + cote + 22, "un million", 14, gras=True) +
+    f'<rect x="290" y="20" width="{cote}" height="{cote}" fill="{JAUNE}" stroke="{ENCRE}" stroke-width="2"/>' +
+    texte(290 + cote / 2, 20 + cote / 2, "un milliard", 20, gras=True) +
+    texte(290 + cote / 2, 20 + cote / 2 + 24, "mille fois plus", 14) +
+    texte(150, 120, "même surface", 13, cls="gris") + texte(150, 138, "que mille petits carrés", 13, cls="gris") +
+    fleche(150, 150, 60, 300, 2))
+mm_tuiles = '''<div class="tuiles">
+    <div class="tuile"><div class="chiffre">1 000 km</div><p class="quoi">un million de mètres</p><p>À peu près la France du nord au sud : 973 km à vol d'oiseau.</p></div>
+    <div class="tuile jaune"><div class="chiffre">1 million de km</div><p class="quoi">un milliard de mètres</p><p>2,6 fois la distance moyenne entre la Terre et la Lune.</p></div>
+    <div class="tuile"><div class="chiffre">2,7 ans</div><p class="quoi">pour un million</p><p>à mille euros par jour : mille jours.</p></div>
+    <div class="tuile jaune"><div class="chiffre">2 738 ans</div><p class="quoi">pour un milliard</p><p>à mille euros par jour : un million de jours.</p></div>
+  </div>'''
+par_hab = barres_h("mm2", "Ramenés aux 69,1 millions d'habitants : 54 milliards d'euros font 781 euros par habitant, 54 millions d'euros font 78 centimes.",
+    [("54 milliards €", 781, "781 € par habitant", True), ("54 millions €", 0.78, "0,78 €", False)],
+    1000, [0, 250, 500, 750, 1000], lambda v: f"{v} €", "euros par habitant, population au 1er janvier 2026", label_w=150)
+
+page("un-million-un-milliard.html", "Un million, un milliard",
+     "Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, de trois ans à 2 700 ans, et les 54 milliards du budget 2027 ramenés à 780 euros par habitant. Résumé, graphiques et calculs de la vidéo de Hanna Bony.",
+     "Comprendre les chiffres · bientôt",
+     "",
+     PRETE,
+     [("La question", "Budget 2027 : le gouvernement cherche 54 milliards. C'est beaucoup ?"),
+      ("La réponse", "Pour le savoir, il faut d'abord voir ce qu'est un milliard : mille fois un million. Ramenés à chaque habitant, 54 milliards font 780 euros ; 54 millions feraient 78 centimes."),
+      ("Résumé", "Un million et un milliard, ça sonne pareil, mais ça n'a rien à voir. Un million de mètres, c'est la France du nord au sud ; un milliard de mètres, plus de deux fois la distance de la Terre à la Lune. À mille euros par jour, on est millionnaire en moins de trois ans ; pour être milliardaire, il faut 2 700 ans. Le budget 2027 cherche 54 milliards : divisés par les 69 millions d'habitants, ça fait 780 euros chacun. 54 millions, ce serait 78 centimes. La prochaine fois, écoutez bien duquel des deux on vous parle."),
+      ("Avec", HB),
+      ("Source principale", f'<span class="crochet long">{a("plf2027", "Projet de loi de finances pour 2027")}</span> <span class="crochet long">{a("insee_bilan_2025", "Insee, bilan démographique 2025")}</span>'),
+      ("La limite", "Diviser par le nombre d'habitants donne un ordre de grandeur, pas ce que chacun paiera : les économies ne pèsent pas de la même façon sur tout le monde."),
+      ("Thème", '<a href="comprendre-les-chiffres.html">Comprendre les chiffres</a>')],
+     f'''<p class="chapeau">Un million, un milliard : une lettre de différence à l'oral, et un facteur mille dans la réalité. Quand un chiffre de budget passe à la radio, c'est la première chose à écouter.</p>
+
+  <figure class="figure">
+    {carres}
+    <figcaption>Le grand carré a une surface mille fois plus grande que le petit : c'est l'écart entre un million et un milliard.<span class="src">[schéma]</span></figcaption>
+  </figure>
+
+  <p>Pour le sentir, la vidéo met le million et le milliard côte à côte, trois fois : en mètres, en jours, puis en euros.</p>
+
+  {mm_tuiles}
+
+  <figure class="figure">
+    {par_hab}
+    <figcaption>Ramenés à chaque habitant, 54 milliards d'euros font 781 euros ; 54 millions d'euros, 78 centimes. La barre des 54 millions est trop petite pour se voir.<span class="src">[Projet de loi de finances pour 2027 · Insee, 69,1 millions d'habitants au 1er janvier 2026 · notre calcul]</span></figcaption>
+  </figure>
+
+  <p>Ce calcul ne dit pas si 54 milliards, c'est trop ou pas assez, ni qui les paiera : il donne un ordre de grandeur, pour savoir de quoi on parle.</p>''',
+     ("Ce qu'elle montre, ce qu'elle ne montre pas",
+      ["Qu'un milliard, c'est mille millions.", "Ce que ça donne en distance, en temps et en euros par habitant.", "Que 54 milliards, c'est environ 780 euros par habitant."],
+      ["Si ces économies sont justifiées, ni où elles seront faites.", "Ce que chacun paiera vraiment : le partage n'est pas le même pour tous.", "Comment se compare le budget 2027 aux budgets précédents."],
+      "Elle montre", "Elle ne montre pas"),
+     liste_sources([
+       f'<strong>Ministère de l\'Économie et des Finances</strong>, présentation du projet de loi de finances pour 2027 : 54 milliards d\'euros d\'économies. {a("plf2027")}',
+       f'<strong>Insee</strong>, « Bilan démographique 2025 », <em>Insee Première</em> n° 2087, janvier 2026 : 69,1 millions d\'habitants au 1er janvier 2026. Accès libre. {a("insee_bilan_2025")}',
+     ]),
+     f'''<p>Tous les calculs de la vidéo tiennent en quelques divisions. Les voici, avec leur source.</p>
+
+  <ul>
+    <li><a href="../donnees/million-milliard.csv" download>million-milliard.csv</a> : chaque calcul, ses données et sa source.</li>
+  </ul>
+
+  {tableau([
+       ["Économies cherchées par le budget 2027", "54 milliards €", verif("budget")],
+       ["Population de la France au 1er janvier 2026", "69,1 millions", "vérifié dans la source le 1er décembre 2026 : Insee Première n° 2087"],
+       ["54 milliards par habitant", "781 €", "calcul : 54 000 000 000 ÷ 69 100 000 ; la vidéo arrondit à 780 €"],
+       ["54 millions par habitant", "0,78 €", "calcul : 54 000 000 ÷ 69 100 000"],
+       ["France métropolitaine du nord au sud", "973 km", "notre calcul, à vol d'oiseau, entre Bray-Dunes (Nord) et le Puig de Comanegra à Lamanère (Pyrénées-Orientales), Corse exclue"],
+       ["Distance moyenne de la Terre à la Lune", "384 400 km", "valeur de référence ; un milliard de mètres (un million de km) en fait 2,6 fois"],
+       ["Mille euros par jour : temps pour un million", "1 000 jours, 2,7 ans", "calcul"],
+       ["Mille euros par jour : temps pour un milliard", "1 000 000 de jours, 2 738 ans", "calcul : 1 000 000 ÷ 365,25"],
+     ])}''',
+     rel_simple("Hanna Bony", "de la chercheuse"))
+
+# ---- 12. Ce graphique dit-il la vérité ?
+def deux_barres(uid, titre, bas, haut, lab):
+    """Deux barres verticales, 7,8 % et 8,2 %, avec un axe qui part de `bas`."""
+    x0, y0, y1 = 70, 230, 40      # axe : y0 = valeur bas, y1 = valeur haut
+    Y = lambda v: y0 - (v - bas) / (haut - bas) * (y0 - y1)
+    b = []
+    ticks = [7.6, 7.8, 8.0, 8.2] if bas else [0, 2, 4, 6, 8]
+    for t in ticks:
+        b.append(f'<line x1="{x0}" y1="{Y(t):.1f}" x2="290" y2="{Y(t):.1f}" stroke="{GRISCLAIR}"/>')
+        b.append(texte(x0 - 8, Y(t) + 5, (fr(t, 1) if bas else str(t)) + " %", 13, anchor="end", cls="gris"))
+    for i, (v, an, j) in enumerate([(7.8, "2025", False), (8.2, "2026", True)]):
+        x = 110 + i * 100
+        b.append(f'<rect x="{x}" y="{Y(v):.1f}" width="60" height="{y0 - Y(v):.1f}" fill="{JAUNE if j else ENCRE}" stroke="{ENCRE}"/>')
+        b.append(texte(x + 30, Y(v) - 8, fr(v, 1) + " %", 15, gras=True))
+        b.append(texte(x + 30, y0 + 20, an, 13))
+    b.append(texte(180, 280, lab, 13, cls="gris"))
+    return svg(uid, titre, 320, 295, "".join(b))
+g_coupe = deux_barres("g1", "Axe qui part de 7,6 % : la barre de 2026 paraît trois fois plus haute que celle de 2025.", 7.6, 8.3, "l'échelle part de 7,6 %")
+g_zero = deux_barres("g2", "Axe qui part de 0 : les deux barres, 7,8 % et 8,2 %, font presque la même taille.", 0, 9, "l'échelle part de 0")
+dix_ans = svg("g3", "Taux de chômage au troisième trimestre : environ 10 % en 2016, 7,8 % en 2025, 8,2 % en 2026. Sur un an il monte, sur dix ans il baisse.", 640, 230,
+    "".join(f'<line x1="70" y1="{190 - (t - 6) * 35}" x2="610" y2="{190 - (t - 6) * 35}" stroke="{GRISCLAIR}"/>' + texte(62, 195 - (t - 6) * 35, f"{t} %", 13, anchor="end", cls="gris") for t in (6, 8, 10)) +
+    "".join(f'<circle cx="{x}" cy="{190 - (v - 6) * 35:.1f}" r="8" fill="{JAUNE if j else ENCRE}" stroke="{ENCRE}"/>' + texte(x, 190 - (v - 6) * 35 - 16, lab, 14, gras=True) + texte(x, 215, an, 13)
+            for x, v, lab, an, j in [(110, 10.0, "10,0 %", "2016", False), (520, 7.8, "7,8 %", "2025", False), (580, 8.2, "8,2 %", "2026", True)]) +
+    texte(315, 40, "les années entre les deux ne sont pas montrées", 13, cls="gris"))
+
+page("ce-graphique-dit-il-la-verite.html", "Ce graphique dit-il la vérité ?",
+     "Avec les deux mêmes chiffres du chômage, 7,8 % et 8,2 %, on peut dessiner un graphique où il explose et un autre où il bouge à peine. Deux choses à regarder : d'où part l'échelle, et quelle durée il montre. Résumé, graphiques et sources de la vidéo de Hanna Bony.",
+     "Comprendre les chiffres · bientôt",
+     "",
+     PRETE,
+     [("La question", "Le chômage passe de 7,8 % à 8,2 % en un an. Est-ce qu'il explose ?"),
+      ("La réponse", "Ça dépend du graphique qu'on vous montre. Avant de le croire, regardez deux choses : d'où part l'échelle, et quelle durée il montre."),
+      ("Résumé", "Au troisième trimestre 2026, le chômage est à 8,2 % ; un an plus tôt, il était à 7,8 %. Avec ces deux chiffres, on peut dessiner deux graphiques. Sur le premier, la barre de 2026 est trois fois plus haute que celle de 2025 : on dirait que le chômage a triplé. Sur le second, les deux barres font presque la même taille. La seule différence, c'est l'échelle : sur le premier, elle part de 7,6 ; sur le second, de 0. Le vrai écart, c'est 0,4 point, soit 150 000 chômeurs de plus en un an : ce n'est pas rien, mais ce n'est pas trois fois plus. Autre piège, la durée : sur un an, le chômage monte ; dix ans plus tôt, il était autour de 10 %. Sur dix ans, il a baissé."),
+      ("Avec", HB),
+      ("Source principale", f'<span class="crochet long">{a("insee_chomage", "Insee, Informations rapides n° 270, 10 novembre 2026")}</span>'),
+      ("La limite", "La vidéo ne dit pas si la hausse récente va durer, ni pourquoi le chômage monte : elle apprend à lire un graphique, pas à prévoir."),
+      ("Thème", '<a href="comprendre-les-chiffres.html">Comprendre les chiffres</a> · voir aussi <a href="presentation-du-media.html">Présentation du média</a>, qui part de « le chômage explose »')],
+     f'''<p class="chapeau">« Le chômage explose. » Avant de le croire, on peut regarder le graphique qui l'accompagne. Les deux graphiques ci-dessous montrent exactement les mêmes chiffres.</p>
+
+  <div class="duo">
+  <figure class="figure">
+    {g_coupe}
+    <figcaption>L'échelle part de 7,6 % : on ne voit que le sommet des barres, et 0,4 point paraît énorme.</figcaption>
+  </figure>
+  <figure class="figure">
+    {g_zero}
+    <figcaption>Mêmes chiffres, échelle à partir de 0 : les deux barres font presque la même taille.<span class="src">[Insee, Informations rapides n° 270]</span></figcaption>
+  </figure>
+  </div>
+
+  <p>Un axe qui ne part pas de zéro n'est pas toujours un mensonge : il sert à voir de petites variations. Mais il faut le savoir en lisant. Ici, le vrai écart est de <strong>0,4 point</strong>, soit <strong>150 000 chômeurs de plus</strong> en un an, d'après l'Insee.</p>
+
+  <figure class="figure">
+    {dix_ans}
+    <figcaption>Le deuxième piège, c'est la durée. Sur un an, le chômage monte ; sur dix ans, il baisse : il était à 10,0 % au troisième trimestre 2016.<span class="src">[Insee, Informations rapides du 17 novembre 2016 et du 10 novembre 2026]</span></figcaption>
+  </figure>''',
+     ("Ce qu'elle montre, ce qu'elle ne montre pas",
+      ["Que les mêmes chiffres peuvent donner deux graphiques très différents.", "Qu'il faut regarder d'où part l'échelle, et quelle durée le graphique montre.", "Que le chômage a monté de 0,4 point en un an, et baissé sur dix ans."],
+      ["Pourquoi le chômage monte depuis un an.", "S'il va continuer de monter.", "Qu'un axe qui ne part pas de zéro est toujours trompeur : il peut être utile, à condition de le voir."],
+      "Elle montre", "Elle ne montre pas"),
+     liste_sources([
+       f'<strong>Insee</strong>, « Au troisième trimestre 2026, le taux de chômage s\'établit à 8,2 %, en hausse de 0,4 point sur un an », <em>Informations rapides</em> n° 270, 10 novembre 2026 : 8,2 %, + 0,4 point et + 150 000 chômeurs sur un an. Accès libre. {a("insee_chomage")}',
+       f'<strong>Insee</strong>, « Le taux de chômage augmente de 0,1 point au troisième trimestre 2016 », <em>Informations rapides</em> n° 300, 17 novembre 2016 : 10,0 % en France. Accès libre. {a("insee_chomage_2016")}',
+     ]),
+     f'''{tableau([
+       ["Taux de chômage, troisième trimestre 2026", "8,2 %", verif("chomage")],
+       ["Taux de chômage, troisième trimestre 2025", "7,8 %", "vérifié dans la source le 1er décembre 2026 : 8,2 % − 0,4 point"],
+       ["Chômeurs de plus en un an", "150 000", "vérifié dans la source le 1er décembre 2026 : Informations rapides n° 270"],
+       ["Taux de chômage, troisième trimestre 2016", "10,0 %", "vérifié dans la source le 1er décembre 2026 : Informations rapides n° 300, France ; 9,7 % en France métropolitaine"],
+       ["Hauteur des barres sur le premier graphique", "0,2 et 0,6 : trois fois plus", "calcul : 7,8 − 7,6 et 8,2 − 7,6"],
+     ])}''',
+     rel_simple("Hanna Bony", "de la chercheuse"))
+
+# ---- 13. La corruption, c'est quoi ? (Andrea)
+jain_schema = svg("k1", "Trois formes de corruption au-dessus de la population : 1, la grande corruption des responsables politiques ; 2, la corruption bureaucratique de l'administration et de la justice ; 3, la corruption législative des élus.", 640, 300,
+    boite(10, 20, 195, 70, [("Responsables politiques", True), ("1 · grande corruption", False)], "noir", fs=14) +
+    boite(222, 20, 195, 70, [("Administration, justice", True), ("2 · bureaucratique", False)], "noir", fs=14) +
+    boite(435, 20, 195, 70, [("Élus qui font la loi", True), ("3 · législative", False)], "noir", fs=14) +
+    "".join(f'<line x1="{x}" y1="96" x2="{x}" y2="198" stroke="{ENCRE}" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#fl)"/>' for x in (107, 320, 532)) +
+    texte(117, 152, "politiques publiques", 12, anchor="start", cls="gris") + texte(330, 152, "services, décisions", 12, anchor="start", cls="gris") + texte(542, 152, "lois, votes", 12, anchor="start", cls="gris") +
+    boite(10, 205, 620, 60, [("La population", True)], "jaune") +
+    texte(320, 290, "d'après Jain (2001), figure 1", 12, cls="gris"))
+definition = '''<div class="tuiles">
+    <div class="tuile"><p class="quoi">Le pouvoir d'une fonction publique</p><p>La corruption suppose un pouvoir public : une fraude entre particuliers n'en est pas.</p></div>
+    <div class="tuile jaune"><p class="quoi">à des fins personnelles</p><p>Ce pouvoir sert l'intérêt de celui qui le détient.</p></div>
+    <div class="tuile"><p class="quoi">en violation des règles en vigueur</p><p>Ce qui compte comme corruption dépend donc des règles du pays.</p></div>
+  </div>'''
+
+page("corruption-c-est-quoi.html", "La corruption, c'est quoi ?",
+     "La corruption, c'est utiliser à des fins personnelles le pouvoir d'une fonction publique, en violation des règles en vigueur. Dans les démocraties, elle prend trois formes : grande, bureaucratique, législative. Résumé, schémas et sources de la vidéo d'Andrea Rouchon.",
+     "Corruption · épisode 1 · sortie le mardi 1<sup>er</sup> décembre",
+     "",
+     "sortie le mardi 1<sup>er</sup> décembre 2026",
+     [("La question", "Qu'est-ce que la corruption, exactement ?"),
+      ("La réponse", "Utiliser à des fins personnelles le pouvoir que donne une fonction publique, en violation des règles en vigueur. Dans les sociétés démocratiques, elle prend trois formes : la grande corruption, la corruption bureaucratique et la corruption législative."),
+      ("Résumé", "« J'espère renaître douanier » : c'est ce qu'a lancé le patron d'une entreprise industrielle thaïlandaise à un économiste qui l'interrogeait sur la corruption dans le commerce extérieur. Quand un dirigeant bien payé envie un poste public mal payé, la corruption pose probablement un problème. Mais qu'est-ce que la corruption ? Sa définition précise fait débat ; les chercheurs s'accordent sur un point : c'est utiliser le pouvoir d'une fonction publique à des fins personnelles, en violation des règles en vigueur. Elle prend trois formes. La grande corruption : des responsables politiques orientent les politiques publiques pour servir leurs intérêts, et elle est difficile à repérer, parce qu'une décision corrompue peut toujours être défendue au nom de l'intérêt général. La corruption bureaucratique : on paie un fonctionnaire pour obtenir un service dû, un service qui n'aurait pas dû l'être, ou pour aller plus vite ; la corruption de la justice entre dans cette catégorie. La corruption législative : des groupes d'intérêt achètent le vote de parlementaires, ou des voix sont achetées, celles des électeurs ou celles des élus. Certaines pratiques sont à la frontière du légal : cadeaux, dons de campagne, lobbying, emploi promis à un fonctionnaire après son départ. Tout dépend des règles et des circonstances. Reste à la mesurer : ce sera l'épisode 2."),
+      ("Avec", AR),
+      ("Source principale", f'<span class="crochet long">{a("svensson2005", "Svensson, 2005, Journal of Economic Perspectives")}</span> <span class="crochet long">{a("jain2001", "Jain, 2001, Journal of Economic Surveys")}</span>'),
+      ("La limite", "C'est une définition, pas une mesure : la vidéo ne dit pas combien il y a de corruption, ni où. C'est le sujet de l'épisode 2."),
+      ("Thème", '<a href="corruption.html">Corruption</a>')],
+     f'''<p class="chapeau">Le mot « corruption » sert à beaucoup de choses. Pour pouvoir l'étudier, et plus tard la mesurer, les chercheurs ont besoin d'une définition. Celle-ci tient en trois morceaux.</p>
+
+  {definition}
+
+  <p>Cette définition laisse de côté des actes illégaux comme la fraude ou le blanchiment : ils ne deviennent de la corruption que lorsqu'un détenteur de pouvoir public y prend part. Et le dernier morceau, « en violation des règles », fait dépendre la corruption des lois de chaque pays.</p>
+
+  <figure class="figure">
+    {jain_schema}
+    <figcaption>Les trois formes de corruption dans une démocratie, selon qui détient le pouvoir dont on abuse.<span class="src">[Jain, 2001, Journal of Economic Surveys · schéma redessiné]</span></figcaption>
+  </figure>
+
+  <p><strong>La grande corruption</strong> est le fait des responsables politiques qui orientent les politiques publiques, ou leur application, à leur profit. C'est la plus difficile à repérer : une décision corrompue peut toujours se défendre au nom de l'intérêt général, d'une partie de la population, ou de bénéfices futurs.</p>
+
+  <p><strong>La corruption bureaucratique</strong> est celle des fonctionnaires, dans leurs rapports avec le public ou avec leurs supérieurs. Sa forme la plus courante, la petite corruption : payer pour obtenir un service auquel on a droit, un service qui ne devrait pas être disponible, ou pour accélérer une démarche. Les pots-de-vin versés à la justice entrent aussi dans cette catégorie.</p>
+
+  <p><strong>La corruption législative</strong> porte sur le vote de ceux qui font la loi : des groupes d'intérêt soudoient des parlementaires pour une loi qui leur rapporte. Elle comprend l'achat de voix, celles des électeurs par un élu, ou celles des parlementaires par le gouvernement.</p>
+
+  <div class="principe"><p>La corruption est un résultat : le reflet des institutions juridiques, économiques, culturelles et politiques d'un pays. Certaines pratiques sont à la frontière du légal, comme un cadeau, un don de campagne, un paiement de lobbying, ou un emploi promis à un fonctionnaire chargé de contrôler l'entreprise qui l'embauchera. Tout dépend des règles, et des circonstances.</p></div>''',
+     ("Ce qu'elle montre, ce qu'elle ne montre pas",
+      ["La définition de la corruption sur laquelle les chercheurs s'accordent.", "Ses trois formes dans les sociétés démocratiques.", "Que la frontière entre légal et illégal dépend des règles de chaque pays."],
+      ["Combien il y a de corruption, ni dans quels pays : c'est l'épisode 2.", "Ce qui marche pour la réduire.", "La corruption entre entreprises privées, que la définition laisse de côté."],
+      "Elle montre", "Elle ne montre pas"),
+     liste_sources([
+       f'<strong>Svensson J.</strong>, « Eight Questions about Corruption », <em>Journal of Economic Perspectives</em>, vol. 19, n° 3, 2005, p. 19-42. L\'anecdote du patron thaïlandais (p. 19, traduite), la corruption comme résultat des institutions (p. 20), les pratiques à la frontière du légal (p. 21). Accès libre. {a("svensson2005")}',
+       f'<strong>Jain A. K.</strong>, « Corruption: A Review », <em>Journal of Economic Surveys</em>, vol. 15, n° 1, 2001, p. 71-121. La définition de consensus (p. 73), les trois formes de corruption et leur schéma (figure 1, p. 73-75). {a("jain2001")}',
+     ]),
+     f'''<p>Cette vidéo ne cite pas de chiffre : elle définit. Voici où chaque passage se trouve dans les deux articles.</p>
+
+  {tableau([
+       ["« J'espère renaître douanier »", "Svensson, p. 19", "vérifié dans l'article le 1er décembre 2026 : « I hope to be reborn as a custom official »"],
+       ["La définition de consensus", "Jain, p. 73", "vérifié dans l'article le 1er décembre 2026"],
+       ["Les trois formes : grande, bureaucratique, législative", "Jain, p. 73-75", "vérifié dans l'article le 1er décembre 2026"],
+       ["La corruption, reflet des institutions", "Svensson, p. 20", "vérifié dans l'article le 1er décembre 2026"],
+       ["Cadeaux, dons de campagne, lobbying, emploi promis", "Svensson, p. 21", "vérifié dans l'article le 1er décembre 2026"],
+     ], entetes=("Ce que dit la vidéo", "Où", "Statut"))}''',
+     rel_simple("Andrea Rouchon"))

@@ -465,3 +465,8 @@ h3.jour + .cartes { margin-top: 0.8rem; }
 .onglets a[aria-current="page"] { background: var(--jaune); }
 .onglets a[aria-current="page"] span { color: var(--encre); }
 .etiquette-membre { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; background: var(--papier); padding: 0.05em 0.4em; margin-right: 0.3em; }
+
+/* Deux figures côte à côte (vidéo « Ce graphique dit-il la vérité ? ») */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.duo .figure { margin: 0; }
+@media (max-width: 600px) { .duo { grid-template-columns: 1fr; } }

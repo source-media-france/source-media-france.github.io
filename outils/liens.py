@@ -38,6 +38,11 @@ L = dict(
     fnsf="https://www.solidaritefemmes.org/",
     france_victimes="https://www.france-victimes.fr/",
     perez_parra="https://dperezparra.github.io/fr/",
+    # ajoutés le 1er décembre 2026 (vidéos prêtes : million/milliard, graphique, corruption)
+    insee_bilan_2025="https://www.insee.fr/fr/statistiques/8719824",
+    insee_chomage_2016="https://www.insee.fr/fr/statistiques/2491592",
+    svensson2005="https://doi.org/10.1257/089533005774357860",
+    jain2001="https://doi.org/10.1111/1467-6419.00133",
 )
 F = {
     "chomage": {"statut": V + " (Insee, taux au sens du BIT, France, 15 ans ou plus)"},

@@ -43,8 +43,8 @@ V = [
       x="La différence entre immigré et étranger, selon l'Insee : on reste immigré toute sa vie, on cesse d'être étranger en devenant français."),
  dict(t="La dette publique, c'est quoi ?", th="dette-publique", ep=1, date="2026-12-01", page="dette-publique-c-est-quoi.html", a="MF",
       x="Qui emprunte quand on parle de dette publique, et comment un déficit se transforme en dette."),
- dict(t="Corruption, épisode 1 : la définition", th="corruption", ep=1, date="2026-12-01", a="AR",
-      x="Ce qu'on appelle corruption, et ce qui n'en est pas. Page en préparation."),
+ dict(t="La corruption, c'est quoi ?", th="corruption", ep=1, date="2026-12-01", page="corruption-c-est-quoi.html", a="AR",
+      x="Ce que les chercheurs appellent corruption, et ses trois formes dans une démocratie : la grande corruption, la corruption bureaucratique et la corruption législative."),
  dict(t="Moins d'élèves par classe, ça marche ?", th="education", date="2026-12-01", page="taille-des-classes.html", a="HB", duree="70 s",
       x="Ce qu'ont montré le Tennessee et les CP dédoublés en France : ça aide les plus jeunes, surtout les plus défavorisés. Au lycée, personne n'a fait le test."),
  dict(t="Le Français « moyen » existe-t-il ?", th="comprendre-les-chiffres", date="2026-12-06", page="moyenne-mediane.html", a="HB", duree="45 s",
@@ -59,8 +59,8 @@ V = [
       x="Combien la France dépense pour l'école, et ce que la recherche en dit. Page en préparation."),
  # pilotes
  # date à fixer
- dict(t="Un million, un milliard", th="comprendre-les-chiffres", a="HB", x="Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, puis les 54 milliards du budget 2027 ramenés à chaque habitant."),
- dict(t="Ce graphique dit-il la vérité ?", th="comprendre-les-chiffres", a="HB", x="Avant de croire un graphique, deux questions : d'où part l'échelle, et quelle durée il montre. Avec le chômage, sur un an puis sur dix ans."),
+ dict(t="Un million, un milliard", th="comprendre-les-chiffres", a="HB", page="un-million-un-milliard.html", x="Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, puis les 54 milliards du budget 2027 ramenés à chaque habitant."),
+ dict(t="Ce graphique dit-il la vérité ?", th="comprendre-les-chiffres", a="HB", page="ce-graphique-dit-il-la-verite.html", x="Avant de croire un graphique, deux questions : d'où part l'échelle, et quelle durée il montre. Avec le chômage, sur un an puis sur dix ans."),
  dict(t="Pourquoi on ne dit jamais « vrai » ou « faux »", th="le-media", a="HB", x="Une même mesure peut réussir sur un point et échouer sur un autre : l'encadrement des loyers, et nos quatre réponses possibles."),
  dict(t="Pourquoi on ne nomme jamais personne", th="le-media", a="HB", x="Pourquoi on répond à la phrase, pas à la personne : la même phrase, dans trois bouches différentes."),
  dict(t="C'est quoi, une source ?", th="le-media", a="HB", x="Une source, c'est ce que vous pouvez lire vous-mêmes ; une source fiable dit qui a compté, et comment."),
@@ -154,7 +154,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 <meta name="description" content="{desc}">
 <link rel="icon" href="{p}assets/logo/logo-jaune.png">
 {FONTS}
-<link rel="stylesheet" href="{p}style.css?v=20261130">
+<link rel="stylesheet" href="{p}style.css?v=20261201">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -176,7 +176,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 </div></main>
 
 {footer(p)}
-<script src="{p}site.js?v=20261130"></script>
+<script src="{p}site.js?v=20261201"></script>
 </body>
 </html>
 '''

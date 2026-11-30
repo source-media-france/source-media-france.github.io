@@ -1,0 +1,9 @@
+calcul,valeur,donnees,source
+Économies cherchées par le budget 2027,54 000 000 000 €,,"Projet de loi de finances pour 2027, ministère de l'Économie et des Finances"
+Population de la France au 1er janvier 2026,69 100 000,,"Insee Première n° 2087, janvier 2026"
+54 milliards par habitant,781 €,54 000 000 000 / 69 100 000,calcul (la vidéo dit 780 €)
+54 millions par habitant,"0,78 €",54 000 000 / 69 100 000,calcul (la vidéo dit 78 centimes)
+France métropolitaine du nord au sud,973 km,"Bray-Dunes (51,083 N ; 2,517 E) au Puig de Comanegra, Lamanère (42,333 N ; 2,533 E)","calcul à vol d'oiseau (formule de haversine, rayon terrestre 6 371 km), Corse exclue"
+Un milliard de mètres rapporté à la distance Terre-Lune,"2,6 fois",1 000 000 km / 384 400 km,"calcul ; 384 400 km = distance moyenne de référence"
+Mille euros par jour : temps pour un million,"1 000 jours, 2,7 ans",1 000 000 / 1 000 ; 1 000 / 365,25,calcul
+Mille euros par jour : temps pour un milliard,"1 000 000 jours, 2 738 ans",1 000 000 000 / 1 000 ; 1 000 000 / 365,25,calcul (la vidéo dit 2 700 ans)
