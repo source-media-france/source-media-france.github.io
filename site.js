@@ -1,6 +1,19 @@
 /* SOURCE ? — le seul script du site.
    1. Ferme les menus déroulants quand on clique ailleurs.
-   2. Formulaire « Contribuer » : compte les mots du script et bloque l'envoi au-delà de la limite. */
+   2. Formulaire « Contribuer » : compte les mots du script et bloque l'envoi au-delà de la limite.
+   3. Mesure d'audience GoatCounter, sans cookie ni donnée personnelle. */
+
+/* Le compteur est posé ici, et pas dans les pages, pour qu'il couvre les onze d'un coup
+   et toutes celles qu'on ajoutera. count.js lit l'adresse dans l'attribut data-goatcounter
+   du premier script qui en porte un, donc une balise fabriquée ici fonctionne comme une
+   balise écrite à la main. Il ignore de lui-même localhost : pas de pollution en développement. */
+(function () {
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://sourcebsl.goatcounter.com/count');
+  document.body.appendChild(s);
+})();
 
 document.addEventListener('click', function (e) {
   document.querySelectorAll('details.menu[open]').forEach(function (d) {
