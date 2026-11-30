@@ -7,12 +7,15 @@ from liens import L, F   # liens et chiffres vérifiés, remplis à part
 
 SITE = os.getcwd()
 EXPL = {
- "presentation-du-media.html": "Qui nous sommes et comment on travaille : partir d'un chiffre qui circule, lire ce que la recherche en dit, et le raconter en une minute, la source à l'écran.",
+ "presentation-du-media.html": "Des chercheurs vont chercher la source de ce qu'on entend partout : un chiffre ou une actu, ce que la recherche en dit, et une minute pour le raconter, la source à l'écran.",
  "immigre-ou-etranger.html": "La différence entre immigré et étranger, selon l'Insee : on reste immigré toute sa vie, on cesse d'être étranger en devenant français.",
  "dette-publique-c-est-quoi.html": "Qui emprunte quand on parle de dette publique, et comment un déficit se transforme en dette.",
  "dette-publique-pourquoi-elle-augmente.html": "La différence entre le déficit et la dette, et pourquoi la dette monte tant que le déficit dépasse ce qui est remboursé.",
- "taille-des-classes.html": "Ce qu'ont montré deux expériences, au Tennessee et dans les CP dédoublés en France, et ce qu'on ne sait pas encore pour le lycée.",
+ "taille-des-classes.html": "Ce qu'ont montré le Tennessee et les CP dédoublés en France : ça aide les plus jeunes, surtout les plus défavorisés. Au lycée, personne n'a fait le test.",
  "moyenne-mediane.html": "Pourquoi le salaire moyen n'est pas le salaire du milieu, avec les chiffres 2025 de l'Insee : la moyenne et la médiane.",
+ "violences-conjugales-285000.html": "Ce que compte le chiffre des violences conjugales enregistrées : ce que la police voit, pas tout ce qui se passe.",
+ "tribunaux-specialises.html": "En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves.",
+ "loyer-et-violences.html": "Ce qu'une étude sur San Francisco a trouvé : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences.",
  "migrant-ou-refugie.html": "Pourquoi « migrant » est un mot large et « réfugié » un statut précis, défini par la Convention de Genève de 1951.",
 }
 GRIS_C = ' class="gris"'
@@ -105,8 +108,8 @@ def tableau(lignes, entetes=("Chiffre", "Valeur", "Source et statut")):
 
 # =====================================================================================
 # 1. Présentation du média
-etapes = svg("p1", "Trois étapes : un chiffre qui circule, on lit la recherche, une vidéo d'une minute avec la source à l'écran.", 640, 150,
-    boite(10, 40, 180, 70, [("Un chiffre", True), ("qui circule", False)], "noir") +
+etapes = svg("p1", "Trois étapes : un chiffre ou une actu, on lit la recherche, une vidéo d'une minute avec la source à l'écran.", 640, 150,
+    boite(10, 40, 180, 70, [("Un chiffre", True), ("ou une actu", False)], "noir") +
     fleche(194, 75, 226, 75) +
     boite(230, 40, 180, 70, [("La recherche", True), ("on la lit", False)], "noir") +
     fleche(414, 75, 446, 75) +
@@ -114,55 +117,49 @@ etapes = svg("p1", "Trois étapes : un chiffre qui circule, on lit la recherche,
     texte(320, 140, "le chemin de chaque vidéo", 13, cls="gris"))
 
 page("presentation-du-media.html", "Présentation du média",
-     "Qu'est-ce que SOURCE ? Des chercheurs qui prennent un chiffre qui circule, lisent ce que la recherche en dit, et le racontent en une minute avec la source à l'écran.",
+     "Qu'est-ce que SOURCE ? Des chercheurs qui vont chercher la source de ce qu'on entend partout : un chiffre ou une actu, ce que la recherche en dit, une minute pour le raconter, la source à l'écran.",
      "Le média · à paraître le mardi 1<sup>er</sup> décembre",
-     "Huit virgule deux pour cent de chômage. Cinquante-quatre milliards au budget. Deux cent quatre-vingt-cinq mille victimes. Ces chiffres, vous les avez vus passer. Mais ils viennent d'où ?",
+     "« Les immigrés coûtent des milliards à l'État. » « Réduire les classes, ça ne change rien. » « Le chômage explose. » Ces phrases, vous les entendez partout. Mais qui est allé vérifier ?",
      "à paraître le mardi 1<sup>er</sup> décembre 2026, 17 h",
      [("La question", "Qu'est-ce que SOURCE ?, et comment ça marche ?"),
-      ("La réponse", "Des chercheurs qui prennent un chiffre qui circule, lisent ce que la recherche en dit, et le racontent en une minute, avec la source à l'écran."),
-      ("Résumé", "La vidéo part de trois chiffres que tout le monde a vus passer en novembre 2026 : 8,2 % de chômage, 54 milliards d'euros d'effort au budget 2027, 285 000 victimes de violences conjugales enregistrées. D'où viennent-ils ? Hanna présente le collectif : des chercheurs qui partent d'un chiffre ou d'une affirmation qui circule, vont lire ce que la recherche en dit, et le racontent en une minute, la source à l'écran. Pas de verdict « vrai » ou « faux » : parfois c'est confirmé, parfois démonté, et parfois on ne sait pas. Elle termine en invitant chacun à proposer en commentaire un chiffre qui l'intrigue."),
+      ("La réponse", "Des chercheurs qui vont chercher la source de ce qu'on entend partout : un chiffre ou une actu, ce que la recherche en dit, et une minute pour le raconter, la source à l'écran."),
+      ("Résumé", "La vidéo s'ouvre sur trois phrases qu'on entend partout : « les immigrés coûtent des milliards à l'État », « réduire les classes, ça ne change rien », « le chômage explose ». Qui est allé vérifier ? Hanna se présente : doctorante en économie, elle travaille, avec d'autres chercheurs, toute l'année sur ces questions, mais dans les médias, ils n'ont pas la place de les expliquer. D'où SOURCE ? : on prend un chiffre ou une actualité, on va lire ce que la recherche en dit, et on le raconte en une minute, la source à l'écran. Le collectif est indépendant et bénévole : pas de financement, pas de parti. Il ne dit pas quoi penser : parfois c'est confirmé, parfois c'est démonté, et parfois, on ne sait pas. Elle termine en invitant chacun à proposer en commentaire un chiffre ou une actu qui l'intrigue."),
       ("Avec", HB),
-      ("La limite", "La vidéo ne vérifie aucun des trois chiffres : elle montre d'où ils viennent. Chacun aura sa propre vidéo."),
+      ("La limite", "La vidéo ne répond à aucune des trois phrases : elle montre la démarche. Chacune a sa propre vidéo, ou sa série."),
       ("Thème", '<a href="le-media.html">Le média</a>'),
-      ("Pour aller plus loin", '<a href="../methode.html">Notre méthode</a> · <a href="../a-propos.html">Qui nous sommes</a>')],
-     f'''<p class="chapeau">Chaque mois, des chiffres circulent sans leur source. SOURCE ? part de ces chiffres et va chercher d'où ils viennent, ce qu'ils mesurent, et ce que la recherche en dit.</p>
+      ("Pour aller plus loin", '<a href="../methode.html">Notre méthode</a> · <a href="../a-propos.html">Notre mission</a> · <a href="../equipe.html">Qui sommes-nous ?</a>')],
+     f'''<p class="chapeau">Des phrases circulent, répétées jusqu'à sembler vraies, sans que personne ne dise d'où elles viennent. SOURCE ? part de ces phrases et va chercher ce que la recherche en dit.</p>
 
-  <p>Les trois chiffres de la vidéo ont tous été publiés en novembre 2026, et tous ont une source qu'on peut ouvrir. C'est le point de départ de chaque vidéo : un chiffre précis, la personne ou l'organisme qui l'a produit, et le document où il est écrit.</p>
+  <p>Les trois phrases de l'ouverture ont été choisies parce qu'on les entend partout, et parce que chacune a sa vidéo prévue. Aucune n'est attribuée à quelqu'un : on répond à la phrase, pas à la personne qui l'a dite.</p>
 
   <div class="table-scroll"><table>
-    <tr><th>Le chiffre</th><th>Ce qu'il compte</th><th>D'où il vient</th></tr>
-    <tr><td class="mono">8,2 %</td><td>le taux de chômage au troisième trimestre 2026</td><td>{a("insee_chomage", "Insee, Informations rapides n° 270, 10 novembre 2026")}</td></tr>
-    <tr><td class="mono">54 milliards €</td><td>l'effort annoncé dans le projet de budget 2027, dont 43 milliards de mesures nouvelles</td><td>{a("plf2027", "Projet de loi de finances pour 2027")}</td></tr>
-    <tr><td class="mono">285 000</td><td>les victimes de violences conjugales enregistrées par la police et la gendarmerie en 2025</td><td>{a("ssmsi", "ministère de l'Intérieur (SSMSI), 5 novembre 2026")}</td></tr>
+    <tr><th>La phrase</th><th>Ce qu'on va chercher</th><th>La vidéo qui y répond</th></tr>
+    <tr><td><em>« Les immigrés coûtent des milliards à l'État. »</em></td><td>D'abord, de qui on parle : immigré, étranger, migrant, réfugié ne sont pas les mêmes personnes.</td><td><a href="immigration.html">la série Immigration</a>, de Marine de Talancé</td></tr>
+    <tr><td><em>« Réduire les classes, ça ne change rien. »</em></td><td>Ce qu'ont mesuré les expériences qui ont vraiment réduit les classes.</td><td><a href="taille-des-classes.html">Moins d'élèves par classe, ça marche ?</a></td></tr>
+    <tr><td><em>« Le chômage explose. »</em></td><td>D'où part l'échelle du graphique, et sur quelle durée on regarde.</td><td>Ce graphique dit-il la vérité ?, dans <a href="comprendre-les-chiffres.html">Comprendre les chiffres</a> (bientôt)</td></tr>
   </table></div>
 
   <figure class="figure">
     {etapes}
-    <figcaption>Le chemin de chaque vidéo : un chiffre qui circule, ce que la recherche en dit, et une minute pour le raconter, la source à l'écran.</figcaption>
+    <figcaption>Le chemin de chaque vidéo : un chiffre ou une actu, ce que la recherche en dit, et une minute pour le raconter, la source à l'écran.</figcaption>
   </figure>
 
-  <p>Au bout du chemin, il n'y a pas de tampon « vrai » ou « faux ». Un chiffre répond à une question précise : selon la question, la réponse change. Les vidéos se terminent donc par l'une de ces quatre réponses.</p>
+  <p>Au bout du chemin, il n'y a pas de tampon « vrai » ou « faux ». Selon la question posée, la réponse change. Les vidéos se terminent donc par l'une de ces quatre réponses.</p>
 
   <div class="tuiles">
-    <div class="tuile"><p class="quoi">Confirmé</p><p>La recherche va dans le sens du chiffre ou de l'affirmation.</p></div>
+    <div class="tuile"><p class="quoi">Confirmé</p><p>La recherche va dans le sens de la phrase.</p></div>
     <div class="tuile"><p class="quoi">Démonté</p><p>La recherche dit autre chose, et on montre quoi.</p></div>
     <div class="tuile"><p class="quoi">Plus compliqué</p><p>C'est vrai dans un cas, pas dans un autre.</p></div>
     <div class="tuile jaune"><p class="quoi">On ne sait pas</p><p>Il n'y a pas encore de résultat solide. C'est une réponse valable.</p></div>
-  </div>''',
+  </div>
+
+  <p>Le collectif est <strong>indépendant et bénévole</strong> : il n'a ni financement, ni partenaire, ni parti. Les membres du comité directeur sont présentés sur la page <a href="../equipe.html">Qui sommes-nous ?</a>.</p>''',
      ("Ce que SOURCE ? fait, ce qu'il ne fait pas",
-      ["Partir d'un chiffre ou d'une affirmation qui circule.", "Aller lire la source d'origine et ce que la recherche en dit.", "Mettre la source à l'écran, et sur cette page, pour que chacun puisse vérifier."],
+      ["Partir d'un chiffre ou d'une actualité qui circule.", "Aller lire la source d'origine et ce que la recherche en dit.", "Mettre la source à l'écran, et sur ce site, pour que chacun puisse vérifier."],
       ["Dire quoi penser, ou pour qui voter.", "Distribuer des « vrai » ou des « faux ».", "Répondre à une personne : on répond à la phrase, pas à celui ou celle qui l'a dite."],
       "On fait", "On ne fait pas"),
-     liste_sources([
-       f'<strong>Insee</strong>, « Au troisième trimestre 2026, le taux de chômage… », <em>Informations rapides</em> n° 270, 10 novembre 2026. {a("insee_chomage")}',
-       f'<strong>Projet de loi de finances pour 2027</strong>, et le rapport général du Sénat n° 156 : l\'effort de 54 milliards d\'euros, dont 43 de mesures nouvelles. {a("plf2027")}',
-       f'<strong>Ministère de l\'Intérieur, service statistique (SSMSI)</strong>, <em>Interstats Info rapide</em> n° 69, 5 novembre 2026 : les victimes de violences conjugales enregistrées en 2025. {a("ssmsi")}',
-     ]),
-     tableau([
-       ["Taux de chômage, troisième trimestre 2026", "8,2 %", verif("chomage")],
-       ["Effort du projet de budget 2027", "54 milliards €", verif("budget")],
-       ["Victimes de violences conjugales enregistrées en 2025", "285 000", verif("victimes")],
-     ]),
+     '<p>Cette vidéo ne cite aucun chiffre : elle présente la démarche. Les sources de chaque sujet sont sur la page de la vidéo qui y répond. Les règles que le collectif s\'est données sont sur les pages <a href="../methode.html">Méthode</a> et <a href="../a-propos.html">Notre mission</a>.</p>',
+     None,
      REL_HANNA)
 
 # =====================================================================================
@@ -316,6 +313,32 @@ baignoire = svg("d3", "Une baignoire : le robinet du déficit la remplit, la bon
     texte(450, 318, "la bonde : le remboursement", 14, gras=True, anchor="start") + '</g>' +
     texte(475, 205, "le niveau monte", 13, cls="gris", anchor="start") + texte(475, 221, "si le robinet coule", 13, cls="gris", anchor="start") + texte(475, 237, "plus fort que la bonde", 13, cls="gris", anchor="start"))
 
+
+DETTE = {2004: 1134.3, 2005: 1201.5, 2006: 1207.3, 2007: 1268.9, 2008: 1389.4, 2009: 1627.2, 2010: 1722.2, 2011: 1830.1, 2012: 1915.8, 2013: 2005.0, 2014: 2071.1, 2015: 2134.9, 2016: 2190.5, 2017: 2263.3, 2018: 2320.7, 2019: 2387.4, 2020: 2663.9, 2021: 2828.8, 2022: 2955.6, 2023: 3103.2, 2024: 3306.1, 2025: 3460.1}
+DEFICIT = {2004: 60.3, 2005: 61.8, 2006: 49.1, 2007: 57.9, 2008: 69.7, 2009: 142.8, 2010: 142.8, 2011: 109.4, 2012: 108.0, 2013: 104.7, 2014: 98.5, 2015: 85.7, 2016: 84.0, 2017: 77.1, 2018: 54.6, 2019: 58.2, 2020: 207.1, 2021: 165.1, 2022: 125.9, 2023: 151.9, 2024: 169.1, 2025: 151.6}
+def graphe_dette():
+    W, x0, x1 = 640, 60, 625; n = len(DETTE); pas = (x1 - x0) / n; bw = pas * 0.7
+    y0, haut = 250, 210          # base des barres de dette, hauteur pour 3 500 Md
+    yd, hd = 285, 70             # base des barres de déficit, hauteur pour 210 Md
+    b = []
+    for v in (1000, 2000, 3000):
+        y = y0 - v / 3500 * haut
+        b.append(f'<line x1="{x0}" y1="{y:.1f}" x2="{x1}" y2="{y:.1f}" stroke="{GRISCLAIR}"/>' + texte(x0 - 6, y + 4, f"{v//1000} 000", 12, anchor="end", cls="gris"))
+    b.append(f'<line x1="{x0}" y1="{y0}" x2="{x1}" y2="{y0}" stroke="{ENCRE}" stroke-width="1.5"/>')
+    for i, (an, v) in enumerate(DETTE.items()):
+        x = x0 + i * pas + (pas - bw) / 2; h = v / 3500 * haut
+        b.append(f'<rect x="{x:.1f}" y="{y0-h:.1f}" width="{bw:.1f}" height="{h:.1f}" fill="{ENCRE}"><title>Dette fin {an} : {fr(v, 1)} milliards €</title></rect>')
+        d = DEFICIT[an]; hh = d / 210 * hd
+        b.append(f'<rect x="{x:.1f}" y="{yd}" width="{bw:.1f}" height="{hh:.1f}" fill="{JAUNE}" stroke="{ENCRE}" stroke-width="0.8"><title>Déficit {an} : {fr(d, 1)} milliards €</title></rect>')
+        if an in (2004, 2009, 2014, 2020, 2025):
+            b.append(texte(x + bw / 2, y0 + 20, str(an), 12, cls="gris"))
+    xa = x0 + (pas - bw) / 2; xz = x0 + (n - 1) * pas + (pas - bw) / 2
+    b.append(texte(xa + bw / 2, y0 - DETTE[2004] / 3500 * haut - 8, "1 134", 13, gras=True))
+    b.append(texte(xz + bw / 2 - 6, y0 - DETTE[2025] / 3500 * haut - 8, "3 460", 13, gras=True))
+    b.append(texte(x0 + 4, 22, "Dette publique en fin d'année, milliards d'euros", 13, anchor="start", gras=True))
+    b.append(texte(x0 + 4, yd + hd + 22, "En jaune, sous l'axe : le déficit de chaque année, de 49 à 207 milliards d'euros", 13, anchor="start", cls="gris"))
+    return svg("d4", "La dette publique française passe de 1 134 milliards d'euros fin 2004 à 3 460 milliards fin 2025. Chaque année de 2004 à 2025, les comptes publics sont en déficit, de 49 à 207 milliards d'euros.", W, 395, "".join(b))
+
 page("dette-publique-pourquoi-elle-augmente.html", "Pourquoi la dette publique augmente-t-elle ?",
      "La dette publique augmente parce que chaque déficit ajoute une nouvelle dette au stock, et que tant que ce déficit dépasse ce qui est remboursé, le stock grossit. Résumé, explication en images et sources de la vidéo de Marin Ferry.",
      "Dette publique · épisode 2 · à paraître le mercredi 9 décembre",
@@ -342,7 +365,12 @@ page("dette-publique-pourquoi-elle-augmente.html", "Pourquoi la dette publique a
     <figcaption>L'image de la baignoire : tant que le robinet du déficit coule plus fort que la bonde du remboursement, le niveau de la dette monte.<span class="src">[schéma, sans échelle]</span></figcaption>
   </figure>
 
-  <p>Le graphique de la vidéo commence en 2004 : sur toute la période, les comptes publics sont en déficit chaque année, le robinet ne se ferme jamais, et la dette grossit. Ça ne dit pas encore si c'est grave. Une dette qui monte peut financer des dépenses utiles ; ce qui compte, c'est sa taille par rapport à l'économie, et c'est l'objet d'un prochain épisode.</p>''',
+  <figure class="figure">
+    {graphe_dette()}
+    <figcaption>De 2004 à 2025, les comptes publics sont en déficit chaque année, sans exception : le robinet ne se ferme jamais, et la dette est multipliée par trois, de 1 134 à 3 460 milliards d'euros.<span class="src">[Insee, dette trimestrielle de Maastricht et comptes nationaux annuels base 2020 · feuilles de calcul de Marin Ferry]</span></figcaption>
+  </figure>
+
+  <p>C'est ce que montre le graphique de la vidéo, refait ici à partir des feuilles de calcul de Marin : sur toute la période, le robinet ne se ferme jamais, et la dette grossit. Ça ne dit pas encore si c'est grave. Une dette qui monte peut financer des dépenses utiles ; ce qui compte, c'est sa taille par rapport à l'économie, et c'est l'objet d'un prochain épisode.</p>''',
      ("Ce qu'elle montre, ce qu'elle ne montre pas",
       ["La différence entre le déficit, qui recommence chaque année, et la dette, qui s'accumule.", "Pourquoi la dette monte tant que le déficit dépasse ce qui est remboursé.", "Que la dette française augmente parce que les budgets sont en déficit chaque année."],
       ["Qu'une dette qui augmente serait forcément une catastrophe.", "À partir de quel niveau une dette devient un problème.", "Ce qui pourrait faire baisser la dette."],
@@ -350,11 +378,25 @@ page("dette-publique-pourquoi-elle-augmente.html", "Pourquoi la dette publique a
      liste_sources([
        f'<strong>Insee</strong>, la dette trimestrielle de Maastricht des administrations publiques, dernière publication. Le montant de la dette, en milliards d\'euros et en part du PIB. {a("insee_dette_trim")}',
        f'<strong>Insee</strong>, définition de la dette publique au sens de Maastricht. {a("insee_dette_def")}',
-       '<span class="gris">Les graphiques de la vidéo (la dette et le déficit de la France depuis 2004, puis la dette dans la zone euro) ont été faits par Marin Ferry ; leurs sources et leurs données sont à ajouter ici.</span>',
+       f'<strong>Insee</strong>, comptes nationaux annuels, base 2020 : capacité ou besoin de financement des administrations publiques au sens de Maastricht, par sous-secteur, depuis 1949. <a href="https://www.insee.fr/fr/outil-interactif/5367857/tableau/10_ECC/15_FIN">insee.fr, tableau interactif</a>',
+       '<strong>Eurostat</strong>, « Government deficit/surplus, debt and associated data » (gov_10dd_edpt1) : le solde et la dette des pays de l\'Union européenne depuis 2004, pour le graphique de la zone euro. <a href="https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table">ec.europa.eu/eurostat</a>',
      ]),
-     tableau([
+     f'''<h3>Les feuilles de calcul de Marin, à télécharger</h3>
+
+  <p>Les graphiques de la vidéo ont été faits par Marin Ferry à partir de ces deux fichiers, tels qu'il les a extraits en novembre 2026.</p>
+
+  <ul>
+    <li><a href="../donnees/Dossier_dette/Finance_publique_france_SOURCE.xlsx" download>Finance_publique_france_SOURCE.xlsx</a> : le solde des administrations publiques depuis 1949, par sous-secteur (Insee, comptes nationaux), et la dette de Maastricht trimestre par trimestre depuis 2000 (Insee).</li>
+    <li><a href="../donnees/Finance_publique_UE_SOURCE.xlsx" download>Finance_publique_UE_SOURCE.xlsx</a> : le solde et la dette des pays de l'Union européenne depuis 2004, en millions d'euros (Eurostat, extrait le 3 novembre 2026).</li>
+    <li><a href="../donnees/dette-deficit-france-2004-2025.csv" download>dette-deficit-france-2004-2025.csv</a> : les chiffres du graphique ci-dessus, tirés du premier fichier, en format texte.</li>
+  </ul>
+
+  ''' + tableau([
        ["Dette publique au sens de Maastricht, fin du deuxième trimestre 2026", "3 595,5 milliards €", "vérifié dans la source le 25 novembre 2026 : Insee, Informations rapides n° 239, 29 septembre 2026"],
        ["La même dette, rapportée au produit intérieur brut (PIB)", "119,0 %", "idem ; le PIB est la richesse produite en France en un an"],
+       ["Dette publique, fin 2004 puis fin 2025", "1 134,3 puis 3 460,1 milliards €", "feuille de calcul de Marin Ferry, d'après l'Insee ; valeurs du quatrième trimestre"],
+       ["Déficit public, 2025", "151,6 milliards € · 5,1 % du PIB", "feuille de calcul de Marin Ferry, d'après l'Insee, comptes nationaux annuels base 2020"],
+       ["Années en déficit entre 2004 et 2025", "22 sur 22", "feuille de calcul de Marin Ferry, d'après l'Insee ; le plus faible : 49,1 milliards € en 2006 ; le plus fort : 207,1 milliards € en 2020"],
      ]),
      rel_auteur("Marin Ferry"))
 
@@ -375,7 +417,7 @@ page("taille-des-classes.html", "Moins d'élèves par classe, ça marche ?",
      "à paraître le mardi 1<sup>er</sup> décembre 2026 · carrousel le samedi 5 décembre",
      [("La question", "Moins d'élèves par classe, est-ce que ça donne de meilleurs résultats ?"),
       ("La réponse", "Pour les plus jeunes, oui : deux expériences le montrent. Au lycée, personne ne l'a mesuré."),
-      ("Résumé", "Au lycée général, en France, il y a en moyenne une trentaine d'élèves par classe ; en CP dans les écoles les plus défavorisées, treize. Est-ce que ça change les résultats ? Ça a été testé. Au Tennessee, à partir de 1985, 11 600 enfants ont été tirés au sort dans des classes d'environ quinze ou d'environ vingt-trois élèves : dans les petites classes, ils progressent plus, et à dix-huit ans, ils sont plus nombreux à passer l'examen d'entrée à l'université. En France, depuis 2017, les CP des écoles les plus défavorisées sont passés de vingt-deux à treize élèves : deux ans après, ces élèves avaient rattrapé une partie de leur retard ; pour la première génération, la différence n'était plus visible à l'entrée en sixième. Ces deux expériences portent sur l'école primaire. Au lycée, personne n'a fait le test."),
+      ("Résumé", "À l'automne 2026, des lycéens bloquent leur lycée ; parmi leurs revendications, des classes trop chargées. Est-ce que moins d'élèves, ça donne de meilleurs résultats ? Ça a été testé. Au Tennessee, en 1985, 11 600 enfants de cinq à huit ans sont tirés au sort : une petite classe d'environ quinze élèves, ou une classe normale d'environ vingt-trois. Dès la première année, ceux des petites classes prennent de l'avance en lecture et en maths, cinq places de mieux sur un classement de cent, et encore plus chez les enfants des familles pauvres. À dix-huit ans, ils sont plus nombreux à passer l'examen d'entrée à l'université : 44 %, contre 40 %. La France l'a fait à partir de 2017 : dans les écoles les plus défavorisées, les CP puis les CE1 sont passés de vingt-deux à treize élèves. En fin de CE1, l'écart avec les autres écoles s'est réduit de 16 % en français et de 38 % en maths. Le ministère a suivi ces élèves jusqu'en sixième : en français, ce progrès a disparu ; en maths, il en reste parfois un peu. Conclusion : ça aide les plus jeunes, et surtout les plus défavorisés. Au lycée, personne n'a fait le test."),
       ("Avec", HB),
       ("Source principale", f'<span class="crochet long">{a("krueger_whitmore", "Krueger et Whitmore, 2001, Economic Journal")}</span> <span class="crochet long">{a("depp_2026", "DEPP, Synthèse n° 8, 2026")}</span>'),
       ("La limite", "Les deux expériences portent sur l'école primaire. En France, l'effet est net en fin de CE1, puis s'estompe : à l'entrée en sixième, il a disparu en français et reste faible en maths. Pour une terminale à trente, la recherche ne sait pas encore répondre."),
@@ -390,6 +432,11 @@ page("taille-des-classes.html", "Moins d'élèves par classe, ça marche ?",
     <figcaption>Les élèves passés par une petite classe sont un peu plus nombreux à passer l'examen d'entrée à l'université. L'échelle part de zéro : l'écart est réel, mais modeste.<span class="src">[Krueger et Whitmore, 2001, Economic Journal · Project STAR]</span></figcaption>
   </figure>
 
+  <div class="tuiles">
+    <div class="tuile jaune"><div class="chiffre">+ 5</div><p class="quoi">places sur 100, dès la première année</p><p>Rangés dans un classement de cent élèves, ceux des petites classes gagnent en moyenne cinq places en lecture et en maths. L'avance est plus grande pour les enfants des familles pauvres.</p></div>
+    <div class="tuile"><div class="chiffre">44 %</div><p class="quoi">contre 40 %</p><p>passent, à dix-huit ans, l'examen d'entrée à l'université : un test d'admission, plutôt qu'un diplôme comme le bac.</p></div>
+  </div>
+
   <p><strong>La France, 2017.</strong> Dans les écoles de l'éducation prioritaire renforcée, les classes de CP, puis de CE1, sont coupées en deux. Le ministère de l'Éducation nationale compare ces élèves à des élèves semblables d'écoles qui n'ont pas été dédoublées.</p>
 
   <figure class="figure">
@@ -402,12 +449,7 @@ page("taille-des-classes.html", "Moins d'élèves par classe, ça marche ?",
     <div class="tuile"><div class="chiffre">38 %</div><p class="quoi">du retard rattrapé, en maths</p><p>Même mesure, en mathématiques.</p></div>
   </div>
 
-  <p>Et ensuite ? Pour la première génération d'élèves des CP dédoublés, on ne mesure plus de différence à l'entrée en sixième. Une étude publiée par la DEPP en octobre 2026, sur les trois premières générations, trouve un petit effet positif en maths à l'entrée en sixième, qui grandit d'une génération à l'autre, et aucun effet durable en français.</p>
-
-  <div class="adecider">
-    <span class="etiquette">À CORRIGER DANS LE SCRIPT</span>
-    <p>Deux phrases de la vidéo ne collent pas tout à fait aux études. « Le retard avait reculé de seize pour cent en français, de trente-huit pour cent en maths » : la DEPP dit que l'effet équivaut à 16 % et 38 % de l'écart de départ ; on peut dire « ces élèves avaient rattrapé un sixième de leur retard en français, plus d'un tiers en maths ». « En sixième, on ne mesure plus de différence » : c'est vrai pour la première génération seulement ; l'étude d'octobre 2026 trouve un petit effet en maths pour les suivantes. Cet encadré disparaîtra quand la vidéo sera corrigée.</p>
-  </div>
+  <p><strong>Et en sixième ?</strong> Le ministère a suivi ces élèves cinq ans plus tard, à l'entrée au collège. En français, le progrès a disparu. En maths, il en reste un peu, mais pas pour toutes les générations : rien pour la première (entrée en sixième en 2022), un effet modeste pour les deux suivantes. L'étude d'octobre 2026 avance deux explications : les enseignants ont eu besoin de temps pour changer leurs pratiques, et les maths s'apprennent surtout à l'école, alors que la lecture se travaille aussi à la maison.</p>
 
   <p>Les deux expériences vont dans le même sens : pour les plus jeunes, et surtout pour les élèves défavorisés, des classes plus petites aident. Mais l'effet s'estompe avec le temps en France, et aucune expérience comparable n'a été menée au lycée. Pour une terminale à trente élèves, la recherche ne sait pas encore répondre.</p>''',
      ("Ce qu'elle montre, ce qu'elle ne montre pas",
@@ -438,9 +480,11 @@ page("taille-des-classes.html", "Moins d'élèves par classe, ça marche ?",
   {tableau([
        ["Élèves de l'expérience Project STAR", "11 600", verif("star_eleves")],
        ["Taille des classes, Tennessee", "13-17 contre 22-25", verif("star_tailles")],
+       ["Avance des petites classes dès la fin de la première année", "5 points de rang centile", "vérifié dans l'article le 26 novembre 2026 : Krueger et Whitmore, 2001 ; davantage pour les élèves pauvres et les minorités"],
        ["Examen d'entrée à l'université, petites classes contre classes normales", "43,7 % contre 40,0 %", verif("star_examen")],
        ["CP en éducation prioritaire renforcée", "22 puis 13 élèves", verif("cp_taille")],
        ["Effet du dédoublement en fin de CE1, en part de l'écart de départ, français et maths", "16 % et 38 %", verif("cp_effet")],
+       ["Effet du dédoublement à l'entrée en sixième, en maths, deuxième puis troisième génération", "+ 0,036 puis + 0,070 écart-type", "vérifié dans la source le 30 novembre 2026 : DEPP, document de travail n° 2026-E18 ; rien pour la première génération ; aucun effet durable en français"],
        ["Élèves par classe au lycée général et technologique", fc["lycee_txt"], verif("lycee")],
      ])}''',
      [("Écriture du script", "Hanna Bony", "fait"), ("Relecture scientifique extérieure", "à compléter", "demandée"),
@@ -590,3 +634,246 @@ page("migrant-ou-refugie.html", "Migrant ou réfugié : est-ce la même chose ?"
        ["Personnes protégées par l'Ofpra", fm["ofpra_txt"], verif("ofpra")],
      ])}''',
      rel_auteur("Marine de Talancé", "de la chercheuse"))
+
+# =====================================================================================
+# 8-10. Violences conjugales (Hanna) — scripts relus et validés par Daniel Pérez-Parra
+DPP = f'<a href="{L["perez_parra"]}">Daniel Pérez-Parra</a>'
+ECOUTE = f'''<div class="principe"><p>Victime ou témoin de violences : appelez le 3919, Violences Femmes Info. C'est gratuit, anonyme, et ouvert jour et nuit. En cas de danger immédiat : le 17.</p></div>
+
+  <p>Le 3919 est géré par la {a("fnsf", "Fédération nationale Solidarité Femmes")}. Pour toutes les victimes, le 116 006 de {a("france_victimes", "France Victimes")} est aussi gratuit et ouvert tous les jours. La vidéo se termine par le 3919, dit à voix haute, et ces associations défilent au générique.</p>'''
+def rel_violences():
+    return [("Écriture du script", "Hanna Bony", "fait"), ("Relecture scientifique", "Daniel Pérez-Parra", "fait"),
+            ("Relecture par le comité", "à compléter", "en cours"), ("Accord de la chercheuse sur la version montée", "Hanna Bony", "en cours")]
+
+
+F_V = {
+ "victimes": "vérifié dans la source le 30 novembre 2026 : SSMSI, 5 novembre 2026",
+ "hausse": "vérifié dans la source le 30 novembre 2026 : « +9,6 % par an en moyenne » depuis 2016",
+ "anterieurs": "vérifié dans la source le 30 novembre 2026",
+ "plainte": "vérifié dans la source le 30 novembre 2026 : enquête Vécu et ressenti en matière de sécurité 2025, citée par le SSMSI",
+ "plaintes": "vérifié dans l'article publié le 30 novembre 2026 (+ 22 % dans la version de 2021)",
+ "delai": "vérifié le 30 novembre 2026 : − 61 % dans la version de 2021 ; l'article publié de 2024 donne une baisse de 38 à 66 %, soit 40 à 69 jours, selon le calcul",
+ "protection": "vérifié dans l'article publié le 30 novembre 2026 ; pour les homicides, l'article dit ne pas trouver de résultat concluant, et ne peut pas exclure un effet",
+ "periode": "vérifié dans l'article publié le 30 novembre 2026",
+ "loi": "vérifié le 30 novembre 2026 : texte adopté n° 356, article 5 ; en première lecture au Sénat",
+ "geddes": "vérifié le 30 novembre 2026 : résumé de l'article publié (− 10 % dans le code postal moyen) ; immeubles concernés et absence d'effet chez les hommes lus dans la version de 2022",
+ "aizer": "vérifié le 30 novembre 2026 : Aizer (2010) écrit « trois quarts » ; Geddes et Holz, version de 2022, citent 80 % en l'attribuant à Aizer",
+}
+SOURCES_TRIB = [
+  f'<strong>García-Hombrados J., Martínez-Matute M. et Villa C.</strong>, « Specialised courts and the reporting of intimate partner violence: Evidence from Spain », <em>Journal of Public Economics</em>, vol. 239, 105243, 2024. Les + 28 % de plaintes, la part d\'affaires classées inchangée, l\'absence d\'effet sur les ordonnances de protection et les violences graves. {a("garcia2024")} · version en accès libre : {a("garcia2024_libre", "wrap.warwick.ac.uk")}',
+  f'<strong>García-Hombrados J. et Martínez-Matute M.</strong>, document de travail IZA n° 14936, décembre 2021 : la première version de l\'étude (+ 22 % de plaintes, − 61 % de délai). Accès libre. {a("garcia2021")}',
+  f'<strong>Assemblée nationale</strong>, proposition de loi apportant une réponse intégrale au phénomène des violences sexuelles et sexistes contre les femmes et les enfants, texte adopté n° 356, 13 octobre 2026 ; l\'article 5 crée le « tribunal des violences sexuelles et intrafamiliales ». {a("loi_integrale", "Texte adopté")} · {a("senat_loi", "Dossier du Sénat")}',
+]
+SOURCES_LOYER = [
+  f'<strong>Geddes E. et Holz N.</strong>, « Housing affordability and domestic violence: The case of San Francisco\'s rent control policies », <em>Journal of Health Economics</em>, vol. 106, 103101, 2026. Accès libre. {a("geddes_holz")} · version de 2022 : {a("geddes_holz_2022", "sites.northwestern.edu")}',
+  f'<strong>Aizer A.</strong>, « The Gender Wage Gap and Domestic Violence », <em>American Economic Review</em>, vol. 100, n° 4, 2010 : les trois quarts des violences contre les femmes sont le fait d\'un partenaire. {a("aizer")}',
+]
+DIFF_TRIB = """<div class="adecider">
+    <span class="etiquette">À AJUSTER DANS LE SCRIPT</span>
+    <p>Deux phrases du script viennent de la version de 2021 de l'étude, et l'article publié en 2024 les nuance. Le délai : « soixante et un pour cent » est le chiffre de 2021 ; l'article publié donne une baisse de 38 à 66 % selon le calcul. On peut dire « les affaires sont jugées beaucoup plus vite : jusqu'à deux mois de moins ». Les homicides : l'article publié ne trouve pas de résultat concluant, sans pouvoir exclure un effet ; « pas moins d'homicides » est plus affirmatif que l'étude. Cet encadré disparaîtra quand la vidéo sera tournée dans sa version corrigée.</p>
+  </div>"""
+DIFF_LOYER = """<div class="adecider">
+    <span class="etiquette">À AJUSTER DANS LE SCRIPT</span>
+    <p>« Huit agressions sur dix sont liées au conjoint » : ce chiffre vient de la version de 2022 de l'étude de San Francisco, qui l'attribue à Aizer (2010). Mais Aizer écrit « trois quarts ». On peut dire « trois agressions sur quatre ». Cet encadré disparaîtra quand la vidéo sera tournée dans sa version corrigée.</p>
+  </div>"""
+
+# ---- 8. 285 000 victimes
+def grille(uid, titre, n_jaune, legende_j, legende_n):
+    b = []
+    for i in range(100):
+        r, c = divmod(i, 10); x = 20 + c * 30; y = 20 + r * 30
+        b.append(f'<rect x="{x}" y="{y}" width="24" height="24" fill="{JAUNE if i < n_jaune else ENCRE}"' + (f' stroke="{ENCRE}" stroke-width="1"' if i < n_jaune else ' fill-opacity="0.12"') + '/>')
+    b.append(f'<rect x="350" y="40" width="24" height="24" fill="{JAUNE}" stroke="{ENCRE}"/>' + texte(384, 57, legende_j, 15, anchor="start", gras=True))
+    b.append(f'<rect x="350" y="90" width="24" height="24" fill="{ENCRE}" fill-opacity="0.12"/>' + texte(384, 107, legende_n, 15, anchor="start"))
+    b.append(texte(350, 170, "sur 100 victimes de violences", 13, anchor="start", cls="gris"))
+    b.append(texte(350, 188, "par leur conjoint ou ex-conjoint", 13, anchor="start", cls="gris"))
+    b.append(texte(350, 206, "(enquête de victimation VRS 2025)", 13, anchor="start", cls="gris"))
+    return svg(uid, titre, 640, 330, "".join(b))
+plainte = grille("v1", "Sur 100 victimes de violences conjugales interrogées dans l'enquête Vécu et ressenti en matière de sécurité, 13 disent avoir porté plainte, 87 non.", 13, "13 ont porté plainte", "87 n'ont pas porté plainte")
+deux = svg("v2", "Quand le nombre de victimes enregistrées monte, deux explications sont possibles : plus de violences, ou plus de victimes qui parlent. Le chiffre seul ne permet pas de trancher.", 640, 210,
+    boite(10, 70, 200, 70, [("Le chiffre monte", True), ("+ 5 % en un an", False)], "noir") +
+    fleche(214, 95, 300, 50) + fleche(214, 115, 300, 160) +
+    boite(305, 15, 325, 65, [("Plus de violences ?", True)], "clair") +
+    boite(305, 130, 325, 65, [("Plus de victimes qui parlent ?", True)], "jaune"))
+
+page("violences-conjugales-285000.html", "285 000 victimes : les violences augmentent-elles ?",
+     "En 2025, 285 000 victimes de violences conjugales ont été enregistrées par la police et la gendarmerie, 5 % de plus qu'en 2024. Ce chiffre compte ce que la police voit, pas tout ce qui se passe. Résumé, graphiques et sources de la vidéo de Hanna Bony.",
+     "Violences sexistes et sexuelles · bientôt",
+     "",
+     "bientôt · script relu et validé par Daniel Pérez-Parra",
+     [("La question", "285 000 victimes de violences conjugales enregistrées en 2025, 5 % de plus en un an : est-ce qu'il y a plus de violences ?"),
+      ("La réponse", "Ce chiffre ne permet pas de le dire. Il compte les victimes que la police et la gendarmerie ont enregistrées, pas toutes les victimes : la plupart ne portent jamais plainte."),
+      ("Résumé", "Le ministère de l'Intérieur a publié en novembre 2026 le nombre de victimes de violences conjugales enregistrées par la police et la gendarmerie en 2025 : 285 000, 5 % de plus qu'en 2024. Plus de huit sur dix sont des femmes, et le chiffre monte de près de 10 % par an depuis 2016. Mais il ne compte que ce que la police voit. Quand le ministère interroge directement la population, seules 13 % des victimes disent avoir porté plainte. Et parmi les victimes enregistrées en 2025, près d'une sur trois signale des violences subies avant 2025 : elle vient seulement de les dire à la police. Quand le chiffre monte, il y a donc deux explications possibles : plus de violences, ou plus de victimes qui parlent. Ce chiffre seul ne peut pas trancher. La vidéo se termine par le 3919."),
+      ("Avec", HB),
+      ("Relecture scientifique", f'Script relu et validé par {DPP}'),
+      ("Source principale", f'<span class="crochet long">{a("ssmsi", "SSMSI, Interstats Info rapide, 5 novembre 2026")}</span>'),
+      ("La limite", "Ni le chiffre enregistré ni l'enquête ne disent à eux seuls si les violences augmentent : le premier dépend de qui porte plainte, la seconde n'interroge qu'un échantillon de la population."),
+      ("Thème", '<a href="violences.html">Violences sexistes et sexuelles</a>'),
+      ("Écoute", "3919, Violences Femmes Info : gratuit, anonyme, jour et nuit")],
+     f'''<p class="chapeau">Chaque année, en novembre, le ministère de l'Intérieur publie le nombre de victimes de violences conjugales enregistrées. Chaque année, il monte. Ce chiffre est exact ; la question est de savoir ce qu'il compte.</p>
+
+  <div class="tuiles">
+    <div class="tuile jaune"><div class="chiffre">285 000</div><p class="quoi">victimes enregistrées en 2025</p><p>par la police et la gendarmerie, soit 5 % de plus qu'en 2024.</p></div>
+    <div class="tuile"><div class="chiffre">84 %</div><p class="quoi">sont des femmes</p><p>Plus de huit victimes enregistrées sur dix.</p></div>
+    <div class="tuile"><div class="chiffre">+ 9,6 %</div><p class="quoi">par an depuis 2016</p><p>en moyenne : le nombre de victimes enregistrées a plus que doublé en neuf ans.</p></div>
+  </div>
+
+  <p>Ce que le chiffre compte, ce sont les victimes <strong>enregistrées</strong> : celles qui sont allées voir la police ou la gendarmerie, ou dont le cas leur a été signalé. Pour savoir combien de victimes ne vont jamais jusque-là, le ministère interroge aussi directement un échantillon de la population, dans une enquête dite de victimation.</p>
+
+  <figure class="figure">
+    {plainte}
+    <figcaption>Dans l'enquête, seules 13 % des victimes de violences conjugales disent avoir porté plainte. Les 285 000 victimes enregistrées ne sont donc qu'une partie de toutes les victimes.<span class="src">[SSMSI, 5 novembre 2026 · enquête Vécu et ressenti en matière de sécurité 2025]</span></figcaption>
+  </figure>
+
+  <p>Autre indice : parmi les victimes enregistrées en 2025, 31 % signalent des violences commises avant 2025. Elles ne viennent pas de les subir ; elles viennent de les dire. Une partie de la hausse vient donc de faits plus anciens qui arrivent enfin jusqu'à la police.</p>
+
+  <figure class="figure">
+    {deux}
+    <figcaption>Quand le chiffre monte, il y a deux explications possibles, et elles ne s'excluent pas. Le chiffre des victimes enregistrées ne permet pas de les séparer.<span class="src">[schéma]</span></figcaption>
+  </figure>
+
+  {ECOUTE}''',
+     ("Ce qu'elle montre, ce qu'elle ne montre pas",
+      ["Ce que compte le chiffre de 285 000 : les victimes enregistrées par la police et la gendarmerie.", "Que la plupart des victimes ne portent pas plainte : 13 % seulement, selon l'enquête.", "Qu'une hausse du chiffre peut venir de plus de violences, ou de plus de victimes qui parlent."],
+      ["Si les violences conjugales augmentent vraiment : le chiffre ne permet pas de le dire.", "Combien il y a de victimes en tout.", "Ce qui fait parler davantage les victimes."],
+      "Elle montre", "Elle ne montre pas"),
+     liste_sources([
+       f'<strong>Ministère de l\'Intérieur, service statistique (SSMSI)</strong>, « Violences conjugales enregistrées par les services de sécurité : nouvelle hausse de 5 % en 2025 », <em>Interstats Info rapide</em>, 5 novembre 2026. Les 285 000 victimes, la hausse de 5 %, la part de femmes, la hausse moyenne depuis 2016, les faits antérieurs, et les 13 % de plaintes tirés de l\'enquête VRS 2025. Accès libre. {a("ssmsi")}',
+     ]),
+     f'''<h3>Les bases de données utilisées</h3>
+
+  <ul>
+    <li><strong>Les procédures enregistrées par la police et la gendarmerie</strong>, que le SSMSI compte chaque année. Elles ne voient que les faits portés à leur connaissance.</li>
+    <li><strong>L'enquête Vécu et ressenti en matière de sécurité (VRS)</strong>, menée par le SSMSI auprès d'un échantillon de la population : elle compte aussi les victimes qui ne sont jamais allées voir la police.</li>
+  </ul>
+
+  ''' + tableau([
+       ["Victimes de violences conjugales enregistrées, 2025", "285 000", F_V["victimes"]],
+       ["Hausse en un an", "+ 5 %", F_V["victimes"]],
+       ["Part de femmes", "84 %", F_V["victimes"]],
+       ["Hausse moyenne par an depuis 2016", "+ 9,6 %", F_V["hausse"]],
+       ["Victimes qui signalent des faits antérieurs à 2025", "31 %", F_V["anterieurs"]],
+       ["Victimes qui disent avoir porté plainte (enquête VRS 2025)", "13 %", F_V["plainte"]],
+     ]),
+     rel_violences())
+
+# ---- 9. Tribunaux spécialisés
+effets = svg("v3", "Effets des tribunaux spécialisés en Espagne : les plaintes augmentent de 28 %, le délai de jugement baisse de 38 à 66 %. Pas de changement net sur les ordonnances de protection, les violences graves et les homicides.", 640, 250,
+    texte(160, 22, "CE QUI CHANGE", 14, gras=True) + texte(480, 22, "CE QUI NE CHANGE PAS", 14, gras=True) +
+    boite(20, 40, 280, 80, [("+ 28 %", True), ("de plaintes", False)], "jaune", fs=22) +
+    boite(20, 140, 280, 80, [("− 38 à − 66 %", True), ("de délai de jugement", False)], "jaune", fs=22) +
+    boite(340, 40, 280, 52, [("Ordonnances de protection", True)], "clair") +
+    boite(340, 104, 280, 52, [("Violences graves", True)], "clair") +
+    boite(340, 168, 280, 52, [("Homicides", True)], "clair") +
+    texte(480, 242, "pas de changement net mesuré", 13, cls="gris"))
+comparaison = svg("v4", "La méthode : les tribunaux ont ouvert district par district ; on compare les districts qui viennent d'en ouvrir un à ceux qui n'en ont pas encore.", 640, 170,
+    boite(10, 30, 255, 80, [("Districts avec tribunal", True), ("ouvert entre 2005 et 2018", False)], "noir") +
+    texte(320, 75, "comparés à", 14, gras=True) +
+    boite(375, 30, 255, 80, [("Districts sans tribunal", True), ("pas encore ouvert", False)], "clair") +
+    texte(320, 150, "l'écart entre les deux mesure l'effet du tribunal", 13, cls="gris"))
+
+page("tribunaux-specialises.html", "Tribunaux spécialisés : ce que l'Espagne a vu",
+     "La loi intégrale crée un tribunal des violences sexuelles et intrafamiliales. En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves. Résumé, schémas et sources de la vidéo de Hanna Bony.",
+     "Violences sexistes et sexuelles · bientôt",
+     "",
+     "bientôt · script relu et validé par Daniel Pérez-Parra",
+     [("La question", "La loi intégrale crée un tribunal spécialisé pour les violences sexuelles et intrafamiliales. L'Espagne en a depuis vingt ans : qu'est-ce que ça a changé ?"),
+      ("La réponse", "Plus de plaintes, jugées plus vite. Pas plus de protection, du moins en Espagne."),
+      ("Résumé", "La loi intégrale, adoptée par l'Assemblée nationale le 13 octobre 2026 et en cours d'examen au Sénat, crée un tribunal des violences sexuelles et intrafamiliales. L'Espagne a des tribunaux spécialisés depuis vingt ans, ouverts petit à petit, district par district. Des économistes ont comparé les districts qui en avaient un à ceux qui n'en avaient pas encore. Là où le tribunal ouvre, les plaintes augmentent de 28 %, sans que la justice en abandonne davantage : ce ne sont pas de fausses plaintes. Les affaires sont aussi jugées beaucoup plus vite : de 38 à 66 % de délai en moins selon l'article publié. Mais sur la protection des victimes, l'étude ne voit pas de changement : pas plus d'ordonnances de protection, pas moins de violences graves, et pas d'effet net sur les homicides. La vidéo se termine par le 3919."),
+      ("Avec", HB),
+      ("Relecture scientifique", f'Script relu et validé par {DPP}'),
+      ("Source principale", f'<span class="crochet long">{a("garcia2024", "García-Hombrados, Martínez-Matute et Villa, Journal of Public Economics, 2024")}</span>'),
+      ("La limite", "Une seule étude, dans un seul pays. Elle ne mesure pas les condamnations, faute de données affaire par affaire. Et la justice française n'est pas la justice espagnole."),
+      ("Thème", '<a href="violences.html">Violences sexistes et sexuelles</a>'),
+      ("Écoute", "3919, Violences Femmes Info : gratuit, anonyme, jour et nuit")],
+     f'''<p class="chapeau">Le texte adopté par l'Assemblée nationale le 13 octobre 2026 crée un « tribunal des violences sexuelles et intrafamiliales ». Pour savoir ce qu'on peut en attendre, on peut regarder un pays qui l'a fait avant nous.</p>
+
+  <p>En Espagne, la loi de 2004 sur les violences de genre a créé des tribunaux spécialisés. Ils n'ont pas ouvert partout le même jour, mais district par district, sur plusieurs années. Ce calendrier permet une comparaison : à un moment donné, certains districts ont déjà leur tribunal, d'autres pas encore.</p>
+
+  <figure class="figure">
+    {comparaison}
+    <figcaption>La méthode de l'étude : comparer, sur la même période, les districts qui ouvrent un tribunal spécialisé à ceux qui n'en ont pas encore.<span class="src">[García-Hombrados, Martínez-Matute et Villa · schéma]</span></figcaption>
+  </figure>
+
+  <figure class="figure">
+    {effets}
+    <figcaption>Là où un tribunal spécialisé ouvre, il y a plus de plaintes, et elles sont jugées plus vite. Sur la protection des victimes, l'étude ne mesure pas de changement.<span class="src">[García-Hombrados, Martínez-Matute et Villa, Journal of Public Economics, 2024]</span></figcaption>
+  </figure>
+
+  <p>La hausse des plaintes n'est pas faite de plaintes infondées : la part des affaires classées sans suite ne bouge pas. Mais l'étude ne trouve aucun effet sur les ordonnances de protection, ni sur les violences graves (celles qui demandent une opération ou des soins longs). Pour les homicides, elle ne trouve pas de résultat concluant : ils sont trop rares pour mesurer un effet avec précision. Un tribunal spécialisé change la façon dont la justice traite les affaires ; il ne suffit pas, à lui seul, à mieux protéger.</p>
+
+  {DIFF_TRIB}
+
+  {ECOUTE}''',
+     ("Ce qu'elle montre, ce qu'elle ne montre pas",
+      ["Qu'en Espagne, les tribunaux spécialisés ont fait monter les plaintes de 28 %.", "Qu'ils ont réduit fortement le délai de jugement, de 38 à 66 %.", "Qu'ils n'ont changé ni les ordonnances de protection, ni les violences graves ; pour les homicides, pas d'effet net."],
+      ["Ce que fera le tribunal français : il n'existe pas encore, et le système judiciaire est différent.", "Si les auteurs sont plus souvent condamnés : l'étude ne le mesure pas.", "S'il faut voter la loi intégrale."],
+      "Elle montre", "Elle ne montre pas"),
+     liste_sources(SOURCES_TRIB),
+     tableau([
+       ["Hausse des plaintes là où le tribunal ouvre", "+ 28 %", F_V["plaintes"]],
+       ["Baisse du délai de jugement", "− 38 à − 66 %", F_V["delai"]],
+       ["Ordonnances de protection, violences graves, homicides", "pas de changement", F_V["protection"]],
+       ["Période étudiée", "2005-2018", F_V["periode"]],
+       ["Adoption de la loi intégrale par l'Assemblée nationale", "13 octobre 2026", F_V["loi"]],
+     ]),
+     rel_violences())
+
+# ---- 10. Le loyer et les violences
+chaine = svg("v5", "Le mécanisme décrit par l'étude : l'encadrement des loyers fait baisser le loyer, donc les tensions d'argent dans le couple, donc les violences.", 640, 150,
+    boite(10, 35, 190, 80, [("Loyer encadré", True), ("San Francisco, 1994", False)], "noir") + fleche(204, 75, 226, 75) +
+    boite(230, 35, 190, 80, [("Moins de tensions", True), ("d'argent dans le couple", False)], "noir") + fleche(424, 75, 446, 75) +
+    boite(450, 35, 180, 80, [("Moins de", True), ("violences", True)], "jaune") +
+    texte(320, 142, "le mécanisme avancé par l'étude", 13, cls="gris"))
+hosp = barres_h("v6", "Effet de l'encadrement des loyers à San Francisco, dans le quartier moyen : environ 10 % de femmes hospitalisées après une agression en moins ; pas d'effet chez les hommes.",
+    [("Femmes", 10, "environ − 10 %", True), ("Hommes", 0.25, "pas d'effet", False)],
+    15, [0, 5, 10, 15], lambda v: "0" if v == 0 else f"− {v} %", "baisse des hospitalisations après une agression, quartier moyen", label_w=120)
+
+page("loyer-et-violences.html", "Le loyer protège-t-il des violences conjugales ?",
+     "À San Francisco, l'encadrement des loyers de 1994 a été suivi d'une baisse d'environ 10 % des hospitalisations de femmes après une agression : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences. Résumé, graphiques et sources de la vidéo de Hanna Bony.",
+     "Violences sexistes et sexuelles · bientôt",
+     "",
+     "bientôt · script relu et validé par Daniel Pérez-Parra",
+     [("La question", "Est-ce qu'un loyer moins cher peut faire reculer les violences conjugales ?"),
+      ("La réponse", "À San Francisco, oui : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences. C'est une seule ville, et une seule étude."),
+      ("Résumé", "En 1994, les habitants de San Francisco votent pour encadrer les loyers des petits immeubles anciens : le propriétaire ne peut plus augmenter le loyer comme il veut. Une étude publiée en 2026 compare les quartiers où beaucoup de logements sont concernés à ceux où il y en a peu, et compte les femmes hospitalisées après une agression. Dans les quartiers concernés, ce nombre baisse d'environ 10 % en moyenne ; chez les hommes, rien ne bouge. L'hôpital ne dit pas qui a frappé, mais pour les femmes, d'autres travaux montrent que la grande majorité des agressions sont le fait du conjoint. Protéger les victimes, c'est les aider à partir ; mais pas seulement. D'après l'étude, quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences. C'est une seule ville, et une seule étude : il reste du travail à faire. La vidéo se termine par le 3919."),
+      ("Avec", HB),
+      ("Relecture scientifique", f'Script relu et validé par {DPP}'),
+      ("Source principale", f'<span class="crochet long">{a("geddes_holz", "Geddes et Holz, Journal of Health Economics, 2026")}</span>'),
+      ("La limite", "Une seule ville et une seule étude. Les hospitalisations ne comptent que les agressions les plus graves, et ne disent pas qui est l'agresseur. Et l'encadrement de San Francisco n'est pas celui des villes françaises."),
+      ("Thème", '<a href="violences.html">Violences sexistes et sexuelles</a> · voir aussi <a href="le-media.html">Pourquoi on ne dit jamais « vrai » ou « faux »</a>, qui part du même encadrement'),
+      ("Écoute", "3919, Violences Femmes Info : gratuit, anonyme, jour et nuit")],
+     f'''<p class="chapeau">Le lien entre un loyer et des violences conjugales ne saute pas aux yeux. Une étude a pourtant trouvé que, dans une ville, une règle sur les loyers a été suivie d'une baisse des agressions contre les femmes.</p>
+
+  <p><strong>San Francisco, 1994.</strong> Par un vote, les habitants étendent l'encadrement des loyers aux petits immeubles anciens, de deux à quatre logements construits avant 1980. Pour les locataires de ces immeubles, le loyer ne peut plus grimper comme le propriétaire le veut. Certains quartiers comptent beaucoup de ces immeubles, d'autres très peu : l'étude compare les uns aux autres, avant et après 1994.</p>
+
+  <figure class="figure">
+    {hosp}
+    <figcaption>Dans un quartier (l'étude raisonne par code postal) qui compte le nombre moyen de logements nouvellement encadrés, les hospitalisations de femmes après une agression baissent d'environ 10 %. Chez les hommes, aucun effet.<span class="src">[Geddes et Holz, Journal of Health Economics, 2026]</span></figcaption>
+  </figure>
+
+  <p>L'hôpital enregistre l'agression, pas l'agresseur. Mais pour les femmes, une autre étude, celle d'Anna Aizer (2010), estime que les trois quarts des violences contre les femmes sont le fait d'un partenaire ; et l'absence d'effet chez les hommes va dans le même sens.</p>
+
+  <figure class="figure">
+    {chaine}
+    <figcaption>Ce que l'étude avance : un loyer qui pèse moins, c'est moins de problèmes d'argent dans le couple, et moins de violences.<span class="src">[Geddes et Holz · schéma]</span></figcaption>
+  </figure>
+
+  <p>Ce n'est pas l'explication qui vient d'abord à l'esprit. On pourrait penser qu'un loyer plus bas aide une victime à partir. L'étude dit autre chose : les violences baissent parce que le couple a moins de difficultés d'argent. Elle note même qu'un loyer encadré peut retenir une victime, qui perdrait son loyer bas en partant. D'où la phrase de la vidéo : protéger les victimes, c'est les aider à partir, mais pas seulement.</p>
+
+  {DIFF_LOYER}
+
+  {ECOUTE}''',
+     ("Ce qu'elle montre, ce qu'elle ne montre pas",
+      ["Qu'à San Francisco, l'encadrement des loyers de 1994 a été suivi de moins d'hospitalisations de femmes après une agression.", "Qu'il n'y a pas eu d'effet chez les hommes.", "Que l'étude l'explique par moins de tensions d'argent dans le couple."],
+      ["Que l'encadrement des loyers en France aurait le même effet : la règle n'est pas la même.", "Que les victimes partent plus tôt : ce n'est pas ce que l'étude trouve.", "Ce qui se passe pour les violences qui ne mènent pas à l'hôpital."],
+      "Elle montre", "Elle ne montre pas"),
+     liste_sources(SOURCES_LOYER),
+     tableau([
+       ["Mécanisme : moins de tensions d'argent dans le couple", "plutôt que : partir plus facilement", "lu dans la version de 2022, qui conclut que ses résultats vont plutôt dans ce sens ; le résumé de l'article publié présente les deux hypothèses"],
+       ["Immeubles concernés par l'encadrement de 1994", "2 à 4 logements, construits avant 1980", F_V["geddes"]],
+       ["Femmes hospitalisées après une agression, quartier moyen", "environ − 10 %", F_V["geddes"]],
+       ["Hommes hospitalisés après une agression", "pas d'effet", F_V["geddes"]],
+       ["Part des violences contre les femmes commises par un partenaire", "3 sur 4", F_V["aizer"]],
+     ]),
+     rel_violences())

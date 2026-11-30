@@ -25,6 +25,19 @@ L = dict(
     insee_chomage="https://www.insee.fr/fr/statistiques/9118603",
     plf2027="https://www.economie.gouv.fr/actualites/video-presentation-du-projet-de-budget-pour-2027",
     ssmsi="https://statistiques.interieur.gouv.fr/ssmsi/publications/violences-conjugales-enregistrees-par-les-services-de-securite-nouvelle-hausse-de-5-en",
+    # ajoutés le 30 novembre 2026 (vidéos sur les violences)
+    garcia2024="https://doi.org/10.1016/j.jpubeco.2024.105243",
+    garcia2024_libre="https://wrap.warwick.ac.uk/188151",
+    garcia2021="https://docs.iza.org/dp14936.pdf",
+    geddes_holz="https://doi.org/10.1016/j.jhealeco.2025.103101",
+    geddes_holz_2022="https://sites.northwestern.edu/egy8582/files/2022/10/GH_10222022.pdf",
+    aizer="https://doi.org/10.1257/aer.100.4.1847",
+    diamond="https://doi.org/10.1257/aer.20181289",
+    loi_integrale="https://www.assemblee-nationale.fr/dyn/17/textes/l17t0356_texte-adopte-seance",
+    senat_loi="https://www.senat.fr/dossier-legislatif/ppl26-045.html",
+    fnsf="https://www.solidaritefemmes.org/",
+    france_victimes="https://www.france-victimes.fr/",
+    perez_parra="https://dperezparra.github.io/fr/",
 )
 F = {
     "chomage": {"statut": V + " (Insee, taux au sens du BIT, France, 15 ans ou plus)"},

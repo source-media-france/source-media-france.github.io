@@ -38,7 +38,7 @@ TH = {k: (n, q, d) for k, n, q, d in THEMES}
 # statut : "date" (sortie prévue à une date), "pilote" (tourné, non publié), "prevue" (date à fixer)
 V = [
  dict(t="Présentation du média", th="le-media", date="2026-12-01", page="presentation-du-media.html", a="HB", duree="45 s",
-      x="Qui nous sommes et comment on travaille : partir d'un chiffre qui circule, lire ce que la recherche en dit, et le raconter en une minute, la source à l'écran."),
+      x="Des chercheurs vont chercher la source de ce qu'on entend partout : un chiffre ou une actu, ce que la recherche en dit, et une minute pour le raconter, la source à l'écran."),
  dict(t="Immigré ou étranger : est-ce la même chose ?", th="immigration", ep=1, date="2026-12-01", page="immigre-ou-etranger.html", a="MT",
       x="La différence entre immigré et étranger, selon l'Insee : on reste immigré toute sa vie, on cesse d'être étranger en devenant français."),
  dict(t="La dette publique, c'est quoi ?", th="dette-publique", ep=1, date="2026-12-01", page="dette-publique-c-est-quoi.html", a="MF",
@@ -46,7 +46,7 @@ V = [
  dict(t="Corruption, épisode 1 : la définition", th="corruption", ep=1, date="2026-12-01", a="AR",
       x="Ce qu'on appelle corruption, et ce qui n'en est pas. Page en préparation."),
  dict(t="Moins d'élèves par classe, ça marche ?", th="education", date="2026-12-01", page="taille-des-classes.html", a="HB", duree="70 s",
-      x="Ce qu'ont montré deux expériences, au Tennessee et dans les CP dédoublés en France, et ce qu'on ne sait pas encore pour le lycée."),
+      x="Ce qu'ont montré le Tennessee et les CP dédoublés en France : ça aide les plus jeunes, surtout les plus défavorisés. Au lycée, personne n'a fait le test."),
  dict(t="Le Français « moyen » existe-t-il ?", th="comprendre-les-chiffres", date="2026-12-06", page="moyenne-mediane.html", a="HB", duree="45 s",
       x="Pourquoi le salaire moyen n'est pas le salaire du milieu, avec les chiffres 2025 de l'Insee : la moyenne et la médiane."),
  dict(t="Migrant ou réfugié : est-ce la même chose ?", th="immigration", ep=2, date="2026-12-07", page="migrant-ou-refugie.html", a="MT",
@@ -59,18 +59,18 @@ V = [
       x="Combien la France dépense pour l'école, et ce que la recherche en dit. Page en préparation."),
  # pilotes
  # date à fixer
- dict(t="Un million, un milliard", th="comprendre-les-chiffres", a="HB", x="Comment comprendre un chiffre en milliards : le diviser par le nombre d'habitants."),
- dict(t="Ce graphique dit-il la vérité ?", th="comprendre-les-chiffres", a="HB", x="Pourquoi il faut regarder d'où part l'échelle d'un graphique avant de regarder les barres."),
- dict(t="Pourquoi on ne dit jamais « vrai » ou « faux »", th="le-media", a="HB", x="Pourquoi un même chiffre peut donner deux titres vrais, et nos quatre réponses possibles."),
- dict(t="Pourquoi on ne nomme jamais personne", th="le-media", a="HB", x="Pourquoi on répond à la phrase, pas à la personne qui l'a dite."),
- dict(t="C'est quoi, une source ?", th="le-media", a="HB", x="Ce qui est une source et ce qui n'en est pas : une source, c'est ce que vous pouvez lire vous-mêmes."),
+ dict(t="Un million, un milliard", th="comprendre-les-chiffres", a="HB", x="Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, puis les 54 milliards du budget 2027 ramenés à chaque habitant."),
+ dict(t="Ce graphique dit-il la vérité ?", th="comprendre-les-chiffres", a="HB", x="Avant de croire un graphique, deux questions : d'où part l'échelle, et quelle durée il montre. Avec le chômage, sur un an puis sur dix ans."),
+ dict(t="Pourquoi on ne dit jamais « vrai » ou « faux »", th="le-media", a="HB", x="Une même mesure peut réussir sur un point et échouer sur un autre : l'encadrement des loyers, et nos quatre réponses possibles."),
+ dict(t="Pourquoi on ne nomme jamais personne", th="le-media", a="HB", x="Pourquoi on répond à la phrase, pas à la personne : la même phrase, dans trois bouches différentes."),
+ dict(t="C'est quoi, une source ?", th="le-media", a="HB", x="Une source, c'est ce que vous pouvez lire vous-mêmes ; une source fiable dit qui a compté, et comment."),
  dict(t="Et si on se trompe ?", th="le-media", a="HB", x="Ce qu'on fait quand on se trompe : on corrige en public, jamais en silence."),
  dict(t="Combien y a-t-il d'immigrés en France ?", th="immigration", ep=3, a="MT", x="Pourquoi on entend des chiffres si différents : ça dépend de qui compte, et comment."),
  dict(t="Faut-il s'inquiéter de la dette ?", th="dette-publique", ep=3, a="MF", x="Pourquoi tout dépend de la taille de la dette par rapport à l'économie. Titre provisoire."),
  dict(t="Corruption, épisode 3 : la lutte", th="corruption", ep=3, a="AR", x="Ce qui marche contre la corruption. Titre provisoire."),
- dict(t="285 000 victimes : les violences augmentent-elles ?", th="violences", a="HB", x="Ce que compte le chiffre des violences conjugales enregistrées, et pourquoi il ne suffit pas à dire si les violences augmentent."),
- dict(t="Tribunaux spécialisés : ce que l'Espagne a vu", th="violences", a="HB", x="Ce qu'ont changé, en Espagne, les tribunaux spécialisés dans les violences conjugales : plus de plaintes, jugées plus vite, pas moins d'homicides."),
- dict(t="Le loyer protège-t-il des violences conjugales ?", th="violences", a="HB", x="Ce qu'une étude sur San Francisco a trouvé : pouvoir payer un logement, c'est pouvoir partir."),
+ dict(t="285 000 victimes : les violences augmentent-elles ?", th="violences", a="HB", page="violences-conjugales-285000.html", x="Ce que compte le chiffre des violences conjugales enregistrées : ce que la police voit, pas tout ce qui se passe."),
+ dict(t="Tribunaux spécialisés : ce que l'Espagne a vu", th="violences", a="HB", page="tribunaux-specialises.html", x="En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves."),
+ dict(t="Le loyer protège-t-il des violences conjugales ?", th="violences", a="HB", page="loyer-et-violences.html", x="Ce qu'une étude sur San Francisco a trouvé : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences."),
 ]
 
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
@@ -154,7 +154,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 <meta name="description" content="{desc}">
 <link rel="icon" href="{p}assets/logo/logo-jaune.png">
 {FONTS}
-<link rel="stylesheet" href="{p}style.css?v=20261128">
+<link rel="stylesheet" href="{p}style.css?v=20261130">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -176,7 +176,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 </div></main>
 
 {footer(p)}
-<script src="{p}site.js?v=20261128"></script>
+<script src="{p}site.js?v=20261130"></script>
 </body>
 </html>
 '''
@@ -298,7 +298,7 @@ doc("a-propos.html", "Notre mission · SOURCE ?", "La mission de SOURCE ?, ce qu
 # ------------------------------------------------------------------ 5. Qui sommes-nous ?
 LIENS = {
     "HB": [("Site", "https://hannabony.com/"), ("LinkedIn", "https://www.linkedin.com/in/hannabony/")],
-    "MC": [("Site", "https://melchiorclerc.github.io/")],
+    "MC": [("Site", "https://melchiorclerc.github.io/"), ("LinkedIn", "https://www.linkedin.com/in/melchior-clerc-443851200/")],
     "MT": [("Site", "https://marinedetalance.weebly.com/"), ("LinkedIn", "https://www.linkedin.com/in/marine-de-talanc%C3%A9-71893b46/")],
     "MF": [("Site", "https://marinferry.github.io/"), ("LinkedIn", "https://www.linkedin.com/in/marin-ferry/")],
     "AR": [("LinkedIn", "https://www.linkedin.com/in/andrearouchon/")],
@@ -333,10 +333,13 @@ for k, role in MEMBRES:
     nom, titre, etab = PERS[k]
     initiales = "".join(w[0] for w in nom.replace("de ", "").split())
     t = f"{titre} · {etab}"
+    slug = nom.lower().replace(" ", "-").replace("é", "e")
+    if os.path.exists(os.path.join(SITE, "assets/equipe", slug + ".jpg")):
+        portrait = f'<img class="portrait" src="assets/equipe/{slug}.jpg" alt="Photo de {nom}" width="96" height="96">'
+    else:
+        portrait = f'<!-- Photo : déposer assets/equipe/{slug}.jpg (carrée, 600 px), puis relancer outils/refonte.py -->\n      <div class="portrait" aria-hidden="true">{initiales}</div>'
     fiches.append(f'''    <article class="membre">
-      <!-- Pour mettre une photo : déposer assets/equipe/{nom.lower().replace(" ", "-").replace("é", "e")}.jpg (carrée), puis remplacer la ligne suivante par
-           <img class="portrait" src="assets/equipe/{nom.lower().replace(" ", "-").replace("é", "e")}.jpg" alt="{nom}"> -->
-      <div class="portrait" aria-hidden="true">{initiales}</div>
+      {portrait}
       <div>
         <h3>{nom}</h3>
         <p class="titre-membre">{t}</p>

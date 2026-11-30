@@ -5,3 +5,8 @@ Chaque ligne donne la valeur, le champ (population, lieu, annee), la source ou l
 "verifie" quand le chiffre a ete relu a la source, "a verifier" quand il vient d'une premiere lecture, "calcul" quand il est deduit des lignes precedentes.
 
 Les bases de donnees d'origine ne sont pas copiees ici : chaque page de video renvoie vers le site qui les publie (Insee, Sante publique France, CIRC...).
+
+Feuilles de calcul de Marin Ferry (serie Dette publique), telles qu'il les a utilisees pour ses graphiques :
+- Dossier_dette/Finance_publique_france_SOURCE.xlsx : solde des administrations publiques par sous-secteur depuis 1949 (Insee, comptes nationaux annuels base 2020), et dette trimestrielle de Maastricht depuis 2000 (Insee).
+- Finance_publique_UE_SOURCE.xlsx : solde et dette des administrations publiques des pays de l'Union europeenne depuis 2004, en millions d'euros (Eurostat, gov_10dd_edpt1, extrait le 3 novembre 2026).
+- dette-deficit-france-2004-2025.csv : la dette de fin d'annee et le solde public de la France, 2004-2025, tires du premier fichier.
