@@ -20,7 +20,6 @@ EXPL = {
  "migrant-ou-refugie.html": "Pourquoi « migrant » est un mot large et « réfugié » un statut précis, défini par la Convention de Genève de 1951.",
  "un-million-un-milliard.html": "Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, puis les 54 milliards du budget 2027 ramenés à chaque habitant.",
  "ce-graphique-dit-il-la-verite.html": "Avant de croire un graphique, deux questions : d'où part l'échelle, et quelle durée il montre. Avec le chômage, sur un an puis sur dix ans.",
- "corruption-c-est-quoi.html": "Ce que les chercheurs appellent corruption, et ses trois formes dans une démocratie : la grande corruption, la corruption bureaucratique et la corruption législative.",
 }
 GRIS_C = ' class="gris"'
 MONO_C = ' class="mono"'
@@ -213,7 +212,7 @@ page("immigre-ou-etranger.html", "Immigré ou étranger : est-ce la même chose 
 
   <figure class="figure">
     {venn}
-    <figcaption>Immigrés et étrangers : deux groupes qui ne se confondent pas. Environ un immigré sur trois est français ; {fi['etr_nes_france_phrase']} d'étrangers sont nés en France.<span class="src">[Insee, {fi['annee']} · L'essentiel sur les immigrés et les étrangers]</span></figcaption>
+    <figcaption>Immigrés et étrangers : deux groupes qui ne se confondent pas. Environ un immigré sur trois est français ; {fi['etr_nes_france_phrase']} d'étrangers sont nés en France.<span class="src">[Insee, 2026 · L'essentiel sur les immigrés et les étrangers]</span></figcaption>
   </figure>
 
   <p>Quand un chiffre sur l'immigration circule, la première question à poser est donc : de qui parle-t-on, des immigrés ou des étrangers ? Les deux chiffres sont justes, mais ils ne comptent pas les mêmes personnes.</p>''',
@@ -222,7 +221,7 @@ page("immigre-ou-etranger.html", "Immigré ou étranger : est-ce la même chose 
       ["Combien de personnes arrivent en France chaque année : c'est une autre question, et un autre chiffre.", "Ce que coûte ou rapporte l'immigration.", "La différence entre migrant et réfugié : c'est l'épisode suivant."],
       "Elle montre", "Elle ne montre pas"),
      liste_sources([
-       f'<strong>Insee</strong>, « L\'essentiel sur les immigrés et les étrangers », {fi["annee"]}. Les définitions, et les chiffres du recensement. Accès libre. {a("insee_immig")}',
+       f'<strong>Insee</strong>, « L\'essentiel sur les immigrés et les étrangers », 2026. Les définitions, et les chiffres du recensement. Accès libre. {a("insee_immig")}',
        f'<strong>Insee</strong>, « S\'y retrouver dans les chiffres de l\'immigration », blog de l\'Insee. Pourquoi plusieurs chiffres circulent. Accès libre. {a("insee_blog_immig")}',
      ]),
      f'''<h3>Les bases de données utilisées</h3>
@@ -886,7 +885,8 @@ page("loyer-et-violences.html", "Le loyer protège-t-il des violences conjugales
      rel_violences())
 
 # =====================================================================================
-# 11-13. Vidéos prêtes ajoutées le 1er décembre 2026 : million/milliard, graphique (Hanna), corruption 1 (Andrea)
+# 11-12. Vidéos prêtes ajoutées le 1er décembre 2026 : million/milliard, graphique (Hanna).
+# La page de l'épisode 1 sur la corruption (videos/corruption-definition.html) est écrite à la main par Andrea : ne pas la générer ici.
 AR = '<span class="cartouche">Andrea Rouchon · Doctorant en économie · Université Gustave Eiffel</span>'
 def rel_simple(nom, chercheur="du chercheur"):
     return [("Écriture du script", nom, "fait"), ("Tournage et montage", "comité", "fait"),
@@ -1040,67 +1040,3 @@ page("ce-graphique-dit-il-la-verite.html", "Ce graphique dit-il la vérité ?",
        ["Hauteur des barres sur le premier graphique", "0,2 et 0,6 : trois fois plus", "calcul : 7,8 − 7,6 et 8,2 − 7,6"],
      ])}''',
      rel_simple("Hanna Bony", "de la chercheuse"))
-
-# ---- 13. La corruption, c'est quoi ? (Andrea)
-jain_schema = svg("k1", "Trois formes de corruption au-dessus de la population : 1, la grande corruption des responsables politiques ; 2, la corruption bureaucratique de l'administration et de la justice ; 3, la corruption législative des élus.", 640, 300,
-    boite(10, 20, 195, 70, [("Responsables politiques", True), ("1 · grande corruption", False)], "noir", fs=14) +
-    boite(222, 20, 195, 70, [("Administration, justice", True), ("2 · bureaucratique", False)], "noir", fs=14) +
-    boite(435, 20, 195, 70, [("Élus qui font la loi", True), ("3 · législative", False)], "noir", fs=14) +
-    "".join(f'<line x1="{x}" y1="96" x2="{x}" y2="198" stroke="{ENCRE}" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#fl)"/>' for x in (107, 320, 532)) +
-    texte(117, 152, "politiques publiques", 12, anchor="start", cls="gris") + texte(330, 152, "services, décisions", 12, anchor="start", cls="gris") + texte(542, 152, "lois, votes", 12, anchor="start", cls="gris") +
-    boite(10, 205, 620, 60, [("La population", True)], "jaune") +
-    texte(320, 290, "d'après Jain (2001), figure 1", 12, cls="gris"))
-definition = '''<div class="tuiles">
-    <div class="tuile"><p class="quoi">Le pouvoir d'une fonction publique</p><p>La corruption suppose un pouvoir public : une fraude entre particuliers n'en est pas.</p></div>
-    <div class="tuile jaune"><p class="quoi">à des fins personnelles</p><p>Ce pouvoir sert l'intérêt de celui qui le détient.</p></div>
-    <div class="tuile"><p class="quoi">en violation des règles en vigueur</p><p>Ce qui compte comme corruption dépend donc des règles du pays.</p></div>
-  </div>'''
-
-page("corruption-c-est-quoi.html", "La corruption, c'est quoi ?",
-     "La corruption, c'est utiliser à des fins personnelles le pouvoir d'une fonction publique, en violation des règles en vigueur. Dans les démocraties, elle prend trois formes : grande, bureaucratique, législative. Résumé, schémas et sources de la vidéo d'Andrea Rouchon.",
-     "Corruption · épisode 1 · sortie le mardi 1<sup>er</sup> décembre",
-     "",
-     "sortie le mardi 1<sup>er</sup> décembre 2026",
-     [("La question", "Qu'est-ce que la corruption, exactement ?"),
-      ("La réponse", "Utiliser à des fins personnelles le pouvoir que donne une fonction publique, en violation des règles en vigueur. Dans les sociétés démocratiques, elle prend trois formes : la grande corruption, la corruption bureaucratique et la corruption législative."),
-      ("Résumé", "« J'espère renaître douanier » : c'est ce qu'a lancé le patron d'une entreprise industrielle thaïlandaise à un économiste qui l'interrogeait sur la corruption dans le commerce extérieur. Quand un dirigeant bien payé envie un poste public mal payé, la corruption pose probablement un problème. Mais qu'est-ce que la corruption ? Sa définition précise fait débat ; les chercheurs s'accordent sur un point : c'est utiliser le pouvoir d'une fonction publique à des fins personnelles, en violation des règles en vigueur. Elle prend trois formes. La grande corruption : des responsables politiques orientent les politiques publiques pour servir leurs intérêts, et elle est difficile à repérer, parce qu'une décision corrompue peut toujours être défendue au nom de l'intérêt général. La corruption bureaucratique : on paie un fonctionnaire pour obtenir un service dû, un service qui n'aurait pas dû l'être, ou pour aller plus vite ; la corruption de la justice entre dans cette catégorie. La corruption législative : des groupes d'intérêt achètent le vote de parlementaires, ou des voix sont achetées, celles des électeurs ou celles des élus. Certaines pratiques sont à la frontière du légal : cadeaux, dons de campagne, lobbying, emploi promis à un fonctionnaire après son départ. Tout dépend des règles et des circonstances. Reste à la mesurer : ce sera l'épisode 2."),
-      ("Avec", AR),
-      ("Source principale", f'<span class="crochet long">{a("svensson2005", "Svensson, 2005, Journal of Economic Perspectives")}</span> <span class="crochet long">{a("jain2001", "Jain, 2001, Journal of Economic Surveys")}</span>'),
-      ("La limite", "C'est une définition, pas une mesure : la vidéo ne dit pas combien il y a de corruption, ni où. C'est le sujet de l'épisode 2."),
-      ("Thème", '<a href="corruption.html">Corruption</a>')],
-     f'''<p class="chapeau">Le mot « corruption » sert à beaucoup de choses. Pour pouvoir l'étudier, et plus tard la mesurer, les chercheurs ont besoin d'une définition. Celle-ci tient en trois morceaux.</p>
-
-  {definition}
-
-  <p>Cette définition laisse de côté des actes illégaux comme la fraude ou le blanchiment : ils ne deviennent de la corruption que lorsqu'un détenteur de pouvoir public y prend part. Et le dernier morceau, « en violation des règles », fait dépendre la corruption des lois de chaque pays.</p>
-
-  <figure class="figure">
-    {jain_schema}
-    <figcaption>Les trois formes de corruption dans une démocratie, selon qui détient le pouvoir dont on abuse.<span class="src">[Jain, 2001, Journal of Economic Surveys · schéma redessiné]</span></figcaption>
-  </figure>
-
-  <p><strong>La grande corruption</strong> est le fait des responsables politiques qui orientent les politiques publiques, ou leur application, à leur profit. C'est la plus difficile à repérer : une décision corrompue peut toujours se défendre au nom de l'intérêt général, d'une partie de la population, ou de bénéfices futurs.</p>
-
-  <p><strong>La corruption bureaucratique</strong> est celle des fonctionnaires, dans leurs rapports avec le public ou avec leurs supérieurs. Sa forme la plus courante, la petite corruption : payer pour obtenir un service auquel on a droit, un service qui ne devrait pas être disponible, ou pour accélérer une démarche. Les pots-de-vin versés à la justice entrent aussi dans cette catégorie.</p>
-
-  <p><strong>La corruption législative</strong> porte sur le vote de ceux qui font la loi : des groupes d'intérêt soudoient des parlementaires pour une loi qui leur rapporte. Elle comprend l'achat de voix, celles des électeurs par un élu, ou celles des parlementaires par le gouvernement.</p>
-
-  <div class="principe"><p>La corruption est un résultat : le reflet des institutions juridiques, économiques, culturelles et politiques d'un pays. Certaines pratiques sont à la frontière du légal, comme un cadeau, un don de campagne, un paiement de lobbying, ou un emploi promis à un fonctionnaire chargé de contrôler l'entreprise qui l'embauchera. Tout dépend des règles, et des circonstances.</p></div>''',
-     ("Ce qu'elle montre, ce qu'elle ne montre pas",
-      ["La définition de la corruption sur laquelle les chercheurs s'accordent.", "Ses trois formes dans les sociétés démocratiques.", "Que la frontière entre légal et illégal dépend des règles de chaque pays."],
-      ["Combien il y a de corruption, ni dans quels pays : c'est l'épisode 2.", "Ce qui marche pour la réduire.", "La corruption entre entreprises privées, que la définition laisse de côté."],
-      "Elle montre", "Elle ne montre pas"),
-     liste_sources([
-       f'<strong>Svensson J.</strong>, « Eight Questions about Corruption », <em>Journal of Economic Perspectives</em>, vol. 19, n° 3, 2005, p. 19-42. L\'anecdote du patron thaïlandais (p. 19, traduite), la corruption comme résultat des institutions (p. 20), les pratiques à la frontière du légal (p. 21). Accès libre. {a("svensson2005")}',
-       f'<strong>Jain A. K.</strong>, « Corruption: A Review », <em>Journal of Economic Surveys</em>, vol. 15, n° 1, 2001, p. 71-121. La définition de consensus (p. 73), les trois formes de corruption et leur schéma (figure 1, p. 73-75). {a("jain2001")}',
-     ]),
-     f'''<p>Cette vidéo ne cite pas de chiffre : elle définit. Voici où chaque passage se trouve dans les deux articles.</p>
-
-  {tableau([
-       ["« J'espère renaître douanier »", "Svensson, p. 19", "vérifié dans l'article le 1er décembre 2026 : « I hope to be reborn as a custom official »"],
-       ["La définition de consensus", "Jain, p. 73", "vérifié dans l'article le 1er décembre 2026"],
-       ["Les trois formes : grande, bureaucratique, législative", "Jain, p. 73-75", "vérifié dans l'article le 1er décembre 2026"],
-       ["La corruption, reflet des institutions", "Svensson, p. 20", "vérifié dans l'article le 1er décembre 2026"],
-       ["Cadeaux, dons de campagne, lobbying, emploi promis", "Svensson, p. 21", "vérifié dans l'article le 1er décembre 2026"],
-     ], entetes=("Ce que dit la vidéo", "Où", "Statut"))}''',
-     rel_simple("Andrea Rouchon"))

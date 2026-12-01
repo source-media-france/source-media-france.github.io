@@ -92,7 +92,7 @@ Ces points sont marqués dans les pages par un encadré gris « EN DISCUSSION »
 - **La règle de relecture** : un second chercheur quand le sujet le justifie (texte actuel), ou deux pairs extérieurs pour chaque vidéo (point 3). `methode.html`, section 7.
 - **Les corrections graduées** : coquille en description, vidéo pour une erreur de fond (point 2). `methode.html` section 10 et `corrections.html`.
 - **L'adresse de courriel** de contact. `a-propos.html`, section 8, et `corrections.html`.
-- **Les vidéos d'Andrea sur la corruption** : pas encore de script, donc pas de page.
+- **Les vidéos d'Andrea sur la corruption** : cinq épisodes. Page de l'épisode 1 créée, sources à compléter. Épisodes 2 à 5 : pas encore de script, titres provisoires, dates des épisodes 4 et 5 à fixer.
 - **La vidéo sur la taille des classes** : deux phrases du script à corriger (encadré sur sa page).
 - **Les sources de Marin** : à confirmer, et la source des graphiques de sa deuxième vidéo.
 - **Les photos** des membres, sur `equipe.html` (les liens sont en place).

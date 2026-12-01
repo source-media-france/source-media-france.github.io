@@ -5,11 +5,6 @@ LEG = {'ce-graphique-dit-il-la-verite.html': ['Ce graphique dit-il la vérité ?
                                         "Avant de croire un graphique, regardez deux choses : d'où part l'échelle, et quelle durée il montre.",
                                         "Avec Hanna Bony, doctorante en économie, Université Gustave Eiffel. Les prises de position n'engagent que leur auteur.",
                                         'Sources : Insee, Informations rapides n° 270, 10 novembre 2026 ; Insee, Informations rapides, 17 novembre 2016.'],
- 'corruption-c-est-quoi.html': ["La corruption, c'est quoi ?",
-                                'Utiliser à des fins personnelles le pouvoir conféré par une fonction publique, en violation des règles en vigueur.',
-                                'Dans les sociétés démocratiques, elle prend trois formes : la grande corruption, la corruption bureaucratique et la corruption législative.',
-                                "Avec Andrea Rouchon, doctorant en économie, Université Gustave Eiffel. Les prises de position n'engagent que leur auteur.",
-                                'Sources : Svensson (2005), Journal of Economic Perspectives ; Jain (2001), Journal of Economic Surveys.'],
  'dette-publique-c-est-quoi.html': ["La dette publique, c'est quoi ?",
                                     "C'est la dette des administrations publiques : l'État, les collectivités locales et la Sécurité sociale. Quand leurs recettes ne couvrent pas leurs dépenses, "
                                     "elles empruntent : c'est ce qui crée la dette.",

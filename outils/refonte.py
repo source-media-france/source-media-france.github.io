@@ -29,7 +29,7 @@ THEMES = [
     ("comprendre-les-chiffres", "Comprendre les chiffres", "Comment lire un chiffre ou une étude sans se faire avoir ?", "Une série de fond, sans lien avec l'actualité : une confusion par vidéo. Les autres séries y renvoient au lieu de tout réexpliquer."),
     ("immigration", "Immigration", "Que peut-on affirmer avec certitude sur l'immigration en France ?", "Une série de Marine de Talancé. On commence par les mots : sans les définitions, aucun chiffre ne se comprend."),
     ("dette-publique", "Dette publique", "La dette publique est-elle un vrai problème, et pour qui ?", "Une série de Marin Ferry : ce qu'est la dette, pourquoi elle augmente, puis s'il faut s'en inquiéter."),
-    ("corruption", "Corruption", "Comment définir, mesurer et combattre la corruption ?", "Une série d'Andrea Rouchon en trois épisodes : la définition, la mesure, la lutte. Les titres sont provisoires."),
+    ("corruption", "Corruption", "Comment définir, mesurer, expliquer et combattre la corruption ?", "Une série d'Andrea Rouchon en cinq épisodes."),
     ("education", "Éducation", "Parmi les mesures dont on parle à l'école, lesquelles ont fait leurs preuves ?", "Ce que la recherche a mesuré sur l'école, mesure par mesure."),
     ("violences", "Violences sexistes et sexuelles", "Que sait-on de ce qui réduit les violences conjugales ?", "Un sujet sensible : chaque vidéo est relue par le comité, et le numéro d'écoute 3919 est à l'écran."),
 ]
@@ -43,8 +43,8 @@ V = [
       x="La différence entre immigré et étranger, selon l'Insee : on reste immigré toute sa vie, on cesse d'être étranger en devenant français."),
  dict(t="La dette publique, c'est quoi ?", th="dette-publique", ep=1, date="2026-12-01", page="dette-publique-c-est-quoi.html", a="MF",
       x="Qui emprunte quand on parle de dette publique, et comment un déficit se transforme en dette."),
- dict(t="La corruption, c'est quoi ?", th="corruption", ep=1, date="2026-12-01", page="corruption-c-est-quoi.html", a="AR",
-      x="Ce que les chercheurs appellent corruption, et ses trois formes dans une démocratie : la grande corruption, la corruption bureaucratique et la corruption législative."),
+ dict(t="La corruption, c'est quoi ?", th="corruption", ep=1, date="2026-12-01", page="corruption-definition.html", a="AR",
+      x="Utiliser le pouvoir lié à une fonction publique à des fins personnelles, en violation de règles en vigueur. Dans les sociétés démocratiques, elle prend trois formes : grande, bureaucratique et législative. Ces formes reflètent les institutions de chaque pays, et la frontière avec certaines pratiques légales est parfois floue."),
  dict(t="Moins d'élèves par classe, ça marche ?", th="education", date="2026-12-01", page="taille-des-classes.html", a="HB", duree="70 s",
       x="Ce qu'ont montré le Tennessee et les CP dédoublés en France : ça aide les plus jeunes, surtout les plus défavorisés. Au lycée, personne n'a fait le test."),
  dict(t="Le Français « moyen » existe-t-il ?", th="comprendre-les-chiffres", date="2026-12-06", page="moyenne-mediane.html", a="HB", duree="45 s",
@@ -53,8 +53,8 @@ V = [
       x="Pourquoi « migrant » est un mot large et « réfugié » un statut précis, défini par la Convention de Genève de 1951."),
  dict(t="Pourquoi la dette publique augmente-t-elle ?", th="dette-publique", ep=2, date="2026-12-09", page="dette-publique-pourquoi-elle-augmente.html", a="MF",
       x="La différence entre le déficit et la dette, et pourquoi la dette monte tant que le déficit dépasse ce qui est remboursé : l'image de la baignoire."),
- dict(t="Corruption, épisode 2 : la mesure", th="corruption", ep=2, date="2026-12-11", a="AR",
-      x="Comment mesure-t-on quelque chose de caché ? Page en préparation."),
+ dict(t="Peut-on mesurer la corruption ?", th="corruption", ep=2, date="2026-12-11", a="AR", x=""),
+ dict(t="Pourquoi la corruption varie-t-elle d'un pays à l'autre ?", th="corruption", ep=3, date="2026-12-16", a="AR", x=""),
  dict(t="Les dépenses d'éducation en France", th="education", date="2026-12-14", a="MT",
       x="Combien la France dépense pour l'école, et ce que la recherche en dit. Page en préparation."),
  # pilotes
@@ -67,7 +67,8 @@ V = [
  dict(t="Et si on se trompe ?", th="le-media", a="HB", x="Ce qu'on fait quand on se trompe : on corrige en public, jamais en silence."),
  dict(t="Combien y a-t-il d'immigrés en France ?", th="immigration", ep=3, a="MT", x="Pourquoi on entend des chiffres si différents : ça dépend de qui compte, et comment."),
  dict(t="Faut-il s'inquiéter de la dette ?", th="dette-publique", ep=3, a="MF", x="Pourquoi tout dépend de la taille de la dette par rapport à l'économie. Titre provisoire."),
- dict(t="Corruption, épisode 3 : la lutte", th="corruption", ep=3, a="AR", x="Ce qui marche contre la corruption. Titre provisoire."),
+ dict(t="Quelles sont les conséquences de la corruption sur l'économie ?", th="corruption", ep=4, a="AR", x=""),
+ dict(t="Comment lutter contre la corruption ?", th="corruption", ep=5, a="AR", x=""),
  dict(t="285 000 victimes : les violences augmentent-elles ?", th="violences", a="HB", page="violences-conjugales-285000.html", x="Ce que compte le chiffre des violences conjugales enregistrées : ce que la police voit, pas tout ce qui se passe."),
  dict(t="Tribunaux spécialisés : ce que l'Espagne a vu", th="violences", a="HB", page="tribunaux-specialises.html", x="En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves."),
  dict(t="Le loyer protège-t-il des violences conjugales ?", th="violences", a="HB", page="loyer-et-violences.html", x="Ce qu'une étude sur San Francisco a trouvé : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences."),
@@ -81,7 +82,7 @@ def date_long(iso, jour=True):
     n = "1<sup>er</sup>" if d.day == 1 else str(d.day)
     return (JOURS[d.weekday()] + " " if jour else "") + f"{n} {MOIS[d.month-1]}"
 
-def carte(v, prefix="", montrer_theme=False, montrer_date=True):
+def carte(v, prefix="", montrer_theme=False, montrer_date=True, vide=""):
     bits = []
     if montrer_theme: bits.append(TH[v["th"]][0])
     if v.get("ep"): bits.append(f"épisode {v['ep']}")
@@ -89,7 +90,8 @@ def carte(v, prefix="", montrer_theme=False, montrer_date=True):
         if montrer_date: bits.append("sortie le " + date_long(v["date"]))
     else: bits.append("bientôt")
     h3 = f'<h3><a href="{prefix}{v["page"]}">{v["t"]}</a></h3>' if v.get("page") else f'<h3>{v["t"]}</h3>'
-    p = f'<p>{v["x"]}</p>' if v.get("page") else f'<p class="gris">{v["x"]}</p>'
+    x = v["x"] or vide
+    p = "" if not x else f'<p>{x}</p>' if v.get("page") else f'<p class="gris">{x}</p>'
     if v.get("a"):
         nom, titre, etab = PERS[v["a"]]
         sous = f'<span class="qui-titre">{titre} · {etab}</span>'
@@ -98,12 +100,11 @@ def carte(v, prefix="", montrer_theme=False, montrer_date=True):
         avec = ""
     return f'''    <article class="carte{'' if v.get('page') else ' a-venir'}">
       <span class="format">{" · ".join(bits)}</span>
-      {h3}
-      {p}{avec}
+      {h3}{chr(10) + "      " + p if p else ""}{avec}
     </article>'''
 
-def cartes(vs, prefix="", montrer_theme=False, montrer_date=True):
-    return '  <div class="cartes">\n' + "\n".join(carte(v, prefix, montrer_theme, montrer_date) for v in vs) + '\n  </div>'
+def cartes(vs, prefix="", montrer_theme=False, montrer_date=True, vide=""):
+    return '  <div class="cartes">\n' + "\n".join(carte(v, prefix, montrer_theme, montrer_date, vide) for v in vs) + '\n  </div>'
 
 # ------------------------------------------------------------------ gabarit commun
 def nav(p, cur):
@@ -218,7 +219,7 @@ for k, n, q, d in THEMES:
     autres = " · ".join(f'<a href="{kk}.html">{nn}</a>' for kk, nn, _, _ in THEMES if kk != k)
     main = f'''  <p>{d}</p>
 
-{cartes(vs)}
+{cartes(vs, vide="Le résumé sera disponible à la date de sortie.")}
 
   <p class="meta">Les autres séries : {autres}</p>'''
     doc(f"videos/{k}.html", f"{n} · SOURCE ?", f"{q} Les vidéos SOURCE ? sur ce thème, avec leurs sources et leurs données.",
