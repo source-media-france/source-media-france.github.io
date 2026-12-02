@@ -10,6 +10,8 @@ EMAIL = "source.media.france@gmail.com"
 INSTA = "https://www.instagram.com/source.media.france/"
 TIKTOK = "https://www.tiktok.com/@source.media.france"
 LINKEDIN = "https://www.linkedin.com/company/source-media-france/"
+YOUTUBE = "https://www.youtube.com/@source.media.france"
+FACEBOOK = "https://www.facebook.com/profile.php?id=61597128059710"
 
 UGE = "Université Gustave Eiffel"
 PERS = {
@@ -138,7 +140,7 @@ def footer(p):
     return f'''<footer class="pied"><div class="wrap">
   <p class="signature"><span class="surligne">T'as la source ? On va la chercher.</span></p>
   <p>SOURCE ? est un collectif de chercheurs. Toutes les contributions sont bénévoles ; le média n'a ni financement ni partenaire.</p>
-  <p class="reseaux"><a href="{INSTA}">Instagram</a> · <a href="{TIKTOK}">TikTok</a> · <a href="{LINKEDIN}">LinkedIn</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+  <p class="reseaux"><a href="{INSTA}">Instagram</a> · <a href="{TIKTOK}">TikTok</a> · <a href="{YOUTUBE}">YouTube</a> · <a href="{FACEBOOK}">Facebook</a> · <a href="{LINKEDIN}">LinkedIn</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
   <p>Une erreur dans une vidéo ? <a href="{p}corrections.html">Signalez-la</a>. Vous êtes chercheur ou chercheuse ? <a href="{p}contribuer.html">Proposez un script</a>.</p>
   <p class="meta">Site de coulisses de SOURCE ? · <a href="{p}contact.html">contact</a></p>
 </div></footer>'''
@@ -305,7 +307,7 @@ LIENS = {
     "AR": [("LinkedIn", "https://www.linkedin.com/in/andrearouchon/")],
 }
 MEMBRES = [
-    ("HB", "Membre du comité directeur. Elle publie les vidéos sur Instagram, TikTok et Facebook."),
+    ("HB", "Membre du comité directeur. Elle publie les vidéos sur Instagram, TikTok, YouTube et Facebook."),
     ("MC", "Membre du comité directeur."),
     ("MT", "Membre du comité directeur."),
     ("MF", "Membre du comité directeur. Il publie les vidéos sur LinkedIn."),
@@ -554,6 +556,8 @@ main = f'''  <div class="contacts">
     <a class="contact" href="mailto:{EMAIL}"><span class="format">e-mail</span><strong>{EMAIL}</strong><span>questions, signalements d'erreur, chercheurs intéressés</span></a>
     <a class="contact" href="{INSTA}"><span class="format">Instagram</span><strong>@source.media.france</strong><span>les vidéos et les carrousels</span></a>
     <a class="contact" href="{TIKTOK}"><span class="format">TikTok</span><strong>@source.media.france</strong><span>les vidéos</span></a>
+    <a class="contact" href="{YOUTUBE}"><span class="format">YouTube</span><strong>@source.media.france</strong><span>les vidéos, en Shorts</span></a>
+    <a class="contact" href="{FACEBOOK}"><span class="format">Facebook</span><strong>SOURCE ?</strong><span>les vidéos et les carrousels</span></a>
     <a class="contact" href="{LINKEDIN}"><span class="format">LinkedIn</span><strong>SOURCE ?</strong><span>les vidéos et les nouvelles du collectif</span></a>
   </div>
 
@@ -563,7 +567,7 @@ main = f'''  <div class="contacts">
     <li>Pour <strong>proposer un script</strong> ou <strong>devenir relecteur</strong>, si vous êtes chercheur ou chercheuse : voir <a href="contribuer.html">Contribuer</a>.</li>
     <li>Pour <strong>une question sur une vidéo</strong> : posez-la en commentaire. Une bonne question est souvent le sujet d'une prochaine vidéo.</li>
   </ul>'''
-doc("contact.html", "Contact · SOURCE ?", "Où trouver SOURCE ? : e-mail, Instagram, TikTok et LinkedIn.",
+doc("contact.html", "Contact · SOURCE ?", "Où trouver SOURCE ? : e-mail, Instagram, TikTok, YouTube, Facebook et LinkedIn.",
     "à propos", "Contact", "Où nous trouver, et comment nous écrire.", main, "apropos")
 
 # ------------------------------------------------------------------ 8. Merci
