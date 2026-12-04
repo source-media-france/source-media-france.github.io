@@ -157,7 +157,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 <meta name="description" content="{desc}">
 <link rel="icon" href="{p}assets/logo/logo-jaune.png">
 {FONTS}
-<link rel="stylesheet" href="{p}style.css?v=20261201">
+<link rel="stylesheet" href="{p}style.css?v=20261204">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -179,7 +179,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 </div></main>
 
 {footer(p)}
-<script src="{p}site.js?v=20261201"></script>
+<script src="{p}site.js?v=20261204"></script>
 </body>
 </html>
 '''
@@ -576,6 +576,33 @@ doc("merci.html", "Merci · SOURCE ?", "Votre proposition a bien été envoyée.
 
   <p><a href="videos/calendrier.html">Voir les prochaines vidéos</a> · <a href="index.html">Revenir à l'accueil</a></p>''', "contribuer")
 
+# ------------------------------------------------------------------ Les vidéos publiées, à regarder sur leur page
+# À chaque sortie : ajouter ici la page et l'identifiant YouTube (la fin de l'adresse youtube.com/shorts/…),
+# et la miniature dans assets/videos/<nom de la page>.jpg (600 × 1067).
+YT = {
+    "presentation-du-media": "u5tp_oVbcWs",
+    "immigre-ou-etranger": "XXbsqpyGhyI",
+    "dette-publique-c-est-quoi": "Q-Y9stqWOTo",
+    "corruption-definition": "J5bfzKWu-0A",
+    "taille-des-classes": "Q1ztp5QlJV0",
+}
+def lecteur(t, slug):
+    """Pose le lecteur sous la date de sortie, une seule fois (aussi sur les pages écrites à la main)."""
+    t = re.sub(r'\n\n  <!-- lecteur -->.*?<!-- /lecteur -->', '', t, flags=re.S)
+    if slug not in YT: return t
+    titre = re.search(r'<h1>(.*?)</h1>', t, re.S).group(1)
+    bloc = f'''
+
+  <!-- lecteur -->
+  <div class="lecteur">
+    <a href="https://www.youtube.com/shorts/{YT[slug]}" data-youtube="{YT[slug]}" data-titre="{titre}"><img src="../assets/videos/{slug}.jpg" alt="" width="600" height="1067"><span class="lire">Voir la vidéo</span></a>
+  </div>
+  <p class="meta lecteur-note">La vidéo est hébergée par YouTube, qui ne se charge que si vous cliquez.</p>
+  <!-- /lecteur -->'''
+    t, n = re.subn(r'<p><span class="statut">.*?</span></p>', lambda m: m.group(0) + bloc, t, count=1, flags=re.S)
+    assert n == 1, slug
+    return t
+
 # ------------------------------------------------------------------ 9. Menu et pied de page des autres pages
 NEW = {"videos/calendrier.html", "videos/index.html", "a-propos.html", "equipe.html", "contribuer.html", "contribuer-sujet.html", "contribuer-relecture.html", "contact.html", "merci.html"} | {f"videos/{k}.html" for k, *_ in THEMES}
 for f in sorted(glob.glob("*.html") + glob.glob("videos/*.html")):
@@ -585,6 +612,7 @@ for f in sorted(glob.glob("*.html") + glob.glob("videos/*.html")):
     cur = "videos" if f.startswith("videos/") else {"notions.html": "notions", "methode.html": "methode"}.get(f, "")
     t = re.sub(r'<nav class="nav" aria-label="Navigation">.*?</nav>', lambda m: nav(p, cur), t, count=1, flags=re.S)
     t = re.sub(r'<footer class="pied">.*?</footer>', lambda m: footer(p), t, count=1, flags=re.S)
+    if f.startswith("videos/"): t = lecteur(t, os.path.basename(f)[:-5])
     open(f, "w", encoding="utf-8").write(t)
     print("menu", f)
 

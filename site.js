@@ -1,7 +1,8 @@
 /* SOURCE ? — le seul script du site.
    1. Ferme les menus déroulants quand on clique ailleurs.
    2. Formulaire « Contribuer » : compte les mots du script et bloque l'envoi au-delà de la limite.
-   3. Mesure d'audience GoatCounter, sans cookie ni donnée personnelle. */
+   3. Mesure d'audience GoatCounter, sans cookie ni donnée personnelle.
+   4. Lecteur vidéo : YouTube ne se charge qu'au clic sur la miniature. */
 
 /* Le compteur est posé ici, et pas dans les pages, pour qu'il couvre les onze d'un coup
    et toutes celles qu'on ajoutera. count.js lit l'adresse dans l'attribut data-goatcounter
@@ -37,4 +38,19 @@ document.querySelectorAll('textarea[data-max-mots]').forEach(function (zone) {
   }
   zone.addEventListener('input', maj);
   maj();
+});
+
+document.querySelectorAll('a[data-youtube]').forEach(function (lien) {
+  lien.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + lien.dataset.youtube + '?autoplay=1&playsinline=1&rel=0';
+    f.title = lien.dataset.titre;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    lien.replaceWith(f);
+    f.focus();
+  });
 });
