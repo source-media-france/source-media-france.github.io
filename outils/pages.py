@@ -643,7 +643,7 @@ page("migrant-ou-refugie.html", "Migrant ou réfugié : est-ce la même chose ?"
 
 # =====================================================================================
 # 8-10. Violences conjugales (Hanna) — scripts relus et validés par Daniel Pérez-Parra
-DPP = f'<a href="{L["perez_parra"]}">Daniel Pérez-Parra</a>'
+DPP = f'<a href="{L["perez_parra"]}">Daniel Pérez-Parra</a>, chercheur postdoctoral en économie à l’Institut de recherche pour le développement (IRD), affilié au LEDa-DIAL (Université Paris-Dauphine) et au CES (Université Paris 1 Panthéon-Sorbonne)'
 ECOUTE = f'''<div class="principe"><p>Victime ou témoin de violences : appelez le 3919, Violences Femmes Info. C'est gratuit, anonyme, et ouvert jour et nuit. En cas de danger immédiat : le 17.</p></div>
 
   <p>Le 3919 est géré par la {a("fnsf", "Fédération nationale Solidarité Femmes")}. Pour toutes les victimes, le 116 006 de {a("france_victimes", "France Victimes")} est aussi gratuit et ouvert tous les jours. La vidéo se termine par le 3919, dit à voix haute, et ces associations défilent au générique.</p>'''
@@ -706,7 +706,7 @@ page("violences-conjugales-285000.html", "285 000 victimes : les violences augme
      "En 2025, 285 000 victimes de violences conjugales ont été enregistrées par la police et la gendarmerie, 5 % de plus qu'en 2024. Ce chiffre compte ce que la police voit, pas tout ce qui se passe. Résumé, graphiques et sources de la vidéo de Hanna Bony.",
      "Violences sexistes et sexuelles · bientôt",
      "",
-     "bientôt · vidéo tournée et montée · script relu et validé par Daniel Pérez-Parra",
+     "bientôt · vidéo tournée et montée · script relu et validé par Daniel Pérez-Parra (IRD)",
      [("La question", "285 000 victimes de violences conjugales enregistrées en 2025, 5 % de plus en un an : est-ce qu'il y a plus de violences ?"),
       ("La réponse", "Ce chiffre ne permet pas de le dire. Il compte les victimes que la police et la gendarmerie ont enregistrées, pas toutes les victimes : la plupart ne portent jamais plainte."),
       ("Résumé", "Le ministère de l'Intérieur a publié en novembre 2026 le nombre de victimes de violences conjugales enregistrées par la police et la gendarmerie en 2025 : 285 000, 5 % de plus qu'en 2024. Plus de huit sur dix sont des femmes, et le chiffre monte de près de 10 % par an depuis 2016. Mais il ne compte que ce que la police voit. Quand le ministère interroge directement la population, seules 13 % des victimes disent avoir porté plainte. Et parmi les victimes enregistrées en 2025, près d'une sur trois signale des violences subies avant 2025 : elle vient seulement de les dire à la police. Quand le chiffre monte, il y a donc deux explications possibles : plus de violences, ou plus de victimes qui parlent. Ce chiffre seul ne peut pas trancher. La vidéo se termine par le 3919."),
@@ -782,7 +782,7 @@ page("tribunaux-specialises.html", "Tribunaux spécialisés : ce que l'Espagne a
      "La loi intégrale crée un tribunal des violences sexuelles et intrafamiliales. En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves. Résumé, schémas et sources de la vidéo de Hanna Bony.",
      "Violences sexistes et sexuelles · bientôt",
      "",
-     "bientôt · vidéo tournée et montée · script relu et validé par Daniel Pérez-Parra",
+     "bientôt · vidéo tournée et montée · script relu et validé par Daniel Pérez-Parra (IRD)",
      [("La question", "La loi intégrale crée un tribunal spécialisé pour les violences sexuelles et intrafamiliales. L'Espagne en a depuis vingt ans : qu'est-ce que ça a changé ?"),
       ("La réponse", "Plus de plaintes, jugées plus vite. Pas plus de protection, du moins en Espagne."),
       ("Résumé", "La loi intégrale, adoptée par l'Assemblée nationale le 13 octobre 2026 et en cours d'examen au Sénat, crée un tribunal des violences sexuelles et intrafamiliales. L'Espagne a des tribunaux spécialisés depuis vingt ans, ouverts petit à petit, district par district. Des économistes ont comparé les districts qui en avaient un à ceux qui n'en avaient pas encore. Là où le tribunal ouvre, les plaintes augmentent de 28 %, sans que la justice en abandonne davantage : ce ne sont pas de fausses plaintes. Les affaires sont aussi jugées beaucoup plus vite : de 38 à 66 % de délai en moins selon l'article publié. Mais sur la protection des victimes, l'étude ne voit pas de changement : pas plus d'ordonnances de protection, pas moins de violences graves, et pas d'effet net sur les homicides. La vidéo se termine par le 3919."),
@@ -839,7 +839,7 @@ page("loyer-et-violences.html", "Le loyer protège-t-il des violences conjugales
      "À San Francisco, l'encadrement des loyers de 1994 a été suivi d'une baisse d'environ 10 % des hospitalisations de femmes après une agression : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences. Résumé, graphiques et sources de la vidéo de Hanna Bony.",
      "Violences sexistes et sexuelles · bientôt",
      "",
-     "bientôt · script relu et validé par Daniel Pérez-Parra · pas encore tournée",
+     "bientôt · script relu et validé par Daniel Pérez-Parra (IRD) · pas encore tournée",
      [("La question", "Est-ce qu'un loyer moins cher peut faire reculer les violences conjugales ?"),
       ("La réponse", "À San Francisco, oui : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences. C'est une seule ville, et une seule étude."),
       ("Résumé", "En 1994, les habitants de San Francisco votent pour encadrer les loyers des petits immeubles anciens : le propriétaire ne peut plus augmenter le loyer comme il veut. Une étude publiée en 2026 compare les quartiers où beaucoup de logements sont concernés à ceux où il y en a peu, et compte les femmes hospitalisées après une agression. Dans les quartiers concernés, ce nombre baisse d'environ 10 % en moyenne ; chez les hommes, rien ne bouge. L'hôpital ne dit pas qui a frappé, mais pour les femmes, d'autres travaux montrent que la grande majorité des agressions sont le fait du conjoint. Protéger les victimes, c'est les aider à partir ; mais pas seulement. D'après l'étude, quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences. C'est une seule ville, et une seule étude : il reste du travail à faire. La vidéo se termine par le 3919."),

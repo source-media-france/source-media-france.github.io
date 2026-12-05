@@ -157,7 +157,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 <meta name="description" content="{desc}">
 <link rel="icon" href="{p}assets/logo/logo-jaune.png">
 {FONTS}
-<link rel="stylesheet" href="{p}style.css?v=20261204">
+<link rel="stylesheet" href="{p}style.css?v=20261205">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -179,7 +179,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 </div></main>
 
 {footer(p)}
-<script src="{p}site.js?v=20261204"></script>
+<script src="{p}site.js?v=20261205"></script>
 </body>
 </html>
 '''
@@ -632,3 +632,6 @@ t = t[:a] + f'''<h2><span class="num">2</span>Le lancement : mardi 1<sup>er</sup
 t = t.replace('<p><a href="a-propos.html">Qui nous sommes, nos engagements, et comment contribuer</a></p>',
               '<p><a href="equipe.html">Qui sommes-nous ?</a> · <a href="a-propos.html">notre mission</a> · <a href="contribuer.html">contribuer</a></p>')
 open(f, "w", encoding="utf-8").write(t); print("ok index.html")
+
+# Liens vers les pages des chercheurs, sur toutes les pages
+import liens_chercheurs; liens_chercheurs.appliquer()
