@@ -499,12 +499,73 @@ page("taille-des-classes.html", "Moins d'élèves par classe, ça marche ?",
 
 # =====================================================================================
 # 6. Le Français « moyen » (Hanna) — remplace la page pilote
-salaires = barres_h("m1", "Salaire net mensuel en équivalent temps plein, secteur privé, 2025 : moyenne 2 797 euros, médiane 2 238 euros.",
-    [("Moyenne", 2797, "2 797 €", False), ("Médiane", 2238, "2 238 €", True)],
-    3000, [0, 1000, 2000, 3000], lambda v: "0" if v == 0 else f"{v//1000} 000 €", "salaire net par mois, équivalent temps plein, secteur privé, 2025", label_w=120)
+# L'exemple de la vidéo : 9 personnes à 2 000 €, une à 20 000 €.
+EX = [2000] * 9 + [20000]
+def dix_salaires():
+    moy = sum(EX) / len(EX); med = 2000
+    Y = lambda v: 380 - v / 20000 * 340
+    b = []
+    for i, v in enumerate(EX):
+        x = 60 + i * 56
+        b.append(f'<rect x="{x}" y="{Y(v):.1f}" width="44" height="{380 - Y(v):.1f}" fill="{JAUNE if v > 2000 else ENCRE}" stroke="{ENCRE}"/>')
+        b.append(texte(x + 22, 402, fr(v), 14, gras=v > 2000))
+    b.append(f'<line x1="50" y1="{Y(moy):.1f}" x2="620" y2="{Y(moy):.1f}" stroke="{ENCRE}" stroke-width="3"/>')
+    b.append(f'<rect x="60" y="{Y(moy) - 34:.1f}" width="200" height="26" fill="{JAUNE}" stroke="{ENCRE}"/>' + texte(160, round(Y(moy) - 15, 1), "moyenne : 3 800 €", 16, gras=True))
+    b.append(f'<line x1="50" y1="{Y(med):.1f}" x2="620" y2="{Y(med):.1f}" stroke="{GRIS}" stroke-width="2" stroke-dasharray="6 5"/>')
+    b.append(texte(300, round(Y(med) - 8, 1), "médiane : 2 000 €", 15, anchor="start", cls="gris", gras=True))
+    b.append(texte(340, 430, "salaire mensuel de chacune des 10 personnes, en euros", 13, cls="gris"))
+    return svg("m1", "Dix salaires : neuf de 2 000 euros, un de 20 000 euros. La moyenne, 3 800 euros, est au-dessus de neuf barres sur dix. La médiane, 2 000 euros, est au niveau des neuf barres.", 640, 445, "".join(b))
+
+def rang_salaires():
+    b = []
+    for i, v in enumerate(EX):
+        x = 25 + i * 60; milieu = i in (4, 5)
+        b.append(f'<rect x="{x}" y="40" width="52" height="52" fill="{JAUNE if milieu else BLANC}" stroke="{ENCRE}" stroke-width="{2.5 if milieu else 1.5}"/>')
+        b.append(texte(x + 26, 72, fr(v), 15 if v < 10000 else 13, gras=milieu or v > 2000))
+        b.append(texte(x + 26, 26, f"{i + 1}e" if i else "1er", 13, cls="gris"))
+    b.append(f'<path d="M{25 + 4 * 60 + 4} 102 v14 h112 v-14" fill="none" stroke="{ENCRE}" stroke-width="2"/>')
+    b.append(texte(25 + 5 * 60 - 4, 140, "les deux du milieu : (2 000 + 2 000) ÷ 2 = 2 000 €", 15, gras=True))
+    return svg("m2", "Les dix salaires rangés du plus petit au plus grand. Comme il y en a dix, le milieu tombe entre le 5e et le 6e : tous deux gagnent 2 000 euros, la médiane est donc 2 000 euros.", 640, 155, "".join(b))
+
+def cent_salaries():
+    b = []
+    for i in range(100):
+        r, c = divmod(i, 20); x = 40 + c * 28; y = 20 + r * 28
+        if i < 50:   st = f'fill="{ENCRE}"'
+        elif i < 60: st = f'fill="{ENCRE}" fill-opacity="0.55"'
+        elif i < 70: st = f'fill="{JAUNE}" stroke="{ENCRE}"'
+        else:        st = f'fill="{ENCRE}" fill-opacity="0.12"'
+        b.append(f'<rect x="{x}" y="{y}" width="22" height="22" {st}/>')
+    leg = [(f'fill="{ENCRE}"', "les 50 premiers gagnent moins de 2 238 €", "c'est la médiane"),
+           (f'fill="{ENCRE}" fill-opacity="0.55"', "les 10 suivants, moins de 2 497 €", "toujours sous la moyenne"),
+           (f'fill="{JAUNE}" stroke="{ENCRE}"', "c'est parmi ces 10-là que passe la moyenne, 2 797 €", "le 70e gagne 2 850 €, déjà au-dessus"),
+           (f'fill="{ENCRE}" fill-opacity="0.12"', "les 30 derniers gagnent plus de 2 850 €", "")]
+    for k, (st, t1, t2) in enumerate(leg):
+        y = 185 + k * 44
+        b.append(f'<rect x="40" y="{y - 16}" width="20" height="20" {st}/>' + texte(72, y, t1, 16, anchor="start", gras=True))
+        if t2: b.append(texte(72, y + 18, t2, 14, anchor="start", cls="gris"))
+    return svg("m3", "Cent salariés du privé rangés du plus petit au plus grand salaire. Les 50 premiers gagnent moins de 2 238 euros (la médiane), les 60 premiers moins de 2 497 euros, les 70 premiers moins de 2 850 euros. La moyenne, 2 797 euros, passe entre le 60e et le 70e : entre 60 et 70 salariés sur 100 gagnent moins que la moyenne.",
+               640, 185 + 3 * 44 + 30, "".join(b))
+
+def labo_moyenne():
+    h = lambda v: f"{v / 40000 * 100:.1f}%"
+    barres = "".join(f'<span class="labo-barre{" labo-varie" if i == 9 else ""}" style="height:{h(v)}"></span>' for i, v in enumerate(EX))
+    return f'''<div class="labo" data-labo-moyenne>
+    <p class="labo-titre">À vous de jouer : changez le plus gros salaire</p>
+    <div class="labo-graphe" aria-hidden="true">
+      {barres}
+      <span class="labo-ligne labo-moy" style="bottom:{h(3800)}"><span>moyenne</span></span>
+      <span class="labo-ligne labo-med" style="bottom:{h(2000)}"><span>médiane</span></span>
+    </div>
+    <label class="labo-curseur">Le 10e salaire : <output>20 000 €</output>
+      <input type="range" min="2000" max="40000" step="1000" value="20000" aria-label="Le plus gros des dix salaires, en euros">
+    </label>
+    <p class="labo-resultats"><span>Moyenne <strong data-moy>3 800 €</strong></span><span>Médiane <strong data-med>2 000 €</strong></span></p>
+    <p class="meta">Les neuf autres gagnent 2 000 €. Poussez le curseur : la moyenne suit le plus gros salaire, la médiane ne bouge pas.</p>
+  </div>'''
 
 page("moyenne-mediane.html", "Le Français « moyen » existe-t-il ?",
-     "Le salaire moyen dans le privé est de 2 797 euros net, le salaire médian de 2 238 euros : la moyenne n'est pas le milieu. Résumé, graphique et sources de la vidéo de Hanna Bony.",
+     "Le salaire moyen dans le privé est de 2 797 euros net, le salaire médian de 2 238 euros : la moyenne n'est pas le milieu. Résumé, formules, exemples et sources de la vidéo de Hanna Bony.",
      "Comprendre les chiffres · à paraître le dimanche 6 décembre",
      "L'Insee vient de publier le salaire moyen dans le privé : deux mille sept cent quatre-vingt-dix-sept euros net par mois. Vous gagnez moins ? Vous êtes comme la majorité des salariés.",
      "à paraître le dimanche 6 décembre 2026 · carrousel le lundi 7 décembre",
@@ -517,15 +578,50 @@ page("moyenne-mediane.html", "Le Français « moyen » existe-t-il ?",
       ("Thème", '<a href="comprendre-les-chiffres.html">Comprendre les chiffres</a>'),
       ("Notion", '<a href="../notions.html#moyenne-mediane">Moyenne et médiane</a>'),
       ("Légende publiée", '<span class="gris">Le salaire du « Français moyen » existe-t-il ? La moyenne (2 797 €) dépasse la médiane (2 238 €) : plus de la moitié des salariés du privé gagnent moins que la moyenne. Avec Hanna Bony, doctorante en économie à l\'Université Gustave Eiffel. Les prises de position n\'engagent que leur auteur.</span>')],
-     f'''<p class="chapeau">Deux chiffres résument les salaires du privé en France. Ils sont tous les deux justes, et ils ne disent pas la même chose.</p>
+     f'''<p class="chapeau">Deux chiffres résument les salaires du privé en France : 2 797 € et 2 238 €. Ils sont tous les deux justes, et ils ne répondent pas à la même question. Pour comprendre pourquoi, il suffit de dix personnes.</p>
 
-  <p>La <strong>moyenne</strong>, c'est la somme de tous les salaires divisée par le nombre de salariés. Une poignée de très hauts salaires pèse donc très lourd dans l'addition, et tire la moyenne vers le haut.</p>
+  <h3>L'exemple : dix personnes</h3>
 
-  <p>La <strong>médiane</strong>, c'est le milieu : on range tous les salariés du plus petit salaire au plus grand, et on prend celui du centre. La moitié gagne moins, la moitié gagne plus. Elle ne bouge pas quand les plus hauts salaires augmentent.</p>
+  <p>Neuf gagnent 2 000 € par mois. La dixième gagne 20 000 €.</p>
 
   <figure class="figure">
-    {salaires}
-    <figcaption>En 2025, le salaire médian du privé est inférieur de 559 euros au salaire moyen. Plus de la moitié des salariés gagnent donc moins que la moyenne.<span class="src">[Insee Première n° 2132, octobre 2026 · salariés du privé, net, équivalent temps plein]</span></figcaption>
+    {dix_salaires()}
+    <figcaption>Un seul gros salaire, et la moyenne passe au-dessus de neuf personnes sur dix. La médiane, elle, reste au niveau de la majorité.<span class="src">[exemple de la vidéo]</span></figcaption>
+  </figure>
+
+  <h3>La moyenne : on additionne, on divise</h3>
+
+  <div class="formule">
+    <p class="formule-ligne"><span class="formule-nom">moyenne</span> = <span class="frac"><span>somme de tous les salaires</span><span>nombre de personnes</span></span></p>
+    <p class="formule-ligne">= <span class="frac"><span>2 000 × 9 + 20 000</span><span>10</span></span> = <span class="frac"><span>38 000</span><span>10</span></span> = <strong class="surligne">3 800 €</strong></p>
+    <p class="formule-math">En notation mathématique : <span class="frac"><span>x<sub>1</sub> + x<sub>2</sub> + … + x<sub>n</sub></span><span>n</span></span>, où chaque <var>x</var> est un salaire et <var>n</var> le nombre de salariés.</p>
+  </div>
+
+  <p>Personne ne gagne 3 800 €, et neuf personnes sur dix gagnent moins. C'est le défaut de la moyenne : le gros salaire de 20 000 € pèse dix fois plus que les autres dans l'addition.</p>
+
+  <h3>La médiane : on range, on prend le milieu</h3>
+
+  <figure class="figure">
+    {rang_salaires()}
+    <figcaption>On range les salaires du plus petit au plus grand. Avec dix personnes, le milieu tombe entre la 5e et la 6e.</figcaption>
+  </figure>
+
+  <div class="formule">
+    <p class="formule-ligne">Si le nombre de personnes est <strong>impair</strong>, la médiane est le salaire de la personne du milieu. Sur 11 personnes, c'est la 6e : 5 gagnent moins, 5 gagnent plus.</p>
+    <p class="formule-ligne">S'il est <strong>pair</strong>, on prend les deux du milieu et on fait leur moyenne : <span class="formule-nom">médiane</span> = <span class="frac"><span>5e salaire + 6e salaire</span><span>2</span></span> = <span class="frac"><span>2 000 + 2 000</span><span>2</span></span> = <strong class="surligne">2 000 €</strong></p>
+  </div>
+
+  <p>Le salaire de 20 000 € ne compte que pour sa place, la dernière, et pas pour son montant. Il pourrait être de 20 000 € ou d'un million, la médiane ne bougerait pas.</p>
+
+  {labo_moyenne()}
+
+  <h3>Les vrais chiffres, sur 100 salariés</h3>
+
+  <p>En 2025, dans le privé, l'Insee donne un salaire moyen de <strong>2 797 €</strong> net par mois et un salaire médian de <strong>2 238 €</strong>, soit 559 € de moins. Même mécanisme que dans l'exemple : les très hauts salaires tirent la moyenne vers le haut.</p>
+
+  <figure class="figure">
+    {cent_salaries()}
+    <figcaption>Si l'on range 100 salariés du privé du plus petit au plus grand salaire, la moyenne tombe entre le 60e et le 70e. Entre 60 et 70 salariés sur 100 gagnent donc moins que le salaire « moyen ».<span class="src">[Insee Première n° 2132, octobre 2026, et son fichier de données : médiane, 6e et 7e déciles · salariés du privé, net, équivalent temps plein]</span></figcaption>
   </figure>
 
   <p>La prochaine fois qu'on vous parle du salaire « moyen », demandez lequel des deux on vous donne. Pour savoir où vous vous situez par rapport aux autres, c'est la médiane qu'il vous faut.</p>''',

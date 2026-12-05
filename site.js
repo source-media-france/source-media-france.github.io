@@ -2,7 +2,8 @@
    1. Ferme les menus déroulants quand on clique ailleurs.
    2. Formulaire « Contribuer » : compte les mots du script et bloque l'envoi au-delà de la limite.
    3. Mesure d'audience GoatCounter, sans cookie ni donnée personnelle.
-   4. Lecteur vidéo : YouTube ne se charge qu'au clic sur la miniature. */
+   4. Lecteur vidéo : YouTube ne se charge qu'au clic sur la miniature.
+   5. Petit labo « moyenne et médiane » : un curseur change le plus gros salaire. */
 
 /* Le compteur est posé ici, et pas dans les pages, pour qu'il couvre les onze d'un coup
    et toutes celles qu'on ajoutera. count.js lit l'adresse dans l'attribut data-goatcounter
@@ -53,4 +54,29 @@ document.querySelectorAll('a[data-youtube]').forEach(function (lien) {
     lien.replaceWith(f);
     f.focus();
   });
+});
+
+document.querySelectorAll('[data-labo-moyenne]').forEach(function (labo) {
+  var curseur = labo.querySelector('input[type=range]');
+  var sortie = labo.querySelector('output');
+  var barres = labo.querySelectorAll('.labo-barre');
+  var ligneMoy = labo.querySelector('.labo-moy');
+  var ligneMed = labo.querySelector('.labo-med');
+  var max = parseInt(curseur.max, 10);
+  function euros(v) { return Math.round(v).toLocaleString('fr-FR') + '\u00a0€'; }
+  function maj() {
+    var gros = parseInt(curseur.value, 10);
+    var salaires = [2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, gros];
+    var moy = salaires.reduce(function (a, b) { return a + b; }, 0) / salaires.length;
+    var tries = salaires.slice().sort(function (a, b) { return a - b; });
+    var med = (tries[4] + tries[5]) / 2;
+    barres[9].style.height = (gros / max * 100) + '%';
+    ligneMoy.style.bottom = (moy / max * 100) + '%';
+    ligneMed.style.bottom = (med / max * 100) + '%';
+    sortie.textContent = euros(gros);
+    labo.querySelector('[data-moy]').textContent = euros(moy);
+    labo.querySelector('[data-med]').textContent = euros(med);
+  }
+  curseur.addEventListener('input', maj);
+  maj();
 });
