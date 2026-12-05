@@ -347,9 +347,9 @@ def graphe_dette():
 
 page("dette-publique-pourquoi-elle-augmente.html", "Pourquoi la dette publique augmente-t-elle ?",
      "La dette publique augmente parce que chaque déficit ajoute une nouvelle dette au stock, et que tant que ce déficit dépasse ce qui est remboursé, le stock grossit. Résumé, explication en images et sources de la vidéo de Marin Ferry.",
-     "Dette publique · épisode 2 · à paraître le mercredi 9 décembre",
+     "Dette publique · épisode 2 · à paraître le vendredi 11 décembre",
      "La dette publique française ne cesse d'augmenter. Mais avant de s'alarmer : pourquoi augmente-t-elle ?",
-     "à paraître le mercredi 9 décembre 2026 · carrousel le jeudi 10 décembre",
+     "à paraître le vendredi 11 décembre 2026 · carrousel le samedi 12 décembre",
      [("La question", "Pourquoi la dette publique augmente-t-elle ?"),
       ("La réponse", "Parce que chaque année de déficit ajoute une nouvelle dette au stock, et que tant que ce déficit dépasse ce qui est remboursé, le stock grossit."),
       ("Résumé", "Si, une année, les dépenses publiques dépassent les recettes, l'État emprunte : c'est le déficit, et il crée une dette. Si le déficit se répète l'année suivante, une nouvelle dette s'ajoute à la précédente, et ainsi de suite : c'est le stock de dette. Une partie de ce stock est remboursée chaque année ; mais si ce remboursement est plus petit que la nouvelle dette, le stock continue de grossir. C'est l'image de la baignoire : tant que le robinet du déficit coule plus fort que la bonde du remboursement, le niveau monte. C'est ce que montre le graphique de la vidéo : depuis 2004, la dette française augmente, avec des comptes publics en déficit chaque année. Marin conclut qu'une dette qui augmente n'est pas une catastrophe en soi, et qu'elle peut même être utile si elle est bien employée : tout dépend de sa taille par rapport à l'économie."),
@@ -578,9 +578,9 @@ parcours = svg("r2", "Le parcours en France : on dépose une demande d'asile à 
 
 page("migrant-ou-refugie.html", "Migrant ou réfugié : est-ce la même chose ?",
      "Migrant est un mot large, sans définition officielle ; réfugié est un statut défini par la Convention de Genève de 1951. Tous les migrants ne sont pas des réfugiés. Résumé, schémas et sources de la vidéo de Marine de Talancé.",
-     "Immigration · épisode 2 · à paraître le lundi 7 décembre",
+     "Immigration · épisode 2 · à paraître le mercredi 9 décembre",
      "Crise des migrants ou crise des réfugiés ? Qui a raison ?",
-     "à paraître le lundi 7 décembre 2026 · carrousel le mardi 8 décembre",
+     "à paraître le mercredi 9 décembre 2026 · carrousel le jeudi 10 décembre",
      [("La question", "Migrant et réfugié, est-ce la même chose ?"),
       ("La réponse", "Non. « Migrant » est un mot large, sans définition officielle : toute personne qui part vivre ailleurs. « Réfugié » est un statut précis, défini par la Convention de Genève de 1951. Tous les réfugiés sont des migrants ; tous les migrants ne sont pas des réfugiés."),
       ("Résumé", f"En 2015, {fm['arrivees_2015_phrase']} sont arrivées en Europe, beaucoup fuyant la guerre en Syrie. On a parlé de crise des migrants, ou de crise des réfugiés. Qui a raison ? « Migrant » désigne toute personne qui part vivre ailleurs, quelle qu'en soit la raison : une étudiante espagnole venue étudier à Paris, une famille syrienne qui fuit la guerre, un jeune paysan chinois parti travailler en ville. « Réfugié », au contraire, est un statut défini par le droit international : une personne qui a fui son pays parce qu'elle risque d'y être persécutée pour l'un de cinq motifs, et que son pays ne peut pas la protéger. En France, c'est l'Ofpra qui le reconnaît ; en attendant, on est demandeur d'asile. Fuir la guerre ou une sécheresse ne suffit pas : d'autres protections existent. En France, environ un immigré sur dix est venu chercher une protection. Les deux expressions ne sont pas fausses : elles ne mettent pas l'accent sur la même chose."),
