@@ -764,25 +764,102 @@ page("violences-conjugales-285000.html", "285 000 victimes : les violences augme
      rel_violences())
 
 # ---- 9. Tribunaux spécialisés
-effets = svg("v3", "Effets des tribunaux spécialisés en Espagne : les plaintes augmentent de 28 %, le délai de jugement baisse de 38 à 66 %. Pas de changement net sur les ordonnances de protection, les violences graves et les homicides.", 640, 250,
-    texte(160, 22, "CE QUI CHANGE", 14, gras=True) + texte(480, 22, "CE QUI NE CHANGE PAS", 14, gras=True) +
-    boite(20, 40, 280, 80, [("+ 28 %", True), ("de plaintes", False)], "jaune", fs=22) +
-    boite(20, 140, 280, 80, [("− 38 à − 66 %", True), ("de délai de jugement", False)], "jaune", fs=22) +
-    boite(340, 40, 280, 52, [("Ordonnances de protection", True)], "clair") +
-    boite(340, 104, 280, 52, [("Violences graves", True)], "clair") +
-    boite(340, 168, 280, 52, [("Homicides", True)], "clair") +
-    texte(480, 242, "pas de changement net mesuré", 13, cls="gris"))
-comparaison = svg("v4", "La méthode : les tribunaux ont ouvert district par district ; on compare les districts qui viennent d'en ouvrir un à ceux qui n'en ont pas encore.", 640, 170,
-    boite(10, 30, 255, 80, [("Districts avec tribunal", True), ("ouvert entre 2005 et 2018", False)], "noir") +
-    texte(320, 75, "comparés à", 14, gras=True) +
-    boite(375, 30, 255, 80, [("Districts sans tribunal", True), ("pas encore ouvert", False)], "clair") +
-    texte(320, 150, "l'écart entre les deux mesure l'effet du tribunal", 13, cls="gris"))
+# Chiffres : García-Hombrados, Martínez-Matute et Villa, Journal of Public Economics, 2024.
+# Tableau 2 (districts en 2005) et tableau 4, colonne 2 (spécification préférée des auteurs : Sun et Abraham, pondération par score de propension).
+TRIB = dict(
+    plaintes=121.533, plaintes_se=47.361, plaintes_moy=426.807,
+    delai_bas=-39.873, delai_bas_se=9.598, delai_haut=-69.189, delai_moy=104.804,
+    homicides=0.014, homicides_se=0.049, homicides_moy=0.189,
+)
+def _ic(coef, se, moy):
+    """Effet et intervalle de confiance à 95 %, en % de la moyenne des districts avec tribunal."""
+    return 100 * coef / moy, 100 * (coef - 1.96 * se) / moy, 100 * (coef + 1.96 * se) / moy
+
+def frise_trib():
+    rows = [("2004", "Espagne : une loi contre les violences de genre", "crée des tribunaux spécialisés", False),
+            ("2005", "Les 16 premiers tribunaux ouvrent", "surtout dans les grandes villes", False),
+            ("ensuite", "60 autres districts en ouvrent un", "chacun à sa date : c'est ce que l'étude compare", False),
+            ("2024", "76 districts sur 431 en ont un", "53 % des Espagnols vivent dans l'un d'eux", False),
+            ("2026", "France : la loi intégrale, adoptée le 13 octobre", "crée un tribunal spécialisé, comme en Espagne", True)]
+    b = [f'<line x1="150" y1="40" x2="150" y2="{40 + 64 * (len(rows) - 1)}" stroke="{ENCRE}" stroke-width="2"/>']
+    for i, (an, l1, l2, jaune) in enumerate(rows):
+        y = 40 + 64 * i
+        b.append(texte(128, y + 6, an, 17, anchor="end", cls="mono", gras=True))
+        b.append(f'<circle cx="150" cy="{y}" r="9" fill="{JAUNE if jaune else ENCRE}" stroke="{ENCRE}" stroke-width="2"/>')
+        b.append(texte(174, y + 1, l1, 17, anchor="start", gras=True))
+        b.append(texte(174, y + 22, l2, 15, anchor="start", cls="gris"))
+    return svg("v3", "Frise : 2004, loi espagnole ; 2005, 16 premiers tribunaux spécialisés ; ensuite 60 autres districts ; en 2024, 76 districts sur 431, 53 % des Espagnols ; 13 octobre 2026, la loi intégrale française crée un tribunal spécialisé.",
+               640, 40 + 64 * (len(rows) - 1) + 40, "".join(b))
+
+def grille_trib():
+    cols, cell, gap = 31, 14, 2
+    x0 = (640 - cols * (cell + gap)) // 2
+    b = []
+    for i in range(431):
+        r, c = divmod(i, cols)
+        x, y = x0 + c * (cell + gap), 20 + r * (cell + gap)
+        if i < 16:   b.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" fill="{ENCRE}"/>')
+        elif i < 76: b.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" fill="{JAUNE}" stroke="{ENCRE}" stroke-width="1"/>')
+        else:        b.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" fill="{ENCRE}" fill-opacity="0.12"/>')
+    yl = 20 + 14 * (cell + gap) + 30
+    for k, (style, t1, t2) in enumerate([
+            (f'fill="{JAUNE}" stroke="{ENCRE}"', "60 districts ouvrent un tribunal après 2005", "ceux que l'étude suit"),
+            (f'fill="{ENCRE}" fill-opacity="0.12"', "355 districts n'en ont pas", "ceux auxquels on les compare"),
+            (f'fill="{ENCRE}"', "16 districts dès 2005", "laissés de côté : pas de données avant l'ouverture")]):
+        y = yl + k * 48
+        b.append(f'<rect x="{x0}" y="{y - 15}" width="20" height="20" {style}/>')
+        b.append(texte(x0 + 32, y, t1, 16, anchor="start", gras=True))
+        b.append(texte(x0 + 32, y + 19, t2, 14, anchor="start", cls="gris"))
+    return svg("v4", "Les 431 districts judiciaires espagnols, un carré chacun : 60 ouvrent un tribunal spécialisé après 2005 et sont suivis par l'étude ; 355 n'en ont pas et servent de comparaison ; 16 en ont un dès 2005 et sont laissés de côté.",
+               640, yl + 2 * 48 + 36, "".join(b))
+
+def plaintes_trib():
+    moy, eff = TRIB["plaintes_moy"], TRIB["plaintes"]
+    X = lambda v: 40 + v / 600 * 560
+    b = []
+    for t in (0, 100, 200, 300, 400, 500, 600):
+        b.append(f'<line x1="{X(t):.1f}" y1="40" x2="{X(t):.1f}" y2="130" stroke="{GRISCLAIR}"/>' + texte(round(X(t), 1), 150, str(t), 13, cls="gris"))
+    b.append(f'<rect x="{X(0):.1f}" y="60" width="{X(moy) - X(0):.1f}" height="54" fill="{ENCRE}"/>')
+    b.append(f'<rect x="{X(moy):.1f}" y="60" width="{X(moy + eff) - X(moy):.1f}" height="54" fill="{JAUNE}" stroke="{ENCRE}"/>')
+    b.append(texte(round((X(0) + X(moy)) / 2, 1), 93, f"{fr(moy)} en moyenne", 17, cls="blanc", gras=True))
+    b.append(texte(round((X(moy) + X(moy + eff)) / 2, 1), 93, f"+ {fr(eff)}", 17, gras=True))
+    b.append(texte(round((X(moy) + X(moy + eff)) / 2, 1), 40, "avec le tribunal : + 28 %", 15, gras=True))
+    b.append(texte(320, 175, "violences conjugales signalées à la justice, par an, pour 100 000 habitants", 13, cls="gris"))
+    return svg("v5", f"Dans les districts avec tribunal spécialisé, {fr(moy)} violences conjugales signalées à la justice par an pour 100 000 habitants en moyenne ; l'ouverture du tribunal en ajoute {fr(eff)}, soit 28 % de plus.", 640, 190, "".join(b))
+
+def delai_trib():
+    return barres_h("v6", "Délai moyen de traitement d'une affaire dans ces districts : 105 jours. Le tribunal spécialisé le réduit de 40 à 69 jours selon le calcul, soit 38 à 66 %.",
+        [("Délai moyen", round(TRIB["delai_moy"]), f"{fr(TRIB['delai_moy'])} jours", False),
+         ("Jours gagnés\n(calcul prudent)", -TRIB["delai_bas"], f"{fr(-TRIB['delai_bas'])} jours : − 38 %", True),
+         ("Jours gagnés\n(autre calcul)", -TRIB["delai_haut"], f"{fr(-TRIB['delai_haut'])} jours : − 66 %", True)],
+        120, [0, 30, 60, 90, 120], str, "jours", label_w=150)
+
+def intervalles_trib():
+    rows = [("Plaintes", *_ic(TRIB["plaintes"], TRIB["plaintes_se"], TRIB["plaintes_moy"]), "hausse nette"),
+            ("Délai", *_ic(TRIB["delai_bas"], TRIB["delai_bas_se"], TRIB["delai_moy"]), "baisse nette"),
+            ("Homicides", *_ic(TRIB["homicides"], TRIB["homicides_se"], TRIB["homicides_moy"]), "on ne peut pas conclure")]
+    X = lambda v: 130 + (v + 60) / 120 * 340
+    b = [f'<rect x="{X(-60):.1f}" y="30" width="{X(60) - X(-60):.1f}" height="200" fill="{BLANC}" fill-opacity="0.5"/>']
+    for t in (-60, -30, 0, 30, 60):
+        b.append(f'<line x1="{X(t):.1f}" y1="30" x2="{X(t):.1f}" y2="230" stroke="{ENCRE if t == 0 else GRISCLAIR}" stroke-width="{2 if t == 0 else 1}"/>')
+        b.append(texte(round(X(t), 1), 250, ("+ " if t > 0 else "− " if t < 0 else "") + f"{abs(t)} %", 13, cls="gris"))
+    b.append(texte(round(X(0), 1), 20, "aucun effet", 13, cls="gris", gras=True))
+    for i, (lab, p, lo, hi, verdict) in enumerate(rows):
+        y = 70 + i * 62
+        net = lo > 0 or hi < 0
+        b.append(texte(118, y + 6, lab, 16, anchor="end", gras=True))
+        b.append(f'<line x1="{X(lo):.1f}" y1="{y}" x2="{X(hi):.1f}" y2="{y}" stroke="{ENCRE}" stroke-width="10" stroke-opacity="{1 if net else 0.25}"/>')
+        b.append(f'<circle cx="{X(p):.1f}" cy="{y}" r="9" fill="{JAUNE if net else BLANC}" stroke="{ENCRE}" stroke-width="2"/>')
+        b.append(texte(482, y + 6, verdict, 14, anchor="start", gras=net))
+    b.append(texte(300, 272, "effet du tribunal, avec sa marge d'erreur (intervalle de confiance à 95 %)", 13, cls="gris"))
+    return svg("v7", "Effet du tribunal spécialisé et marge d'erreur : plaintes + 28 % (de + 7 à + 50 %), délai − 38 % (de − 56 à − 20 %), homicides + 7 % (de − 43 à + 58 %). Les deux premières marges ne touchent pas le zéro : l'effet est net. Celle des homicides le traverse : on ne peut pas conclure.",
+               640, 285, "".join(b))
 
 page("tribunaux-specialises.html", "Tribunaux spécialisés : ce que l'Espagne a vu",
      "La loi intégrale crée un tribunal des violences sexuelles et intrafamiliales. En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves. Résumé, schémas et sources de la vidéo de Hanna Bony.",
-     "Violences sexistes et sexuelles · bientôt",
+     "Violences sexistes et sexuelles · à paraître le lundi 7 décembre",
      "",
-     "bientôt · vidéo tournée et montée · script relu et validé par Daniel Pérez-Parra (IRD)",
+     "à paraître le lundi 7 décembre 2026 · carrousel le mardi 8 décembre · vidéo tournée et montée · script relu et validé par Daniel Pérez-Parra (IRD)",
      [("La question", "La loi intégrale crée un tribunal spécialisé pour les violences sexuelles et intrafamiliales. L'Espagne en a depuis vingt ans : qu'est-ce que ça a changé ?"),
       ("La réponse", "Plus de plaintes, jugées plus vite. Pas plus de protection, du moins en Espagne."),
       ("Résumé", "La loi intégrale, adoptée par l'Assemblée nationale le 13 octobre 2026 et en cours d'examen au Sénat, crée un tribunal des violences sexuelles et intrafamiliales. L'Espagne a des tribunaux spécialisés depuis vingt ans, ouverts petit à petit, district par district. Des économistes ont comparé les districts qui en avaient un à ceux qui n'en avaient pas encore. Là où le tribunal ouvre, les plaintes augmentent de 28 %, sans que la justice en abandonne davantage : ce ne sont pas de fausses plaintes. Les affaires sont aussi jugées beaucoup plus vite : de 38 à 66 % de délai en moins selon l'article publié. Mais sur la protection des victimes, l'étude ne voit pas de changement : pas plus d'ordonnances de protection, pas moins de violences graves, et pas d'effet net sur les homicides. La vidéo se termine par le 3919."),
@@ -792,21 +869,46 @@ page("tribunaux-specialises.html", "Tribunaux spécialisés : ce que l'Espagne a
       ("La limite", "Une seule étude, dans un seul pays. Elle ne mesure pas les condamnations, faute de données affaire par affaire. Et la justice française n'est pas la justice espagnole."),
       ("Thème", '<a href="violences.html">Violences sexistes et sexuelles</a>'),
       ("Écoute", "3919, Violences Femmes Info : gratuit, anonyme, jour et nuit")],
-     f'''<p class="chapeau">Le texte adopté par l'Assemblée nationale le 13 octobre 2026 crée un « tribunal des violences sexuelles et intrafamiliales ». Pour savoir ce qu'on peut en attendre, on peut regarder un pays qui l'a fait avant nous.</p>
-
-  <p>En Espagne, la loi de 2004 sur les violences de genre a créé des tribunaux spécialisés. Ils n'ont pas ouvert partout le même jour, mais district par district, sur plusieurs années. Ce calendrier permet une comparaison : à un moment donné, certains districts ont déjà leur tribunal, d'autres pas encore.</p>
+     f'''<p class="chapeau">Le texte adopté par l'Assemblée nationale le 13 octobre 2026 crée un « tribunal des violences sexuelles et intrafamiliales ». Pour savoir ce qu'on peut en attendre, on peut regarder un pays qui l'a fait avant nous : l'Espagne.</p>
 
   <figure class="figure">
-    {comparaison}
-    <figcaption>La méthode de l'étude : comparer, sur la même période, les districts qui ouvrent un tribunal spécialisé à ceux qui n'en ont pas encore.<span class="src">[García-Hombrados, Martínez-Matute et Villa · schéma]</span></figcaption>
+    {frise_trib()}
+    <figcaption>Vingt ans d'avance : l'Espagne a créé ses tribunaux spécialisés en 2004.<span class="src">[García-Hombrados, Martínez-Matute et Villa, 2024, section 2 · Assemblée nationale, texte adopté n° 356]</span></figcaption>
   </figure>
+
+  <h3>Une expérience grandeur nature</h3>
+
+  <p>Les tribunaux n'ont pas ouvert partout le même jour. Ce calendrier permet une comparaison : à un moment donné, certains districts ont déjà leur tribunal, d'autres pas encore. Si les plaintes montent là où le tribunal ouvre, et pas ailleurs, c'est le tribunal qui fait la différence.</p>
 
   <figure class="figure">
-    {effets}
-    <figcaption>Là où un tribunal spécialisé ouvre, il y a plus de plaintes, et elles sont jugées plus vite. Sur la protection des victimes, l'étude ne mesure pas de changement.<span class="src">[García-Hombrados, Martínez-Matute et Villa, Journal of Public Economics, 2024]</span></figcaption>
+    {grille_trib()}
+    <figcaption>Les 431 districts judiciaires d'Espagne, un carré chacun. L'étude suit les 60 jaunes avant et après l'ouverture de leur tribunal, et les compare aux 355 qui n'en ont pas.<span class="src">[García-Hombrados, Martínez-Matute et Villa, 2024, section 4 et tableau 2]</span></figcaption>
   </figure>
 
-  <p>La hausse des plaintes n'est pas faite de plaintes infondées : la part des affaires classées sans suite ne bouge pas. Mais l'étude ne trouve aucun effet sur les ordonnances de protection, ni sur les violences graves (celles qui demandent une opération ou des soins longs). Pour les homicides, elle ne trouve pas de résultat concluant : ils sont trop rares pour mesurer un effet avec précision. Un tribunal spécialisé change la façon dont la justice traite les affaires ; il ne suffit pas, à lui seul, à mieux protéger.</p>
+  <h3>Plus de plaintes, jugées plus vite</h3>
+
+  <figure class="figure">
+    {plaintes_trib()}
+    <figcaption>Là où le tribunal ouvre, la justice enregistre 122 violences conjugales de plus par an pour 100 000 habitants : 28 % de plus que la moyenne de ces districts. La hausse vient surtout des violences « modérées », sans doute celles qu'on signale le moins.<span class="src">[García-Hombrados, Martínez-Matute et Villa, 2024, tableau 4, colonne 2, et tableau 3]</span></figcaption>
+  </figure>
+
+  <p>Ce ne sont pas de fausses plaintes : la part des affaires classées sans suite ne bouge pas. Ce n'est pas non plus qu'il y a plus de violences : les enquêtes auprès des femmes ne montrent pas de hausse. Ce sont des victimes qui parlent davantage.</p>
+
+  <figure class="figure">
+    {delai_trib()}
+    <figcaption>Les affaires sont traitées en moyenne en 105 jours dans ces districts. Le tribunal fait gagner 40 à 69 jours selon le calcul, soit 38 à 66 % du délai.<span class="src">[García-Hombrados, Martínez-Matute et Villa, 2024, tableau 4, colonnes 1 et 2]</span></figcaption>
+  </figure>
+
+  <h3>Et la protection des victimes ?</h3>
+
+  <p>C'est là que l'étude ne voit rien. Pas plus d'ordonnances de protection, pas moins de femmes hospitalisées après des violences. Pour les homicides, c'est plus subtil : ils sont heureusement rares, et l'estimation est trop imprécise pour conclure dans un sens ou dans l'autre.</p>
+
+  <figure class="figure">
+    {intervalles_trib()}
+    <figcaption>Chaque barre montre la marge d'erreur de l'estimation. Pour les plaintes et le délai, elle reste d'un seul côté du zéro : l'effet est net. Pour les homicides, elle va de − 43 % à + 58 % : le tribunal peut les avoir fait baisser, monter, ou rien du tout.<span class="src">[García-Hombrados, Martínez-Matute et Villa, 2024, tableau 4, colonne 2 · nos calculs : estimation ± 1,96 écart-type, en % de la moyenne]</span></figcaption>
+  </figure>
+
+  <p>Un tribunal spécialisé change la façon dont la justice traite les affaires ; il ne suffit pas, à lui seul, à mieux protéger. Du moins en Espagne, et dans les années étudiées.</p>
 
   {DIFF_TRIB}
 
@@ -816,7 +918,10 @@ page("tribunaux-specialises.html", "Tribunaux spécialisés : ce que l'Espagne a
       ["Ce que fera le tribunal français : il n'existe pas encore, et le système judiciaire est différent.", "Si les auteurs sont plus souvent condamnés : l'étude ne le mesure pas.", "S'il faut voter la loi intégrale."],
       "Elle montre", "Elle ne montre pas"),
      liste_sources(SOURCES_TRIB),
-     tableau([
+     '<p>Tous les chiffres des graphiques, et le calcul des marges d\'erreur : <a href="../donnees/tribunaux-espagne.csv">tribunaux-espagne.csv</a>.</p>\n\n  ' + tableau([
+       ["Districts judiciaires en Espagne / avec un tribunal spécialisé", "431 / 76", "article publié, section 2"],
+       ["Districts suivis / districts de comparaison", "60 / 355", "article publié, tableau 2"],
+       ["Violences conjugales signalées, pour 100 000 habitants par an (moyenne des districts avec tribunal)", "427", "article publié, tableau 4"],
        ["Hausse des plaintes là où le tribunal ouvre", "+ 28 %", F_V["plaintes"]],
        ["Baisse du délai de jugement", "− 38 à − 66 %", F_V["delai"]],
        ["Ordonnances de protection, violences graves, homicides", "pas de changement", F_V["protection"]],

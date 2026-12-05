@@ -1,6 +1,7 @@
 # Refonte du 25 novembre 2026 : menus, calendrier, pages par thème, À propos en plusieurs pages,
 # contribuer (formulaire), contact. Lancer depuis site/ : python3 -I refonte.py
-import os, re, glob
+import os, re, glob, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 SITE = os.getcwd()
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
@@ -51,11 +52,11 @@ V = [
       x="Ce qu'ont montré le Tennessee et les CP dédoublés en France : ça aide les plus jeunes, surtout les plus défavorisés. Au lycée, personne n'a fait le test."),
  dict(t="Le Français « moyen » existe-t-il ?", th="comprendre-les-chiffres", date="2026-12-06", page="moyenne-mediane.html", a="HB", duree="45 s",
       x="Pourquoi le salaire moyen n'est pas le salaire du milieu, avec les chiffres 2025 de l'Insee : la moyenne et la médiane."),
- dict(t="Migrant ou réfugié : est-ce la même chose ?", th="immigration", ep=2, date="2026-12-07", page="migrant-ou-refugie.html", a="MT",
+ dict(t="Migrant ou réfugié : est-ce la même chose ?", th="immigration", ep=2, date="2026-12-09", page="migrant-ou-refugie.html", a="MT",
       x="Pourquoi « migrant » est un mot large et « réfugié » un statut précis, défini par la Convention de Genève de 1951."),
- dict(t="Pourquoi la dette publique augmente-t-elle ?", th="dette-publique", ep=2, date="2026-12-09", page="dette-publique-pourquoi-elle-augmente.html", a="MF",
+ dict(t="Pourquoi la dette publique augmente-t-elle ?", th="dette-publique", ep=2, date="2026-12-11", page="dette-publique-pourquoi-elle-augmente.html", a="MF",
       x="La différence entre le déficit et la dette, et pourquoi la dette monte tant que le déficit dépasse ce qui est remboursé : l'image de la baignoire."),
- dict(t="Peut-on mesurer la corruption ?", th="corruption", ep=2, date="2026-12-11", a="AR", x=""),
+ dict(t="Peut-on mesurer la corruption ?", th="corruption", ep=2, date="2026-12-13", a="AR", x=""),
  dict(t="Pourquoi la corruption varie-t-elle d'un pays à l'autre ?", th="corruption", ep=3, date="2026-12-16", a="AR", x=""),
  dict(t="Les dépenses d'éducation en France", th="education", date="2026-12-14", a="MT",
       x="Combien la France dépense pour l'école, et ce que la recherche en dit. Page en préparation."),
@@ -72,7 +73,7 @@ V = [
  dict(t="Quelles sont les conséquences de la corruption sur l'économie ?", th="corruption", ep=4, a="AR", x=""),
  dict(t="Comment lutter contre la corruption ?", th="corruption", ep=5, a="AR", x=""),
  dict(t="285 000 victimes : les violences augmentent-elles ?", th="violences", a="HB", page="violences-conjugales-285000.html", x="Ce que compte le chiffre des violences conjugales enregistrées : ce que la police voit, pas tout ce qui se passe."),
- dict(t="Tribunaux spécialisés : ce que l'Espagne a vu", th="violences", a="HB", page="tribunaux-specialises.html", x="En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves."),
+ dict(t="Tribunaux spécialisés : ce que l'Espagne a vu", th="violences", date="2026-12-07", a="HB", page="tribunaux-specialises.html", x="En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves."),
  dict(t="Le loyer protège-t-il des violences conjugales ?", th="violences", a="HB", page="loyer-et-violences.html", x="Ce qu'une étude sur San Francisco a trouvé : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences."),
 ]
 

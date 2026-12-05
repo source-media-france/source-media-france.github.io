@@ -1,0 +1,6 @@
+"# García-Hombrados, Martínez-Matute et Villa (2024), Journal of Public Economics 239, 105243. Marge d'erreur = estimation ± 1,96 × écart-type ; en % de la moyenne des districts avec tribunal, comme dans l'article."
+indicateur,estimation,ecart_type,moyenne_districts_avec_tribunal,effet_en_pct,borne_basse_95_pct,borne_haute_95_pct,source
+violences conjugales signalées pour 100 000 habitants,121.533,47.361,426.807,28.5,6.7,50.2,"tableau 4, panneau A, colonne 2 (Sun et Abraham, pondéré)"
+délai de traitement en jours (calcul prudent),-39.873,9.598,104.804,-38.0,-56.0,-20.1,"tableau 4, panneau C, colonne 2"
+délai de traitement en jours (autre calcul),-69.189,8.477,104.804,-66.0,-81.9,-50.2,"tableau 4, panneau C, colonne 1 (sans pondération)"
+homicides conjugaux pour 100 000 habitants,0.014,0.049,0.189,7.4,-43.4,58.2,"tableau 4, panneau B, colonne 2"
