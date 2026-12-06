@@ -586,6 +586,7 @@ YT = {
     "dette-publique-c-est-quoi": "Q-Y9stqWOTo",
     "corruption-definition": "J5bfzKWu-0A",
     "taille-des-classes": "Q1ztp5QlJV0",
+    "moyenne-mediane": "Nk6o_oIbeM4",
 }
 def lecteur(t, slug):
     """Pose le lecteur sous la date de sortie, une seule fois (aussi sur les pages écrites à la main)."""

@@ -566,9 +566,9 @@ def labo_moyenne():
 
 page("moyenne-mediane.html", "Le Français « moyen » existe-t-il ?",
      "Le salaire moyen dans le privé est de 2 797 euros net, le salaire médian de 2 238 euros : la moyenne n'est pas le milieu. Résumé, formules, exemples et sources de la vidéo de Hanna Bony.",
-     "Comprendre les chiffres · à paraître le dimanche 6 décembre",
+     "Comprendre les chiffres · sortie le dimanche 6 décembre",
      "L'Insee vient de publier le salaire moyen dans le privé : deux mille sept cent quatre-vingt-dix-sept euros net par mois. Vous gagnez moins ? Vous êtes comme la majorité des salariés.",
-     "à paraître le dimanche 6 décembre 2026 · carrousel le lundi 7 décembre",
+     "sortie le dimanche 6 décembre 2026 · carrousel le lundi 7 décembre",
      [("La question", "Quand on dit « salaire moyen », est-ce que la moitié des gens gagnent moins ?"),
       ("La réponse", "Non. La moyenne n'est pas le milieu. Le milieu, c'est la médiane, et elle est nettement plus basse : plus de la moitié des salariés gagnent moins que le salaire moyen."),
       ("Résumé", "L'Insee a publié en octobre 2026 le salaire moyen dans le secteur privé en 2025 : 2 797 euros net par mois, en équivalent temps plein. Une moyenne, c'est tous les salaires additionnés, puis divisés par le nombre de salariés : les très hauts salaires tirent le résultat vers le haut. L'autre chiffre, c'est la médiane, le salaire du milieu : la moitié des salariés gagne moins, la moitié gagne plus. Elle est de 2 238 euros, soit 559 euros de moins que la moyenne. C'est la médiane qui dit où l'on se situe par rapport aux autres. Quand on vous parle du Français moyen, demandez : la moyenne, ou le milieu ?"),
