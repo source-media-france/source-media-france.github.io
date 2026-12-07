@@ -953,9 +953,9 @@ def intervalles_trib():
 
 page("tribunaux-specialises.html", "Tribunaux spécialisés : ce que l'Espagne a vu",
      "La loi intégrale crée un tribunal des violences sexuelles et intrafamiliales. En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves. Résumé, schémas et sources de la vidéo de Hanna Bony.",
-     "Violences sexistes et sexuelles · à paraître le lundi 7 décembre",
+     "Violences sexistes et sexuelles · sortie le lundi 7 décembre",
      "",
-     "à paraître le lundi 7 décembre 2026 · carrousel le mardi 8 décembre · vidéo tournée et montée · script relu et validé par Daniel Pérez-Parra (IRD)",
+     "sortie le lundi 7 décembre 2026 · carrousel le mardi 8 décembre · script relu et validé par Daniel Pérez-Parra (IRD)",
      [("La question", "La loi intégrale crée un tribunal spécialisé pour les violences sexuelles et intrafamiliales. L'Espagne en a depuis vingt ans : qu'est-ce que ça a changé ?"),
       ("La réponse", "Plus de plaintes, jugées plus vite. Pas plus de protection, du moins en Espagne."),
       ("Résumé", "La loi intégrale, adoptée par l'Assemblée nationale le 13 octobre 2026 et en cours d'examen au Sénat, crée un tribunal des violences sexuelles et intrafamiliales. L'Espagne a des tribunaux spécialisés depuis vingt ans, ouverts petit à petit, district par district. Des économistes ont comparé les districts qui en avaient un à ceux qui n'en avaient pas encore. Là où le tribunal ouvre, les plaintes augmentent de 28 %, sans que la justice en abandonne davantage : ce ne sont pas de fausses plaintes. Les affaires sont aussi jugées beaucoup plus vite : de 38 à 66 % de délai en moins selon l'article publié. Mais sur la protection des victimes, l'étude ne voit pas de changement : pas plus d'ordonnances de protection, pas moins de violences graves, et pas d'effet net sur les homicides. La vidéo se termine par le 3919."),
