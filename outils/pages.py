@@ -951,7 +951,7 @@ def intervalles_trib():
     return svg("v7", "Effet du tribunal spécialisé et marge d'erreur : plaintes + 28 % (de + 7 à + 50 %), délai − 38 % (de − 56 à − 20 %), homicides + 7 % (de − 43 à + 58 %). Les deux premières marges ne touchent pas le zéro : l'effet est net. Celle des homicides le traverse : on ne peut pas conclure.",
                640, 285, "".join(b))
 
-page("tribunaux-specialises.html", "Tribunaux spécialisés : ce que l'Espagne a vu",
+page("tribunaux-specialises.html", "Tribunaux spécialisés dans les violences intrafamiliales : ce que l'Espagne a vu",
      "La loi intégrale crée un tribunal des violences sexuelles et intrafamiliales. En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves. Résumé, schémas et sources de la vidéo de Hanna Bony.",
      "Violences sexistes et sexuelles · sortie le lundi 7 décembre",
      "",

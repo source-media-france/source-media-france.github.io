@@ -45,7 +45,7 @@ LEG = {'ce-graphique-dit-il-la-verite.html': ['Ce graphique dit-il la vérité ?
                              "Au lycée, personne n'a fait le test.",
                              "Avec Hanna Bony, doctorante en économie, Université Gustave Eiffel. Les prises de position n'engagent que leur auteur.",
                              'Sources : Krueger et Whitmore (2001), Economic Journal ; DEPP, 2021 et 2026.'],
- 'tribunaux-specialises.html': ["Tribunaux spécialisés : ce que l'Espagne a vu",
+ 'tribunaux-specialises.html': ["Tribunaux spécialisés dans les violences intrafamiliales : ce que l'Espagne a vu",
                                 "La loi intégrale crée des tribunaux spécialisés. L'Espagne en a depuis plus de vingt ans : là où un tribunal ouvre, les plaintes augmentent de 28 % et les affaires "
                                 'sont jugées plus vite.',
                                 "Mais sur la protection des victimes, l'étude ne voit pas de changement.",

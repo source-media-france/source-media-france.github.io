@@ -73,7 +73,7 @@ V = [
  dict(t="Quelles sont les conséquences de la corruption sur l'économie ?", th="corruption", ep=4, a="AR", x=""),
  dict(t="Comment lutter contre la corruption ?", th="corruption", ep=5, a="AR", x=""),
  dict(t="285 000 victimes : les violences augmentent-elles ?", th="violences", a="HB", page="violences-conjugales-285000.html", x="Ce que compte le chiffre des violences conjugales enregistrées : ce que la police voit, pas tout ce qui se passe."),
- dict(t="Tribunaux spécialisés : ce que l'Espagne a vu", th="violences", date="2026-12-07", a="HB", page="tribunaux-specialises.html", x="En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves."),
+ dict(t="Tribunaux spécialisés dans les violences intrafamiliales : ce que l'Espagne a vu", th="violences", date="2026-12-07", a="HB", page="tribunaux-specialises.html", x="En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves."),
  dict(t="Le loyer protège-t-il des violences conjugales ?", th="violences", a="HB", page="loyer-et-violences.html", x="Ce qu'une étude sur San Francisco a trouvé : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences."),
 ]
 
