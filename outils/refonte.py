@@ -146,6 +146,7 @@ def nav(p, cur):
       <div class="menu-liste">
         <a href="{p}a-propos.html">Notre mission</a>
         <a href="{p}equipe.html">Qui sommes-nous ?</a>
+        <a href="{p}contributeurs.html">Nos contributeurs</a>
         <a href="{p}contribuer.html">Contribuer</a>
         <a href="{p}contact.html">Contact</a>
       </div>
@@ -174,7 +175,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 <meta name="description" content="{desc}">
 <link rel="icon" href="{p}assets/logo/logo-jaune.png">
 {FONTS}
-<link rel="stylesheet" href="{p}style.css?v=20261206">
+<link rel="stylesheet" href="{p}style.css?v=20261209">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -196,7 +197,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 </div></main>
 
 {footer(p)}
-<script src="{p}site.js?v=20261206"></script>
+<script src="{p}site.js?v=20261209"></script>
 </body>
 </html>
 '''
@@ -385,9 +386,67 @@ main = f'''  <p>SOURCE ? a été fondé par cinq chercheurs, qui forment son com
 
   {num(1, "Et les autres chercheurs")}
 
-  <p>Le collectif a vocation à s'ouvrir, et à d'autres disciplines que l'économie. Chaque vidéo est écrite par un chercheur ou une chercheuse qui connaît le sujet, et son nom est donné à l'écran, dans la description et sur ce site. Vous voulez proposer un sujet ? <a href="contribuer.html">Contribuez</a>.</p>'''
+  <p>Le collectif a vocation à s'ouvrir, et à d'autres disciplines que l'économie. Chaque vidéo est écrite par un chercheur ou une chercheuse qui connaît le sujet, et son nom est donné à l'écran, dans la description et sur ce site. Ceux qui nous ont déjà aidés sont sur la page <a href="contributeurs.html">Nos contributeurs</a>. Vous voulez proposer un sujet ? <a href="contribuer.html">Contribuez</a>.</p>'''
 doc("equipe.html", "Qui sommes-nous ? · SOURCE ?", "Les cinq membres du comité directeur de SOURCE ? : Hanna Bony, Melchior Clerc, Marine de Talancé, Marin Ferry et Andrea Rouchon.",
     "à propos", "Qui sommes-nous ?", "Cinq chercheurs, un comité directeur, et une porte ouverte à tous les autres.", main, "apropos")
+
+# ------------------------------------------------------------------ 5 bis. Nos contributeurs
+# Les chercheurs et chercheuses hors comité qui ont aidé : relecture d'un script, écriture, tournage.
+# Pour en ajouter un : une entrée dans CONTRIB, avec les pages des vidéos concernées.
+CONTRIB = [
+    dict(nom="Daniel Pérez-Parra", titre="Chercheur postdoctoral en économie",
+         etab="Institut de recherche pour le développement (IRD), LEDa-DIAL (Université Paris-Dauphine) et CES (Université Paris 1 Panthéon-Sorbonne)",
+         liens=[("Site", "https://dperezparra.github.io/fr/")],
+         relu=["tribunaux-specialises.html", "violences-conjugales-285000.html", "loyer-et-violences.html"]),
+]
+VP = {v["page"]: v for v in V if v.get("page")}
+def video_contrib(page):
+    v = VP[page]
+    if v.get("date"):
+        quand = ("sortie le " if en_ligne(v) else "à paraître le ") + date_long(v["date"], jour=False)
+    else:
+        quand = "bientôt"
+    return f'<li><a href="videos/{page}">{v["t"]}</a> <span class="gris">· {quand}</span></li>'
+fiches = []
+for c in CONTRIB:
+    initiales = "".join(w[0] for w in c["nom"].replace("-", " ").split())[:2]
+    slug = c["nom"].lower().replace(" ", "-").replace("é", "e")
+    if os.path.exists(os.path.join(SITE, "assets/equipe", slug + ".jpg")):
+        portrait = f'<img class="portrait" src="assets/equipe/{slug}.jpg" alt="Photo de {c["nom"]}" width="96" height="96">'
+    else:
+        portrait = f'<div class="portrait" aria-hidden="true">{initiales}</div>'
+    fait = ""
+    if c.get("relu"):
+        lis = (chr(10) + "          ").join(video_contrib(x) for x in c["relu"])
+        fait += f'''
+        <p><span class="etiquette-membre">A relu et validé le script de</span></p>
+        <ul class="contrib-videos">
+          {lis}
+        </ul>'''
+    liens = " · ".join(f'<a href="{u}">{l}</a>' for l, u in c["liens"])
+    fiches.append(f'''    <article class="membre">
+      {portrait}
+      <div>
+        <h3>{c["nom"]}</h3>
+        <p class="titre-membre">{c["titre"]} · {c["etab"]}</p>{fait}
+        <p class="liens">{liens}</p>
+      </div>
+    </article>''')
+main = f'''  <p>SOURCE ? ne se fait pas qu'à cinq. Voici les chercheurs et chercheuses, hors du <a href="equipe.html">comité directeur</a>, qui ont prêté leur savoir à une vidéo : en relisant un script, en l'écrivant ou en venant le présenter. Chaque contribution est bénévole, et chaque nom est donné dans la description de la vidéo et sur sa page.</p>
+
+  {num(1, "Ils ont relu nos scripts")}
+
+  <p>Avant le tournage, un spécialiste du sujet relit le script : il vérifie que les chiffres disent bien ce que dit la recherche, et que rien d'important ne manque.</p>
+
+  <div class="membres">
+{chr(10).join(fiches)}
+  </div>
+
+  {num(2, "Et vous ?")}
+
+  <p>Chercheur ou chercheuse, vous pouvez <a href="contribuer.html">proposer un script</a> ou <a href="contribuer-relecture.html">devenir relecteur ou relectrice</a>. Tout le monde peut <a href="contribuer-sujet.html">proposer un sujet ou une question</a>.</p>'''
+doc("contributeurs.html", "Nos contributeurs · SOURCE ?", "Les chercheurs et chercheuses qui ont contribué aux vidéos de SOURCE ? : relecture des scripts, écriture, tournage.",
+    "à propos", "Nos contributeurs", "Les chercheurs et chercheuses qui nous aident, hors du comité directeur.", main, "apropos")
 
 # ------------------------------------------------------------------ 6. Contribuer
 ONGLETS = [("contribuer.html", "Proposer un script", "chercheurs"), ("contribuer-sujet.html", "Proposer un sujet ou une question", "tout le monde"), ("contribuer-relecture.html", "Devenir relecteur ou relectrice", "chercheurs")]
@@ -620,7 +679,7 @@ def lecteur(t, slug):
     return t
 
 # ------------------------------------------------------------------ 9. Menu et pied de page des autres pages
-NEW = {"videos/calendrier.html", "videos/index.html", "a-propos.html", "equipe.html", "contribuer.html", "contribuer-sujet.html", "contribuer-relecture.html", "contact.html", "merci.html"} | {f"videos/{k}.html" for k, *_ in THEMES}
+NEW = {"videos/calendrier.html", "videos/index.html", "a-propos.html", "equipe.html", "contributeurs.html", "contribuer.html", "contribuer-sujet.html", "contribuer-relecture.html", "contact.html", "merci.html"} | {f"videos/{k}.html" for k, *_ in THEMES}
 for f in sorted(glob.glob("*.html") + glob.glob("videos/*.html")):
     if f in NEW: continue
     t = open(f, encoding="utf-8").read()
