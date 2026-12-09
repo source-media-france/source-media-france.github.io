@@ -85,12 +85,28 @@ def date_long(iso, jour=True):
     n = "1<sup>er</sup>" if d.day == 1 else str(d.day)
     return (JOURS[d.weekday()] + " " if jour else "") + f"{n} {MOIS[d.month-1]}"
 
+# ------------------------------------------------------------------ Les vidéos publiées, à regarder sur leur page
+# À chaque sortie : ajouter ici la page et l'identifiant YouTube (la fin de l'adresse youtube.com/shorts/…),
+# et la miniature dans assets/videos/<nom de la page>.jpg (600 × 1067).
+YT = {
+    "presentation-du-media": "u5tp_oVbcWs",
+    "immigre-ou-etranger": "XXbsqpyGhyI",
+    "dette-publique-c-est-quoi": "Q-Y9stqWOTo",
+    "corruption-definition": "J5bfzKWu-0A",
+    "taille-des-classes": "Q1ztp5QlJV0",
+    "moyenne-mediane": "Nk6o_oIbeM4",
+    "tribunaux-specialises": "L1HzVYQYZ7M",
+}
+def en_ligne(v):
+    """Une vidéo est « sortie » dès que son identifiant YouTube est dans YT."""
+    return bool(v.get("page")) and v["page"][:-5] in YT
+
 def carte(v, prefix="", montrer_theme=False, montrer_date=True, vide=""):
     bits = []
     if montrer_theme: bits.append(TH[v["th"]][0])
     if v.get("ep"): bits.append(f"épisode {v['ep']}")
     if v.get("date"):
-        if montrer_date: bits.append("sortie le " + date_long(v["date"]))
+        if montrer_date: bits.append(("sortie le " if en_ligne(v) else "à paraître le ") + date_long(v["date"]))
     else: bits.append("bientôt")
     h3 = f'<h3><a href="{prefix}{v["page"]}">{v["t"]}</a></h3>' if v.get("page") else f'<h3>{v["t"]}</h3>'
     x = v["x"] or vide
@@ -192,18 +208,25 @@ def num(i, t, ident=None):
     return f'<h2{idattr}><span class="num">{i}</span>{t}</h2>'
 
 # ------------------------------------------------------------------ 1. Calendrier
-dates = sorted({v["date"] for v in V if v.get("date")})
-blocs = []
-for d in dates:
-    vs = [v for v in V if v.get("date") == d]
-    blocs.append(f'  <h3 class="jour">{date_long(d).capitalize()}</h3>\n' + cartes(vs, montrer_theme=True, montrer_date=False))
-main = f'''  <p>Les dates de sortie des vidéos, de la plus proche à la plus lointaine. Chaque vidéo a sa page, avec ses sources et ses données, dès sa sortie.</p>
+def par_jour(vs, recent_dabord=False):
+    out = []
+    for d in sorted({v["date"] for v in vs}, reverse=recent_dabord):
+        jour = [v for v in vs if v["date"] == d]
+        out.append(f'  <h3 class="jour">{date_long(d).capitalize()}</h3>\n' + cartes(jour, montrer_theme=True, montrer_date=False))
+    return chr(10).join(out)
+a_venir = [v for v in V if v.get("date") and not en_ligne(v)]
+sorties = [v for v in V if v.get("date") and en_ligne(v)]
+main = f'''  <p>Les prochaines vidéos, puis celles qui sont déjà en ligne, de la plus récente à la plus ancienne. Chaque vidéo a sa page, avec ses sources et ses données, et la vidéo elle-même dès sa sortie.</p>
 
-  {num(1, "Décembre 2026")}
+  {num(1, "Les prochaines sorties")}
 
-{chr(10).join(blocs)}
+{par_jour(a_venir)}
 
-  {num(2, "Bientôt")}
+  {num(2, "Déjà en ligne")}
+
+{par_jour(sorties, recent_dabord=True)}
+
+  {num(3, "Bientôt")}
 
   <p>Ces vidéos sont écrites ou tournées. Leur date de sortie sera ajoutée ici.</p>
 
@@ -232,9 +255,11 @@ for k, n, q, d in THEMES:
 tuiles = []
 for k, n, q, d in THEMES:
     vs = [v for v in V if v["th"] == k]
-    prochaines = sorted(v["date"] for v in vs if v.get("date"))
+    prochaines = sorted(v["date"] for v in vs if v.get("date") and not en_ligne(v))
+    nb = sum(en_ligne(v) for v in vs)
     info = f"{len(vs)} vidéo{'s' if len(vs) > 1 else ''}"
-    if prochaines: info += " · première sortie le " + date_long(prochaines[0], jour=False)
+    if nb: info += f" · {nb} en ligne"
+    if prochaines: info += " · prochaine le " + date_long(prochaines[0], jour=False)
     tuiles.append(f'''    <a class="serie" href="{k}.html">
       <span class="format">{info}</span>
       <h3>{n}</h3>
@@ -577,18 +602,6 @@ doc("merci.html", "Merci · SOURCE ?", "Votre proposition a bien été envoyée.
 
   <p><a href="videos/calendrier.html">Voir les prochaines vidéos</a> · <a href="index.html">Revenir à l'accueil</a></p>''', "contribuer")
 
-# ------------------------------------------------------------------ Les vidéos publiées, à regarder sur leur page
-# À chaque sortie : ajouter ici la page et l'identifiant YouTube (la fin de l'adresse youtube.com/shorts/…),
-# et la miniature dans assets/videos/<nom de la page>.jpg (600 × 1067).
-YT = {
-    "presentation-du-media": "u5tp_oVbcWs",
-    "immigre-ou-etranger": "XXbsqpyGhyI",
-    "dette-publique-c-est-quoi": "Q-Y9stqWOTo",
-    "corruption-definition": "J5bfzKWu-0A",
-    "taille-des-classes": "Q1ztp5QlJV0",
-    "moyenne-mediane": "Nk6o_oIbeM4",
-    "tribunaux-specialises": "L1HzVYQYZ7M",
-}
 def lecteur(t, slug):
     """Pose le lecteur sous la date de sortie, une seule fois (aussi sur les pages écrites à la main)."""
     t = re.sub(r'\n\n  <!-- lecteur -->.*?<!-- /lecteur -->', '', t, flags=re.S)
@@ -622,14 +635,16 @@ for f in sorted(glob.glob("*.html") + glob.glob("videos/*.html")):
 # ------------------------------------------------------------------ 10. Accueil : le lancement
 f = "index.html"; t = open(f, encoding="utf-8").read()
 a = t.index('<h2><span class="num">2</span>'); b = t.index('<h2><span class="num">3</span>')
-lancement = [v for v in V if v.get("date") == "2026-12-01"]
-t = t[:a] + f'''<h2><span class="num">2</span>Le lancement : mardi 1<sup>er</sup> décembre</h2>
+dernieres = sorted([v for v in V if v.get("date") and en_ligne(v)], key=lambda v: v["date"], reverse=True)[:4]
+suivante = sorted([v for v in V if v.get("date") and not en_ligne(v)], key=lambda v: v["date"])[:1]
+prochaine = "" if not suivante else f'''  <p><strong>Prochaine sortie, {date_long(suivante[0]["date"])} :</strong> <a href="videos/{suivante[0]["page"]}">{suivante[0]["t"]}</a></p>\n\n''' if suivante[0].get("page") else f'''  <p><strong>Prochaine sortie, {date_long(suivante[0]["date"])} :</strong> {suivante[0]["t"]}</p>\n\n'''
+t = t[:a] + f'''<h2><span class="num">2</span>Les dernières vidéos</h2>
 
-  <p>Cinq vidéos le premier jour, puis de nouvelles vidéos chaque semaine.</p>
+  <p>Lancement le mardi 1<sup>er</sup> décembre 2026, puis de nouvelles vidéos chaque semaine.</p>
 
-{cartes(lancement, prefix="videos/", montrer_theme=True, montrer_date=False)}
+{cartes(dernieres, prefix="videos/", montrer_theme=True)}
 
-  <p><a href="videos/calendrier.html">Le calendrier des sorties</a> · <a href="videos/index.html">toutes les séries</a></p>
+{prochaine}  <p><a href="videos/calendrier.html">Le calendrier des sorties</a> · <a href="videos/index.html">toutes les séries</a></p>
 
   ''' + t[b:]
 t = t.replace('<p><a href="a-propos.html">Qui nous sommes, nos engagements, et comment contribuer</a></p>',
