@@ -1048,7 +1048,7 @@ page("loyer-et-violences.html", "Le loyer protège-t-il des violences conjugales
       ("Relecture scientifique", f'Script relu et validé par {DPP}'),
       ("Source principale", f'<span class="crochet long">{a("geddes_holz", "Geddes et Holz, Journal of Health Economics, 2026")}</span>'),
       ("La limite", "Une seule ville et une seule étude. Les hospitalisations ne comptent que les agressions les plus graves, et ne disent pas qui est l'agresseur. Et l'encadrement de San Francisco n'est pas celui des villes françaises."),
-      ("Thème", '<a href="violences.html">Violences sexistes et sexuelles</a> · voir aussi <a href="le-media.html">Pourquoi on ne dit jamais « vrai » ou « faux »</a>, qui part du même encadrement'),
+      ("Thème", '<a href="violences.html">Violences sexistes et sexuelles</a>'),
       ("Écoute", "3919, Violences Femmes Info : gratuit, anonyme, jour et nuit")],
      f'''<p class="chapeau">Le lien entre un loyer et des violences conjugales ne saute pas aux yeux. Une étude a pourtant trouvé que, dans une ville, une règle sur les loyers a été suivie d'une baisse des agressions contre les femmes.</p>
 

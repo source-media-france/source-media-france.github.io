@@ -28,7 +28,7 @@ def cartouche(k):
 
 # ------------------------------------------------------------------ thèmes et vidéos
 THEMES = [
-    ("le-media", "Le média", "Qui sommes-nous, et comment on travaille ?", "Les vidéos qui expliquent notre méthode : d'où viennent les chiffres, pourquoi on ne dit jamais « vrai » ou « faux », ce qu'on fait quand on se trompe."),
+    ("le-media", "Le média", "Qui sommes-nous, et comment on travaille ?", "La vidéo qui présente SOURCE ? : qui nous sommes, et comment on va chercher la source. Notre méthode est détaillée sur la page <a href='../methode.html'>Méthode</a>."),
     ("comprendre-les-chiffres", "Comprendre les chiffres", "Comment lire un chiffre ou une étude sans se faire avoir ?", "Une série de fond, sans lien avec l'actualité : une confusion par vidéo. Les autres séries y renvoient au lieu de tout réexpliquer."),
     ("immigration", "Immigration", "Que peut-on affirmer avec certitude sur l'immigration en France ?", "Une série de Marine de Talancé. On commence par les mots : sans les définitions, aucun chiffre ne se comprend."),
     ("dette-publique", "Dette publique", "La dette publique est-elle un vrai problème, et pour qui ?", "Une série de Marin Ferry : ce qu'est la dette, pourquoi elle augmente, puis s'il faut s'en inquiéter."),
@@ -64,10 +64,6 @@ V = [
  # date à fixer
  dict(t="Un million, un milliard", th="comprendre-les-chiffres", a="HB", page="un-million-un-milliard.html", x="Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, puis les 54 milliards du budget 2027 ramenés à chaque habitant."),
  dict(t="Ce graphique dit-il la vérité ?", th="comprendre-les-chiffres", a="HB", page="ce-graphique-dit-il-la-verite.html", x="Avant de croire un graphique, deux questions : d'où part l'échelle, et quelle durée il montre. Avec le chômage, sur un an puis sur dix ans."),
- dict(t="Pourquoi on ne dit jamais « vrai » ou « faux »", th="le-media", a="HB", x="Une même mesure peut réussir sur un point et échouer sur un autre : l'encadrement des loyers, et nos quatre réponses possibles."),
- dict(t="Pourquoi on ne nomme jamais personne", th="le-media", a="HB", x="Pourquoi on répond à la phrase, pas à la personne : la même phrase, dans trois bouches différentes."),
- dict(t="C'est quoi, une source ?", th="le-media", a="HB", x="Une source, c'est ce que vous pouvez lire vous-mêmes ; une source fiable dit qui a compté, et comment."),
- dict(t="Et si on se trompe ?", th="le-media", a="HB", x="Ce qu'on fait quand on se trompe : on corrige en public, jamais en silence."),
  dict(t="Combien y a-t-il d'immigrés en France ?", th="immigration", ep=3, a="MT", x="Pourquoi on entend des chiffres si différents : ça dépend de qui compte, et comment."),
  dict(t="Faut-il s'inquiéter de la dette ?", th="dette-publique", ep=3, a="MF", x="Pourquoi tout dépend de la taille de la dette par rapport à l'économie. Titre provisoire."),
  dict(t="Quelles sont les conséquences de la corruption sur l'économie ?", th="corruption", ep=4, a="AR", x=""),
