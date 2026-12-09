@@ -449,7 +449,7 @@ main = f'''{onglets("contribuer.html")}
     <label class="choix"><input type="checkbox" name="engagement" value="oui" required> J'ai lu les engagements de SOURCE ? et je n'ai pas de conflit d'intérêts, économique ou politique, avec ce sujet. <span class="requis">*</span></label>
 
     <button type="submit">Envoyer ma proposition</button>
-    <p class="meta">Le formulaire passe par le service FormSubmit, qui transmet votre message à {EMAIL}. Vos informations ne servent qu'à vous répondre.</p>
+    <p class="meta">Le formulaire passe par le service FormSubmit, qui transmet votre message à {EMAIL}. Vos informations ne servent qu'à vous répondre. Si le formulaire ne fonctionne pas, écrivez-nous directement à <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
   </form>
 
   {num(3, "Une autre idée ?")}
@@ -491,7 +491,7 @@ main = f'''{onglets("contribuer-sujet.html")}
     </label>
 
     <button type="submit">Envoyer ma question</button>
-    <p class="meta">Le formulaire passe par le service FormSubmit, qui transmet votre message à {EMAIL}. Vos informations ne servent qu'à vous répondre.</p>
+    <p class="meta">Le formulaire passe par le service FormSubmit, qui transmet votre message à {EMAIL}. Vos informations ne servent qu'à vous répondre. Si le formulaire ne fonctionne pas, écrivez-nous directement à <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
   </form>'''
 doc("contribuer-sujet.html", "Proposer un sujet · SOURCE ?", "Proposez un sujet ou posez une question à SOURCE ? : un chiffre qui vous intrigue, une affirmation qui vous paraît bizarre. Ouvert à tout le monde.",
     "contribuer", "Proposer un sujet", "Une question, un chiffre qui circule, une affirmation qui vous paraît bizarre : dites-le-nous.", main, "contribuer")
@@ -547,7 +547,7 @@ main = f'''{onglets("contribuer-relecture.html")}
     <label class="choix"><input type="checkbox" name="engagement" value="oui" required> J'ai lu les engagements de SOURCE ? et je signalerai tout conflit d'intérêts avec un sujet qu'on me propose de relire. <span class="requis">*</span></label>
 
     <button type="submit">Proposer de relire</button>
-    <p class="meta">Le formulaire passe par le service FormSubmit, qui transmet votre message à {EMAIL}. Vos informations ne servent qu'à vous recontacter pour une relecture.</p>
+    <p class="meta">Le formulaire passe par le service FormSubmit, qui transmet votre message à {EMAIL}. Vos informations ne servent qu'à vous recontacter pour une relecture. Si le formulaire ne fonctionne pas, écrivez-nous directement à <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
   </form>'''
 doc("contribuer-relecture.html", "Devenir relecteur · SOURCE ?", "Chercheurs et chercheuses : proposez de relire les scripts de SOURCE ? dans votre domaine.",
     "contribuer", "Devenir relecteur ou relectrice", "Vous connaissez un domaine ? Aidez-nous à vérifier que nos vidéos disent juste.", main, "contribuer")
