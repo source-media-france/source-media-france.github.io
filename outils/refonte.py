@@ -1,6 +1,6 @@
 # Refonte du 25 novembre 2026 : menus, calendrier, pages par thème, À propos en plusieurs pages,
 # contribuer (formulaire), contact. Lancer depuis site/ : python3 -I refonte.py
-import os, re, glob, sys
+import os, re, glob, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 SITE = os.getcwd()
@@ -175,7 +175,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 <meta name="description" content="{desc}">
 <link rel="icon" href="{p}assets/logo/logo-jaune.png">
 {FONTS}
-<link rel="stylesheet" href="{p}style.css?v=20261209">
+<link rel="stylesheet" href="{p}style.css?v=20261209b">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -197,7 +197,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 </div></main>
 
 {footer(p)}
-<script src="{p}site.js?v=20261209"></script>
+<script src="{p}site.js?v=20261209b"></script>
 </body>
 </html>
 '''
@@ -209,25 +209,56 @@ def num(i, t, ident=None):
     return f'<h2{idattr}><span class="num">{i}</span>{t}</h2>'
 
 # ------------------------------------------------------------------ 1. Calendrier
-def par_jour(vs, recent_dabord=False):
-    out = []
-    for d in sorted({v["date"] for v in vs}, reverse=recent_dabord):
-        jour = [v for v in vs if v["date"] == d]
-        out.append(f'  <h3 class="jour">{date_long(d).capitalize()}</h3>\n' + cartes(jour, montrer_theme=True, montrer_date=False))
-    return chr(10).join(out)
-a_venir = [v for v in V if v.get("date") and not en_ligne(v)]
-sorties = [v for v in V if v.get("date") and en_ligne(v)]
-main = f'''  <p>Les prochaines vidéos, puis celles qui sont déjà en ligne, de la plus récente à la plus ancienne. Chaque vidéo a sa page, avec ses sources et ses données, et la vidéo elle-même dès sa sortie.</p>
+# Une grille par mois (lundi → dimanche). Sur téléphone, site.js n'y touche pas : le CSS la
+# transforme en liste des seuls jours qui ont une vidéo. Le jour J est marqué par site.js.
+JOURS_COURTS = ["Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam.", "Dim."]
+def etiquette_cal(v):
+    theme = TH[v["th"]][0] + (f" · ép. {v['ep']}" if v.get("ep") else "")
+    etat = "en-ligne" if en_ligne(v) else "a-venir"
+    aide = "en ligne" if en_ligne(v) else "à venir"
+    nom = PERS[v["a"]][0].split()[0] if v.get("a") else ""
+    corps = f'<span class="cal-theme">{theme}</span><span class="cal-titre">{v["t"]}</span>' + (f'<span class="cal-qui">{nom}</span>' if nom else "")
+    if v.get("page"):
+        return f'<a class="cal-video {etat}" href="{v["page"]}" aria-label="{v["t"]}, {aide}">{corps}</a>'
+    return f'<span class="cal-video {etat}" aria-label="{v["t"]}, {aide}">{corps}</span>'
+def grille_mois(annee, mois):
+    premier = datetime.date(annee, mois, 1)
+    debut = premier - datetime.timedelta(days=premier.weekday())
+    suivant = datetime.date(annee + (mois == 12), mois % 12 + 1, 1)
+    fin = suivant - datetime.timedelta(days=1)
+    fin = fin + datetime.timedelta(days=6 - fin.weekday())
+    cases = []
+    d = debut
+    while d <= fin:
+        iso = d.isoformat()
+        if d.month != mois:
+            cases.append('      <div class="cal-jour hors" aria-hidden="true"></div>')
+        else:
+            vs = [v for v in V if v.get("date") == iso]
+            n = "1<sup>er</sup>" if d.day == 1 else str(d.day)
+            etiq = "".join(etiquette_cal(v) for v in vs)
+            classe = "cal-jour" + ("" if vs else " vide")
+            cases.append(f'      <div class="{classe}" data-jour="{iso}"><span class="cal-date"><span class="cal-jsem">{JOURS[d.weekday()]} </span>{n}<span class="cal-mois"> {MOIS[mois-1]}</span></span>{etiq}</div>')
+        d += datetime.timedelta(days=1)
+    entete = "".join(f'<div>{j}</div>' for j in JOURS_COURTS)
+    return f'''  <div class="cal">
+    <div class="cal-entete" aria-hidden="true">{entete}</div>
+    <div class="cal-grille">
+{chr(10).join(cases)}
+    </div>
+  </div>'''
+mois_cal = sorted({(int(v["date"][:4]), int(v["date"][5:7])) for v in V if v.get("date")})
+blocs_mois = []
+for i, (an, mo) in enumerate(mois_cal, start=1):
+    blocs_mois.append(f'  {num(i, MOIS[mo-1].capitalize() + " " + str(an))}\n\n{grille_mois(an, mo)}')
+legende = '''  <p class="cal-legende"><span class="cal-video en-ligne"><span class="cal-titre">En ligne</span></span> la vidéo est sortie : cliquez pour la voir avec ses sources <span class="cal-video a-venir"><span class="cal-titre">À venir</span></span> la date est prévue <span class="cal-pastille" aria-hidden="true"></span> aujourd'hui</p>'''
+main = f'''  <p>Toutes les sorties, jour par jour. Chaque vidéo a sa page, avec ses sources et ses données, et la vidéo elle-même dès sa sortie.</p>
 
-  {num(1, "Les prochaines sorties")}
+{legende}
 
-{par_jour(a_venir)}
+{(chr(10) + chr(10)).join(blocs_mois)}
 
-  {num(2, "Déjà en ligne")}
-
-{par_jour(sorties, recent_dabord=True)}
-
-  {num(3, "Bientôt")}
+  {num(len(mois_cal) + 1, "Bientôt")}
 
   <p>Ces vidéos sont écrites ou tournées. Leur date de sortie sera ajoutée ici.</p>
 

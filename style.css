@@ -520,3 +520,37 @@ var { font-family: var(--serif); font-style: italic; }
 .labo-resultats span:first-child strong { background: var(--jaune); padding: 0 0.25em; }
 .contrib-videos { margin: 0.2rem 0 0.6rem; padding-left: 1.2rem; }
 .contrib-videos li { margin-bottom: 0.25rem; }
+
+/* Calendrier en grille (videos/calendrier.html) : un mois, lundi → dimanche */
+.cal { width: min(62rem, calc(100vw - 48px)); margin: 1rem 0 2.2rem calc((100% - min(62rem, calc(100vw - 48px))) / 2); }
+.cal-entete, .cal-grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-entete div { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; color: var(--gris); padding: 0.2rem 0.35rem; }
+.cal-jour { background: var(--papier); min-height: 6.5rem; padding: 0.35rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.cal-jour.hors { background: transparent; }
+.cal-date { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; align-self: flex-start; padding: 0 0.25em; }
+.cal-jsem, .cal-mois { display: none; }
+.cal-video { display: block; font-size: 0.78rem; line-height: 1.2; padding: 0.3rem 0.35rem; text-decoration: none; color: var(--encre); border: 1.5px solid var(--encre); overflow-wrap: break-word; }
+.cal-video.en-ligne { background: var(--jaune); }
+.cal-video.a-venir { background: var(--blanc); border-style: dashed; }
+a.cal-video:hover, a.cal-video:focus-visible { background: var(--encre); color: var(--jaune); }
+.cal-theme { display: block; font-family: var(--mono); font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 0.15rem; }
+.cal-titre { display: block; font-weight: 700; }
+.cal-qui { display: block; font-size: 0.7rem; margin-top: 0.15rem; }
+.cal-jour.aujourdhui { box-shadow: inset 0 0 0 3px var(--encre); }
+.cal-jour.aujourdhui .cal-date, .cal-pastille { background: var(--encre); color: var(--jaune); }
+.cal-legende { font-size: 0.9rem; line-height: 2.1; }
+.cal-legende .cal-video { display: inline-block; margin: 0 0.25rem 0 0.9rem; padding: 0.05rem 0.4rem; }
+.cal-legende .cal-video:first-child { margin-left: 0; }
+.cal-pastille { display: inline-block; width: 1.6em; height: 1.1em; vertical-align: -0.15em; margin: 0 0.25rem 0 0.9rem; }
+@media (max-width: 699px) {
+  .cal { width: auto; margin: 1rem 0 2rem; }
+  .cal-entete { display: none; }
+  .cal-grille { display: block; }
+  .cal-jour.hors, .cal-jour.vide { display: none; }
+  .cal-jour.vide.aujourdhui { display: flex; }
+  .cal-jour { min-height: 0; margin-bottom: 6px; padding: 0.5rem; }
+  .cal-jsem, .cal-mois { display: inline; }
+  .cal-date { font-size: 0.85rem; }
+  .cal-jour.aujourdhui .cal-date::after { content: " · aujourd'hui"; }
+  .cal-video { font-size: 0.9rem; }
+}

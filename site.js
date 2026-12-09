@@ -3,7 +3,8 @@
    2. Formulaire « Contribuer » : compte les mots du script et bloque l'envoi au-delà de la limite.
    3. Mesure d'audience GoatCounter, sans cookie ni donnée personnelle.
    4. Lecteur vidéo : YouTube ne se charge qu'au clic sur la miniature.
-   5. Petit labo « moyenne et médiane » : un curseur change le plus gros salaire. */
+   5. Petit labo « moyenne et médiane » : un curseur change le plus gros salaire.
+   6. Calendrier : marque le jour d'aujourd'hui dans la grille. */
 
 /* Le compteur est posé ici, et pas dans les pages, pour qu'il couvre les onze d'un coup
    et toutes celles qu'on ajoutera. count.js lit l'adresse dans l'attribut data-goatcounter
@@ -80,3 +81,10 @@ document.querySelectorAll('[data-labo-moyenne]').forEach(function (labo) {
   curseur.addEventListener('input', maj);
   maj();
 });
+
+/* 6. Calendrier : le jour J, à l'heure de la personne qui regarde. */
+(function () {
+  var d = new Date();
+  var iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  document.querySelectorAll('.cal-jour[data-jour="' + iso + '"]').forEach(function (c) { c.classList.add('aujourdhui'); });
+})();
