@@ -171,7 +171,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 <meta name="description" content="{desc}">
 <link rel="icon" href="{p}assets/logo/logo-jaune.png">
 {FONTS}
-<link rel="stylesheet" href="{p}style.css?v=20261209b">
+<link rel="stylesheet" href="{p}style.css?v=20261209c">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -193,7 +193,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 </div></main>
 
 {footer(p)}
-<script src="{p}site.js?v=20261209b"></script>
+<script src="{p}site.js?v=20261209c"></script>
 </body>
 </html>
 '''
@@ -233,7 +233,7 @@ def grille_mois(annee, mois):
             vs = [v for v in V if v.get("date") == iso]
             n = "1<sup>er</sup>" if d.day == 1 else str(d.day)
             etiq = "".join(etiquette_cal(v) for v in vs)
-            classe = "cal-jour" + ("" if vs else " vide")
+            classe = "cal-jour" + ("" if vs else " vide") + (" charge" if len(vs) >= 3 else "")
             cases.append(f'      <div class="{classe}" data-jour="{iso}"><span class="cal-date"><span class="cal-jsem">{JOURS[d.weekday()]} </span>{n}<span class="cal-mois"> {MOIS[mois-1]}</span></span>{etiq}</div>')
         d += datetime.timedelta(days=1)
     entete = "".join(f'<div>{j}</div>' for j in JOURS_COURTS)

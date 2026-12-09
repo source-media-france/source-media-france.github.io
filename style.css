@@ -542,7 +542,14 @@ a.cal-video:hover, a.cal-video:focus-visible { background: var(--encre); color: 
 .cal-legende .cal-video { display: inline-block; margin: 0 0.25rem 0 0.9rem; padding: 0.05rem 0.4rem; }
 .cal-legende .cal-video:first-child { margin-left: 0; }
 .cal-pastille { display: inline-block; width: 1.6em; height: 1.1em; vertical-align: -0.15em; margin: 0 0.25rem 0 0.9rem; }
+/* Jour chargé (le lancement : cinq vidéos) : étiquettes compactes, le titre seul */
+.cal-jour.charge { gap: 0.2rem; }
+.cal-jour.charge .cal-theme, .cal-jour.charge .cal-qui { display: none; }
+.cal-jour.charge .cal-video { font-size: 0.7rem; padding: 0.15rem 0.3rem; }
+.cal-jour.charge .cal-titre { font-weight: 600; }
 @media (max-width: 699px) {
+  .cal-jour.charge .cal-theme, .cal-jour.charge .cal-qui { display: block; }
+  .cal-jour.charge .cal-video { font-size: 0.9rem; padding: 0.3rem 0.35rem; }
   .cal { width: auto; margin: 1rem 0 2rem; }
   .cal-entete { display: none; }
   .cal-grille { display: block; }
