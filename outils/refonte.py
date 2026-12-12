@@ -92,6 +92,8 @@ YT = {
     "taille-des-classes": "Q1ztp5QlJV0",
     "moyenne-mediane": "Nk6o_oIbeM4",
     "tribunaux-specialises": "L1HzVYQYZ7M",
+    "migrant-ou-refugie": "WAwnHUTKD88",
+    "dette-publique-pourquoi-elle-augmente": "ThFe_8-4nJA",
 }
 def en_ligne(v):
     """Une vidéo est « sortie » dès que son identifiant YouTube est dans YT."""
