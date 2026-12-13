@@ -19,6 +19,7 @@ EXPL = {
  "loyer-et-violences.html": "Ce qu'une étude sur San Francisco a trouvé : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences.",
  "migrant-ou-refugie.html": "Pourquoi « migrant » est un mot large et « réfugié » un statut précis, défini par la Convention de Genève de 1951.",
  "un-million-un-milliard.html": "Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, puis les 54 milliards du budget 2027 ramenés à chaque habitant.",
+ "peut-on-mesurer-la-corruption.html": "On ne mesure jamais la corruption en entier, mais on en mesure des traces : des avis, des pots-de-vin déclarés, de l'argent qui n'arrive pas, des routes qui coûtent moins que prévu.",
  "ce-graphique-dit-il-la-verite.html": "Avant de croire un graphique, deux questions : d'où part l'échelle, et quelle durée il montre. Avec le chômage, sur un an puis sur dix ans.",
 }
 GRIS_C = ' class="gris"'
@@ -1241,3 +1242,131 @@ page("ce-graphique-dit-il-la-verite.html", "Ce graphique dit-il la vérité ?",
        ["Hauteur des barres sur le premier graphique", "0,2 et 0,6 : trois fois plus", "calcul : 7,8 − 7,6 et 8,2 − 7,6"],
      ])}''',
      rel_simple("Hanna Bony", "de la chercheuse"))
+
+# =====================================================================================
+# 13. Peut-on mesurer la corruption ? (Andrea, corruption épisode 2)
+# Tout vient du dossier Andrea/Video-2 (script, sources) et du montage Andrea/montage/corruption2-v1.
+# Chiffres vérifiés le 13 décembre 2026 dans les PDF du dossier Sources.
+AR_L = '<span class="cartouche"><a class="chercheur" href="https://www.linkedin.com/in/andrearouchon/">Andrea Rouchon</a> · Doctorant en économie · Université Gustave Eiffel</span>'
+
+def echelle_ipc():
+    """L'échelle de l'Indice de perception de la corruption, de 0 à 100, avec la France à 66."""
+    x0, x1, y = 40, 600, 70
+    X = lambda v: x0 + v / 100 * (x1 - x0)
+    b = [f'<rect x="{x0}" y="{y}" width="{x1-x0}" height="22" fill="none" stroke="{ENCRE}" stroke-width="1.5"/>',
+         f'<rect x="{x0}" y="{y}" width="{X(66)-x0:.1f}" height="22" fill="{JAUNE}" stroke="{ENCRE}" stroke-width="1.5"/>']
+    for v in (0, 25, 50, 75, 100):
+        b.append(f'<line x1="{X(v):.1f}" y1="{y+22}" x2="{X(v):.1f}" y2="{y+30}" stroke="{ENCRE}"/>' + texte(X(v), y + 46, str(v), 13, cls="gris"))
+    b.append(fleche(X(66), 30, X(66), y - 4, 2))
+    b.append(texte(X(66), 22, "France : 66", 16, gras=True))
+    b.append(texte(x0, y + 72, "très corrompu", 14, anchor="start", gras=True))
+    b.append(texte(x1, y + 72, "très propre", 14, anchor="end", gras=True))
+    return svg("k1", "L'Indice de perception de la corruption va de 0, très corrompu, à 100, très propre. La France obtient 66 dans l'édition 2025.", 640, 160, "".join(b))
+
+entreprises = barres_h("k2", "Ouganda, 1998 : sur 243 entreprises interrogées, 143 déclarent devoir verser des pots-de-vin, 33 disent que non, 67 ne répondent pas.",
+    [("Doivent payer", 143, "143", True), ("Ne paient pas", 33, "33", False), ("Pas de réponse", 67, "67", False)],
+    150, [0, 50, 100, 150], lambda v: str(v), "nombre d'entreprises, sur 243 interrogées", label_w=170)
+
+ecoles = barres_h("k3", "Ouganda, 1991 à 1995 : sur 100 shillings de subvention envoyés par l'État, les écoles primaires en ont reçu 13 en moyenne.",
+    [("Envoyé par l'État", 100, "100", False), ("Reçu par les écoles\nen moyenne", 13, "13", True)],
+    100, [0, 25, 50, 75, 100], lambda v: str(v), "pour 100 shillings de subvention, 1991 à 1995", label_w=190)
+
+routes = barres_h("k4", "Indonésie : sur 100 roupies de dépenses déclarées pour une route de village, environ 76 correspondent au coût estimé par les ingénieurs ; 24 restent inexpliquées.",
+    [("Dépenses déclarées", 100, "100", False), ("Coût estimé\npar les ingénieurs", 76, "76", True)],
+    100, [0, 25, 50, 75, 100], lambda v: str(v), "pour 100 roupies déclarées, moyenne des 608 villages", label_w=190)
+
+panoplie = '''<div class="tuiles">
+    <div class="tuile"><p class="quoi">1. Ce que les gens pensent</p><p>On demande à des experts et à des chefs d'entreprise <strong>à quel point la corruption leur paraît répandue</strong>. C'est l'Indice de perception de la corruption.</p></div>
+    <div class="tuile"><p class="quoi">2. Ce que les gens ont vécu</p><p>On demande à des entreprises <strong>si elles ont dû verser des pots-de-vin</strong>, et combien.</p></div>
+    <div class="tuile jaune"><p class="quoi">3. Deux comptes qui ne collent pas</p><p>On compare <strong>ce qui devait arriver</strong> avec <strong>ce qui est vraiment arrivé</strong> : l'argent envoyé et l'argent reçu.</p></div>
+    <div class="tuile jaune"><p class="quoi">4. Mesurer soi-même</p><p>Quand il n'existe qu'un compte, on va <strong>estimer le coût réel sur le terrain</strong>, et on le compare à ce qui a été déclaré.</p></div>
+  </div>'''
+
+page("peut-on-mesurer-la-corruption.html", "Peut-on mesurer la corruption ?",
+     "On ne mesure jamais la corruption en entier, mais on en mesure des traces : des avis, des pots-de-vin déclarés, de l'argent qui n'arrive pas, des routes qui coûtent moins que prévu. Résumé, explication en images et sources de la vidéo d'Andrea Rouchon.",
+     "Corruption · épisode 2 · à paraître le dimanche 13 décembre",
+     "",
+     "à paraître le dimanche 13 décembre 2026",
+     [("La question", "Comment peut-on noter quelque chose que ceux qui sont au courant cherchent à cacher ?"),
+      ("La réponse", "On ne mesure jamais la corruption en entier : on en mesure des traces, avec des méthodes aussi variées que la corruption elle-même. Chaque méthode a ses limites."),
+      ("Résumé", "La France obtient 66 sur 100 dans le classement mondial de la corruption de Transparency International. Mais la corruption se cache, et elle prend des formes très différentes : un pot-de-vin, une subvention qui n'arrive jamais, un chantier facturé plus cher qu'il n'a coûté. Pour en suivre les traces, les chercheurs ont toute une panoplie. Le classement, l'Indice de perception de la corruption, combine 13 sources où des experts et des chefs d'entreprise donnent leur avis : il compare 182 pays et territoires, mais ce sont des opinions, et une opinion peut changer pour d'autres raisons que la corruption. D'où des mesures plus directes : interroger des entreprises sur les pots-de-vin qu'elles versent (en Ouganda, 81 % de celles qui répondent disent devoir payer, mais plus d'une sur quatre ne répond pas) ; comparer l'argent envoyé par l'État à l'argent reçu par les écoles (13 % en moyenne) ; ou envoyer des ingénieurs mesurer ce qu'une route a vraiment coûté (24 % des dépenses restent inexpliquées)."),
+      ("Avec", AR_L),
+      ("Sources principales", f'<span class="crochet long"><a href="https://www.transparency.org/en/cpi/2025">Transparency International, Indice de perception de la corruption 2025</a></span> <span class="crochet long"><a href="https://doi.org/10.1146/annurev-economics-080511-110917">Olken et Pande, 2012, Annual Review of Economics</a></span>'),
+      ("La limite", "Chaque exemple de la vidéo mesure une forme précise de corruption, dans un pays et à une époque donnés : aucun ne donne un chiffre global. La vidéo ne dit pas non plus pourquoi la corruption varie d'un pays à l'autre : c'est l'épisode 3."),
+      ("Thème", '<a href="corruption.html">Corruption</a> · épisode 2 · avant : <a href="corruption-definition.html">la corruption, c\'est quoi ?</a>')],
+     f'''<p class="chapeau">66 sur 100 : c'est la note de la France dans l'Indice de perception de la corruption 2025, publié par Transparency International <span class="crochet">Transparency International, février 2026</span>. Mais la corruption se fait en cachette. Comment peut-on noter quelque chose que ceux qui sont au courant cherchent à cacher ?</p>
+
+  <figure class="figure">
+    {echelle_ipc()}
+    <figcaption>L'échelle du classement : 0 pour un secteur public perçu comme très corrompu, 100 pour un secteur public perçu comme très propre.<span class="src">[Transparency International, Indice de perception de la corruption 2025]</span></figcaption>
+  </figure>
+
+  <p>La difficulté, c'est aussi que la corruption prend des formes très variées : un pot-de-vin versé à un fonctionnaire, une subvention qui n'arrive jamais, un chantier facturé plus cher qu'il n'a coûté. Chacune laisse des traces différentes. Pour les suivre, les chercheurs n'ont pas une méthode, mais toute une panoplie. La vidéo en montre quatre.</p>
+
+  {panoplie}
+
+  <h3>1. Les avis : l'Indice de perception de la corruption</h3>
+
+  <p>Le classement de Transparency International ne mesure pas la corruption elle-même, mais la façon dont elle est perçue. Il combine <strong>13 sources de 12 institutions</strong> : des enquêtes où des experts et des chefs d'entreprise disent à quel point le secteur public de chaque pays leur paraît corrompu. Un pays n'est classé que s'il apparaît dans au moins trois de ces sources.</p>
+
+  <div class="tuiles">
+    <div class="tuile jaune"><div class="chiffre">182</div><p class="quoi">pays et territoires</p><p>Sa force : on peut tous les comparer, avec la même échelle.</p></div>
+    <div class="tuile"><div class="chiffre">2,0 → 1,7</div><p class="quoi">l'Indonésie, de 1998 à 1999</p><p>Sa limite : ce sont des opinions. Après la chute de la dictature de Soeharto en 1998, la note du pays baisse (sur une échelle de 0 à 10, à l'époque). Peut-être parce que la corruption a augmenté. Mais peut-être aussi parce que la presse, devenue libre, en parle davantage.</p></div>
+  </div>
+
+  <p>Olken et Pande, qui rapportent cet exemple, en tirent la conclusion de la vidéo : c'est pour ce genre de raisons que les économistes cherchent, quand c'est possible, des mesures plus directes.</p>
+
+  <h3>2. Le vécu : demander aux entreprises</h3>
+
+  <p>En 1998, une enquête lancée par la Banque mondiale et une fondation du secteur privé ougandais interroge des entreprises du pays. On ne leur demande plus ce qu'elles pensent de la corruption, mais si elles doivent verser des pots-de-vin.</p>
+
+  <figure class="figure">
+    {entreprises}
+    <figcaption>143 entreprises sur les 176 qui ont répondu, soit 81 %, disent devoir verser des pots-de-vin. Mais 67 entreprises sur 243, plus d'une sur quatre, n'ont pas répondu à la question.<span class="src">[Svensson, 2003, Quarterly Journal of Economics · enquête ougandaise auprès des entreprises, 1998]</span></figcaption>
+  </figure>
+
+  <p>Celles qui se taisent sont peut-être celles qui paient le plus, ou celles qui ne paient pas : on ne le sait pas. Et ces enquêtes ne mesurent que les pots-de-vin, pas l'argent public détourné.</p>
+
+  <h3>3. Deux comptes qui ne collent pas : la subvention des écoles</h3>
+
+  <p>L'argent détourné laisse une autre trace : un écart entre ce qui devait arriver et ce qui est vraiment arrivé. En Ouganda, l'État verse aux écoles primaires une subvention par élève, pour leurs dépenses hors salaires. Deux économistes comparent ce que l'État a envoyé avec ce que les écoles ont reçu, d'après leurs propres comptes.</p>
+
+  <figure class="figure">
+    {ecoles}
+    <figcaption>Entre 1991 et 1995, les écoles n'ont reçu en moyenne que 13 % de la subvention. La plupart n'ont rien reçu du tout.<span class="src">[Reinikka et Svensson, 2004, Quarterly Journal of Economics]</span></figcaption>
+  </figure>
+
+  <h3>4. Mesurer soi-même : les routes de village</h3>
+
+  <p>Encore faut-il avoir deux comptes à comparer. Quand il n'y en a qu'un, il faut aller mesurer soi-même. Dans 608 villages indonésiens, l'économiste Benjamin Olken envoie des ingénieurs creuser des trous dans les routes qui viennent d'être construites, pour mesurer la quantité de matériaux vraiment utilisés. Avec les prix et les salaires relevés sur place, il estime ce que chaque route a réellement coûté, et le compare avec ce que le village a déclaré.</p>
+
+  <figure class="figure">
+    {routes}
+    <figcaption>En moyenne, environ 24 % des dépenses déclarées ne correspondent à rien de ce que les ingénieurs ont trouvé.<span class="src">[Olken, 2007, Journal of Political Economy]</span></figcaption>
+  </figure>
+
+  <p>Alors, peut-on mesurer la corruption ? Oui, mais jamais en entier. On en mesure des traces, avec des méthodes aussi variées que la corruption elle-même, et chacune a des limites qu'il faut garder en tête. Reste une autre question : pourquoi la corruption semble-t-elle varier autant d'un pays à l'autre ? C'est le sujet de l'épisode 3.</p>''',
+     ("Ce qu'elle montre, ce qu'elle ne montre pas",
+      ["Que la corruption ne se mesure qu'à travers ses traces, avec des méthodes différentes selon sa forme.", "Que le classement de Transparency International mesure des perceptions, pas la corruption elle-même.", "Trois mesures plus directes, chacune avec sa limite : ce que déclarent les entreprises, l'argent qui n'arrive pas, le coût réel d'une route."],
+      ["Combien il y a de corruption en France, ni dans le monde : aucun de ces exemples ne donne un chiffre global.", "Que les pays mal notés sont forcément plus corrompus que les autres.", "Pourquoi la corruption varie d'un pays à l'autre : c'est l'épisode 3."],
+      "Elle montre", "Elle ne montre pas"),
+     liste_sources([
+       '<strong>Transparency International</strong>, <em>Corruption Perceptions Index 2025</em>, février 2026 : la note de la France (66), les 182 pays et territoires, les 13 sources de 12 institutions, et la méthode. Accès libre. <a href="https://www.transparency.org/en/cpi/2025">transparency.org/en/cpi/2025</a>',
+       '<strong>Olken B. A. et Pande R.</strong>, « Corruption in Developing Countries », <em>Annual Review of Economics</em>, vol. 4, 2012, p. 479-509. Le panorama des façons de mesurer la corruption, et l\'exemple de l\'Indonésie après 1998 (note de 2,0 en 1998, 1,7 en 1999). <a href="https://doi.org/10.1146/annurev-economics-080511-110917">doi.org/10.1146/annurev-economics-080511-110917</a>',
+       '<strong>Svensson J.</strong>, « Who Must Pay Bribes and How Much? Evidence from a Cross Section of Firms », <em>Quarterly Journal of Economics</em>, vol. 118, n° 1, 2003, p. 207-230. L\'enquête ougandaise de 1998 : 143 entreprises sur 176 disent payer, 67 sur 243 ne répondent pas. <a href="https://doi.org/10.1162/00335530360535180">doi.org/10.1162/00335530360535180</a>',
+       '<strong>Reinikka R. et Svensson J.</strong>, « Local Capture: Evidence from a Central Government Transfer Program in Uganda », <em>Quarterly Journal of Economics</em>, vol. 119, n° 2, 2004, p. 679-705. Les 13 % de la subvention reçus par les écoles entre 1991 et 1995. <a href="https://doi.org/10.1162/0033553041382120">doi.org/10.1162/0033553041382120</a>',
+       '<strong>Olken B. A.</strong>, « Monitoring Corruption: Evidence from a Field Experiment in Indonesia », <em>Journal of Political Economy</em>, vol. 115, n° 2, 2007, p. 200-249. Les routes de 608 villages et les 24 % de dépenses inexpliquées. <a href="https://doi.org/10.1086/517935">doi.org/10.1086/517935</a>',
+       '<strong>Svensson J.</strong>, « Eight Questions about Corruption », <em>Journal of Economic Perspectives</em>, vol. 19, n° 3, 2005, p. 19-42. Accès libre. <a href="https://doi.org/10.1257/089533005774357860">doi.org/10.1257/089533005774357860</a>',
+       '<strong>Jain A. K.</strong>, « Corruption: A Review », <em>Journal of Economic Surveys</em>, vol. 15, n° 1, 2001. <a href="https://doi.org/10.1111/1467-6419.00133">doi.org/10.1111/1467-6419.00133</a>',
+     ]),
+     tableau([
+       ["Note de la France, Indice de perception de la corruption 2025", "66 sur 100", "vérifié dans la source le 13 décembre 2026 : rapport CPI 2025, Transparency International"],
+       ["Pays et territoires classés", "182", "idem"],
+       ["Sources combinées par l'indice", "13 sources, 12 institutions", "vérifié dans la source le 13 décembre 2026 : CPI 2025, questions fréquentes ; au moins 3 sources par pays"],
+       ["Note de l'Indonésie, 1998 puis 1999", "2,0 puis 1,7 sur 10", "vérifié dans la source le 13 décembre 2026 : Olken et Pande, 2012, p. 482 ; échelle de 0 à 10 à l'époque, de 0 à 100 depuis 2012"],
+       ["Entreprises ougandaises qui disent devoir payer des pots-de-vin, 1998", "143 sur 176, soit 81 %", "vérifié dans la source le 13 décembre 2026 : Svensson, 2003, partie V"],
+       ["Entreprises qui n'ont pas répondu", "67 sur 243, soit 28 %", "idem, partie III ; la vidéo dit « plus d'une sur quatre »"],
+       ["Part de la subvention reçue par les écoles, 1991-1995", "13 % en moyenne", "vérifié dans la source le 13 décembre 2026 : Reinikka et Svensson, 2004, résumé et introduction"],
+       ["Dépenses inexpliquées dans les routes de village", "environ 24 % en moyenne", "vérifié dans la source le 13 décembre 2026 : Olken, 2007, introduction ; 608 villages"],
+     ]),
+     [("Écriture du script", "Andrea Rouchon", "fait"), ("Tournage et montage", "comité", "fait")])
