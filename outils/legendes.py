@@ -1,6 +1,11 @@
 # Textes publiés sous chaque vidéo, repris de PRET POUR POST/VIDEOS/*publication.txt
 # (produits par gabarits/make-miniatures.py). Mis à jour le 1er décembre 2026.
-LEG = {'ce-graphique-dit-il-la-verite.html': ['Ce graphique dit-il la vérité ?',
+LEG = {'peut-on-mesurer-la-corruption.html': ['Peut-on mesurer la corruption ?',
+                                        "Oui : on en mesure des traces, avec des méthodes aussi variées que la corruption elle-même. Collecter des avis : c'est ce que fait l'Indice de perception de la corruption (France : 66 sur 100). Demander aux entreprises ce qu'elles ont vécu. Comparer deux comptes. Ou aller mesurer soi-même, sur le terrain.",
+                                        "Série Corruption, épisode 2 sur 5.",
+                                        "Avec Andrea Rouchon, doctorant en économie, Université Gustave Eiffel.",
+                                        'Sources : Transparency International, CPI 2025 ; Jain, 2001 ; Svensson, 2005 ; Olken et Pande, 2012 ; Svensson, 2003 ; Reinikka et Svensson, 2004 ; Olken, 2007.'],
+ 'ce-graphique-dit-il-la-verite.html': ['Ce graphique dit-il la vérité ?',
                                         'Avec les deux mêmes chiffres du chômage, on peut dessiner un graphique où il explose et un autre où il bouge à peine.',
                                         "Avant de croire un graphique, regardez deux choses : d'où part l'échelle, et quelle durée il montre.",
                                         "Avec Hanna Bony, doctorante en économie, Université Gustave Eiffel. Les prises de position n'engagent que leur auteur.",

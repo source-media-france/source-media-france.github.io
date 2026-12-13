@@ -95,6 +95,7 @@ YT = {
     "tribunaux-specialises": "L1HzVYQYZ7M",
     "migrant-ou-refugie": "WAwnHUTKD88",
     "dette-publique-pourquoi-elle-augmente": "ThFe_8-4nJA",
+    "peut-on-mesurer-la-corruption": "qXotXpK19dQ",
 }
 def en_ligne(v):
     """Une vidéo est « sortie » dès que son identifiant YouTube est dans YT."""

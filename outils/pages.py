@@ -1284,9 +1284,9 @@ panoplie = '''<div class="tuiles">
 
 page("peut-on-mesurer-la-corruption.html", "Peut-on mesurer la corruption ?",
      "On ne mesure jamais la corruption en entier, mais on en mesure des traces : des avis, des pots-de-vin déclarés, de l'argent qui n'arrive pas, des routes qui coûtent moins que prévu. Résumé, explication en images et sources de la vidéo d'Andrea Rouchon.",
-     "Corruption · épisode 2 · à paraître le dimanche 13 décembre",
+     "Corruption · épisode 2 · sortie le dimanche 13 décembre",
      "",
-     "à paraître le dimanche 13 décembre 2026",
+     "sortie le dimanche 13 décembre 2026",
      [("La question", "Comment peut-on noter quelque chose que ceux qui sont au courant cherchent à cacher ?"),
       ("La réponse", "On ne mesure jamais la corruption en entier : on en mesure des traces, avec des méthodes aussi variées que la corruption elle-même. Chaque méthode a ses limites."),
       ("Résumé", "La France obtient 66 sur 100 dans le classement mondial de la corruption de Transparency International. Mais la corruption se cache, et elle prend des formes très différentes : un pot-de-vin, une subvention qui n'arrive jamais, un chantier facturé plus cher qu'il n'a coûté. Pour en suivre les traces, les chercheurs ont toute une panoplie. Le classement, l'Indice de perception de la corruption, combine 13 sources où des experts et des chefs d'entreprise donnent leur avis : il compare 182 pays et territoires, mais ce sont des opinions, et une opinion peut changer pour d'autres raisons que la corruption. D'où des mesures plus directes : interroger des entreprises sur les pots-de-vin qu'elles versent (en Ouganda, 81 % de celles qui répondent disent devoir payer, mais plus d'une sur quatre ne répond pas) ; comparer l'argent envoyé par l'État à l'argent reçu par les écoles (13 % en moyenne) ; ou envoyer des ingénieurs mesurer ce qu'une route a vraiment coûté (24 % des dépenses restent inexpliquées)."),
