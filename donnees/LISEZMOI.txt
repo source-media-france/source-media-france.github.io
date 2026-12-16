@@ -13,3 +13,9 @@ Feuilles de calcul de Marin Ferry (serie Dette publique), telles qu'il les a uti
 
 Serie Violences sexistes et sexuelles :
 - tribunaux-espagne.csv : les estimations de Garcia-Hombrados, Martinez-Matute et Villa (2024, tableau 4) utilisees dans les graphiques de la page sur les tribunaux specialises, et le calcul des marges d erreur (estimation plus ou moins 1,96 ecart-type, en % de la moyenne).
+
+Serie Inegalites femmes-hommes :
+- ecart-salaire-femmes-hommes.csv : l ecart de revenu salarial, l ecart de salaire en equivalent temps plein et l ecart de volume de travail entre les femmes et les hommes, salaries du secteur prive, 1995-2024 (Insee Focus n 377, fevrier 2026, figure 1a). La serie change de methode en 2012 : les deux versions sont donnees pour cette annee-la.
+
+Serie Aide au developpement :
+- aide-publique-au-developpement.csv : l aide publique au developpement versee par les cinq plus grands donateurs de l OCDE, 2015-2025, en millions de dollars constants de 2022. 2015-2022 : OCDE, base CAD2a (observe). 2023-2025 : estimations de Marin Ferry, qui prolonge la serie avec les taux d evolution reels de l aide totale publies par l OCDE (colonne "statut").

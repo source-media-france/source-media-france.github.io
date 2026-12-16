@@ -70,3 +70,40 @@ LEG = {'peut-on-mesurer-la-corruption.html': ['Peut-on mesurer la corruption ?',
                                       "Avec Hanna Bony, doctorante en économie, Université Gustave Eiffel. Les prises de position n'engagent que leur auteur.",
                                       'Sources : SSMSI, Interstats Infos rapides, 5 novembre 2026 ; enquête Vécu et ressenti en matière de sécurité, 2025.',
                                       'Victime ou témoin de violences : 3919 (Violences Femmes Info), gratuit, anonyme, 24 h sur 24.']}
+
+# Vidéos du calendrier voté le 14 décembre 2026 : textes repris des fichiers « … - publication.txt »
+# de PRET POUR POST/VIDEOS/ (sans les émojis, l'appel aux commentaires, le lien vers cette page ni les mots-dièse).
+AVEC_HB = "Avec Hanna Bony, doctorante en économie (Université Gustave Eiffel)."
+AVEC_MT = "Avec Marine de Talancé, enseignante-chercheuse en économie (Université Gustave Eiffel)."
+AVEC_MF = "Avec Marin Ferry, enseignant-chercheur en économie (Université Gustave Eiffel)."
+LEG.update({
+ 'un-million-un-milliard.html': ['Un million, un milliard',
+     "Ça sonne pareil, mais entre un million et un milliard, tout est multiplié par mille. De quoi relire autrement les 54 milliards du budget 2027.",
+     "À garder en tête : la vidéo arrondit : la France mesure 973 km du nord au sud, et un milliard de mètres font 2,6 fois la distance de la Terre à la Lune.",
+     "Série Comprendre les chiffres.", AVEC_HB,
+     "Sources : Projet de loi de finances pour 2027 (l'effort de 54 milliards d'euros) ; Insee, bilan démographique : 69,1 millions d'habitants au 1er janvier 2026 ; distance moyenne de la Terre à la Lune : 384 400 km. Les autres chiffres sont des calculs."],
+ 'penalite-de-l-enfant.html': ['Avoir un enfant, ça change votre salaire ?',
+     "Si vous êtes le père, non. Si vous êtes la mère, oui : cinq ans après leur premier enfant, les mères gagnent en moyenne un tiers de moins que si elles n'en avaient pas eu. Les économistes appellent ça la pénalité de l'enfant.",
+     "À garder en tête : l'étude française suit des salariés du privé, de 1998 à 2015. Et pour comparer 134 pays, les chercheurs n'ont pu suivre les mêmes personnes dans le temps que dans quelques pays : ailleurs, ils comparent des femmes aux caractéristiques proches, avant et après une naissance.",
+     AVEC_MT,
+     "Sources : Insee, « Écart de salaire entre femmes et hommes en 2024 », Insee Focus n° 377, février 2026 ; Pora P. et Wilner L. (2025), « Dissecting Child Penalties », ILR Review, 78(5) ; Kleven H., Landais C. et Leite-Mariante G. (2025), « The Child Penalty Atlas », Review of Economic Studies, 92(5)."],
+ 'aide-au-developpement-c-est-quoi.html': ["L'aide publique au développement, c'est quoi ?",
+     "De l'argent public, donné ou prêté par des pays riches à des pays plus pauvres pour financer leur développement : routes, écoles, centres de santé, vaccination. Une partie vient des impôts. Une autre est empruntée sur les marchés financiers par une banque publique : en France, l'Agence française de développement.",
+     "Série Aide au développement, épisode 1.", AVEC_MF,
+     "Sources : OCDE, base CAD2a (versements d'aide publique au développement), 2015-2022, et estimations 2023-2025 ; Agence française de développement, émission obligataire de janvier 2026 ; Loi de finances initiale pour 2026, crédits de paiement par mission."],
+ 'points-ou-pourcentage.html': ['Taxe foncière à Paris : + 7 points ou + 52 % ?',
+     "Les deux. En 2023, le taux de la taxe foncière à Paris passe de 13,5 % à 20,5 %. Ça fait 7 points de pourcentage de plus (20,5 − 13,5), ou 52 % de plus par rapport au taux de départ (7 ÷ 13,5). C'est la même hausse, dite de deux façons.",
+     "À garder en tête : ces chiffres portent sur le taux de la taxe, pas sur le montant payé par chaque propriétaire. Et plus le taux de départ est bas, plus l'écart entre les deux chiffres est grand.",
+     "Série Comprendre les chiffres.", AVEC_MT,
+     "Sources : Insee Analyses n° 91, décembre 2023."],
+ 'ce-graphique-dit-il-la-verite.html': ['Ce graphique dit-il la vérité ?',
+     "Pas toujours. Avec les deux mêmes chiffres du chômage, on peut dessiner un graphique où il explose et un autre où il bouge à peine : tout dépend de l'échelle et de la durée qu'on choisit de montrer.",
+     "À garder en tête : aucun des deux graphiques ne triche sur les chiffres : c'est le cadrage qui change ce qu'on croit voir.",
+     "Série Comprendre les chiffres.", AVEC_HB,
+     "Sources : Insee, Informations rapides n° 270, 10 novembre 2026 (le chômage au troisième trimestre 2026) ; Insee, Informations rapides, 17 novembre 2016 (le chômage au troisième trimestre 2016)."],
+ 'aide-au-developpement-est-elle-inefficace.html': ["L'aide au développement est-elle inefficace ?",
+     "Ce n'est pas ce que disent les études récentes. Depuis une dizaine d'années, des données localisées projet par projet montrent qu'en moyenne l'aide réduit la mortalité infantile et la dénutrition, améliore l'accès à l'éducation et favorise l'activité des entreprises proches des projets.",
+     "Série Aide au développement, épisode 2.", AVEC_MF,
+     "Relu par Lisa Chauvet, professeure des universités (Université Paris 1 Panthéon-Sorbonne).",
+     "Sources : Burnside et Dollar (2000), American Economic Review ; Guillaumont et Chauvet (2001), Journal of Development Studies ; Collier et Hoeffler (2004), European Economic Review ; Angeles et Neanidis (2009), Journal of Development Economics ; Djankov, Montalvo et Reynal-Querol (2009), Journal of Comparative Economics ; Kotsadam et al. (2018), World Development."],
+})

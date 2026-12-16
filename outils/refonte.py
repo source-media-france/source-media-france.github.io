@@ -31,7 +31,9 @@ THEMES = [
     ("le-media", "Le média", "Qui sommes-nous, et comment on travaille ?", "La vidéo qui présente SOURCE ? : qui nous sommes, et comment on va chercher la source. Notre méthode est détaillée sur la page <a href='../methode.html'>Méthode</a>."),
     ("comprendre-les-chiffres", "Comprendre les chiffres", "Comment lire un chiffre ou une étude sans se faire avoir ?", "Une série de fond, sans lien avec l'actualité : une confusion par vidéo. Les autres séries y renvoient au lieu de tout réexpliquer."),
     ("immigration", "Immigration", "Que peut-on affirmer avec certitude sur l'immigration en France ?", "Une série de Marine de Talancé. On commence par les mots : sans les définitions, aucun chiffre ne se comprend."),
+    ("inegalites", "Inégalités femmes-hommes", "D'où viennent les écarts de salaire et d'emploi entre les femmes et les hommes ?", "Une série de Marine de Talancé : ce que la recherche mesure des inégalités entre les femmes et les hommes au travail, à commencer par ce qui change à la naissance d'un enfant."),
     ("dette-publique", "Dette publique", "La dette publique est-elle un vrai problème, et pour qui ?", "Une série de Marin Ferry : ce qu'est la dette, pourquoi elle augmente, puis s'il faut s'en inquiéter."),
+    ("aide-au-developpement", "Aide au développement", "L'aide publique au développement, c'est quoi, et est-ce que ça marche ?", "Une série de Marin Ferry en deux épisodes : ce qu'est l'aide publique au développement et d'où vient l'argent, puis ce que la recherche dit de son efficacité."),
     ("corruption", "Corruption", "Comment définir, mesurer, expliquer et combattre la corruption ?", "Une série d'Andrea Rouchon en cinq épisodes."),
     ("education", "Éducation", "Parmi les mesures dont on parle à l'école, lesquelles ont fait leurs preuves ?", "Ce que la recherche a mesuré sur l'école, mesure par mesure."),
     ("violences", "Violences sexistes et sexuelles", "Que sait-on de ce qui réduit les violences conjugales ?", "Un sujet sensible : chaque vidéo est relue par le comité, et le numéro d'écoute 3919 est à l'écran."),
@@ -58,20 +60,28 @@ V = [
       x="La différence entre le déficit et la dette, et pourquoi la dette monte tant que le déficit dépasse ce qui est remboursé : l'image de la baignoire."),
  dict(t="Peut-on mesurer la corruption ?", th="corruption", ep=2, date="2026-12-13", page="peut-on-mesurer-la-corruption.html", a="AR",
       x="On ne mesure jamais la corruption en entier, mais on en mesure des traces : des avis, des pots-de-vin déclarés, de l'argent qui n'arrive pas, des routes qui coûtent moins que prévu."),
- dict(t="Pourquoi la corruption varie-t-elle d'un pays à l'autre ?", th="corruption", ep=3, date="2026-12-16", a="AR", x=""),
- dict(t="Les dépenses d'éducation en France", th="education", date="2026-12-14", a="MT",
+ dict(t="Pourquoi la corruption varie-t-elle d'un pays à l'autre ?", th="corruption", ep=3, date="2026-12-23", a="AR", x=""),
+ dict(t="Les dépenses d'éducation en France", th="education", date="2026-12-31", a="MT",
       x="Combien la France dépense pour l'école, et ce que la recherche en dit. Page en préparation."),
- # pilotes
+ # calendrier voté à la réunion du 14 décembre 2026 (reunions/2026-12-14-reunion-4)
+ dict(t="Avoir un enfant, ça change votre salaire ?", th="inegalites", date="2026-12-17", a="MT", page="penalite-de-l-enfant.html",
+      x="Après une naissance, le salaire des mères décroche et celui des pères ne bouge pas : c'est la pénalité de l'enfant, mesurée en France et dans 134 pays."),
+ dict(t="L'aide publique au développement, c'est quoi ?", th="aide-au-developpement", ep=1, date="2026-12-19", a="MF", page="aide-au-developpement-c-est-quoi.html",
+      x="De l'argent public, donné ou prêté par des pays riches à des pays plus pauvres : d'où il vient, par où il passe, et ce qu'il pèse dans le budget."),
+ dict(t="Taxe foncière à Paris : +\u00a07\u00a0points ou +\u00a052\u00a0%\u00a0?", th="comprendre-les-chiffres", date="2026-12-25", a="MT", page="points-ou-pourcentage.html",
+      x="Le taux de la taxe foncière à Paris est passé de 13,5 % à 20,5 % : 7 points de plus, ou 52 % de plus. La même hausse, dite de deux façons."),
  # date à fixer
- dict(t="Un million, un milliard", th="comprendre-les-chiffres", a="HB", page="un-million-un-milliard.html", x="Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, puis les 54 milliards du budget 2027 ramenés à chaque habitant."),
- dict(t="Ce graphique dit-il la vérité ?", th="comprendre-les-chiffres", a="HB", page="ce-graphique-dit-il-la-verite.html", x="Avant de croire un graphique, deux questions : d'où part l'échelle, et quelle durée il montre. Avec le chômage, sur un an puis sur dix ans."),
+ dict(t="L'aide au développement est-elle inefficace ?", th="aide-au-developpement", ep=2, a="MF", page="aide-au-developpement-est-elle-inefficace.html",
+      x="Cinquante ans de recherche en trois périodes : pas de consensus d'abord, des effets sous conditions ensuite, puis des études projet par projet qui montrent que l'aide compte."),
+ dict(t="Un million, un milliard", th="comprendre-les-chiffres", date="2026-12-15", a="HB", page="un-million-un-milliard.html", x="Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, puis les 54 milliards du budget 2027 ramenés à chaque habitant."),
+ dict(t="Ce graphique dit-il la vérité ?", th="comprendre-les-chiffres", date="2026-12-28", a="HB", page="ce-graphique-dit-il-la-verite.html", x="Avant de croire un graphique, deux questions : d'où part l'échelle, et quelle durée il montre. Avec le chômage, sur un an puis sur dix ans."),
  dict(t="Combien y a-t-il d'immigrés en France ?", th="immigration", ep=3, a="MT", x="Pourquoi on entend des chiffres si différents : ça dépend de qui compte, et comment."),
- dict(t="Faut-il s'inquiéter de la dette ?", th="dette-publique", ep=3, a="MF", x="Pourquoi tout dépend de la taille de la dette par rapport à l'économie. Titre provisoire."),
+ dict(t="Faut-il s'inquiéter de la dette ?", th="dette-publique", ep=3, date="2026-12-29", a="MF", x="Pourquoi tout dépend de la taille de la dette par rapport à l'économie. Titre provisoire."),
  dict(t="Quelles sont les conséquences de la corruption sur l'économie ?", th="corruption", ep=4, a="AR", x=""),
  dict(t="Comment lutter contre la corruption ?", th="corruption", ep=5, a="AR", x=""),
  dict(t="285 000 victimes : les violences augmentent-elles ?", th="violences", a="HB", page="violences-conjugales-285000.html", x="Ce que compte le chiffre des violences conjugales enregistrées : ce que la police voit, pas tout ce qui se passe."),
  dict(t="Tribunaux spécialisés dans les violences intrafamiliales : ce que l'Espagne a vu", th="violences", date="2026-12-07", a="HB", page="tribunaux-specialises.html", x="En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves."),
- dict(t="Le loyer protège-t-il des violences conjugales ?", th="violences", a="HB", page="loyer-et-violences.html", x="Ce qu'une étude sur San Francisco a trouvé : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences."),
+ dict(t="Le loyer protège-t-il des violences conjugales ?", th="violences", date="2026-12-21", a="HB", page="loyer-et-violences.html", x="Ce qu'une étude sur San Francisco a trouvé : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences."),
 ]
 
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
@@ -96,6 +106,7 @@ YT = {
     "migrant-ou-refugie": "WAwnHUTKD88",
     "dette-publique-pourquoi-elle-augmente": "ThFe_8-4nJA",
     "peut-on-mesurer-la-corruption": "qXotXpK19dQ",
+    "un-million-un-milliard": "VWJ5YrGNSTY",
 }
 def en_ligne(v):
     """Une vidéo est « sortie » dès que son identifiant YouTube est dans YT."""
@@ -302,7 +313,7 @@ main = f'''  <p>Chaque série prend un thème et le découpe en vidéos d'une mi
   <div class="series">
 {chr(10).join(tuiles)}
   </div>'''
-doc("videos/index.html", "Les séries · SOURCE ?", "Les séries de vidéos SOURCE ?, par thème : le média, comprendre les chiffres, immigration, dette publique, corruption, éducation, violences.",
+doc("videos/index.html", "Les séries · SOURCE ?", "Les séries de vidéos SOURCE ?, par thème : le média, comprendre les chiffres, immigration, inégalités femmes-hommes, dette publique, aide au développement, corruption, éducation, violences.",
     "vidéos", "Les séries", "Une série par thème. Chaque vidéo a sa page, avec un résumé, l'explication en images, les sources et les données.", main, "videos")
 
 # ------------------------------------------------------------------ 4. Notre mission (À propos)
@@ -381,8 +392,8 @@ SPECIALITES = {
 SERIES = {
     "HB": ["le-media", "comprendre-les-chiffres", "education", "violences"],
     "MC": [],
-    "MT": ["immigration", "education"],
-    "MF": ["dette-publique"],
+    "MT": ["immigration", "inegalites", "comprendre-les-chiffres", "education"],
+    "MF": ["dette-publique", "aide-au-developpement"],
     "AR": ["corruption"],
 }
 def serie_html(k):
@@ -429,6 +440,9 @@ CONTRIB = [
          etab="Institut de recherche pour le développement (IRD), LEDa-DIAL (Université Paris-Dauphine) et CES (Université Paris 1 Panthéon-Sorbonne)",
          liens=[("Site", "https://dperezparra.github.io/fr/")],
          relu=["tribunaux-specialises.html", "violences-conjugales-285000.html", "loyer-et-violences.html"]),
+    # ajoutée le 15 décembre 2026 à la demande d'Hanna : relectrice de l'épisode 2 sur l'aide au développement
+    dict(nom="Lisa Chauvet", titre="Professeure des Universités", etab="Université Paris 1 Panthéon-Sorbonne", liens=[],
+         role="A relu", relu=["aide-au-developpement-est-elle-inefficace.html"]),
 ]
 VP = {v["page"]: v for v in V if v.get("page")}
 def video_contrib(page):
@@ -450,17 +464,17 @@ for c in CONTRIB:
     if c.get("relu"):
         lis = (chr(10) + "          ").join(video_contrib(x) for x in c["relu"])
         fait += f'''
-        <p><span class="etiquette-membre">A relu et validé le script de</span></p>
+        <p><span class="etiquette-membre">{c.get("role", "A relu et validé le script de")}</span></p>
         <ul class="contrib-videos">
           {lis}
         </ul>'''
     liens = " · ".join(f'<a href="{u}">{l}</a>' for l, u in c["liens"])
+    liens = f'\n        <p class="liens">{liens}</p>' if liens else ""
     fiches.append(f'''    <article class="membre">
       {portrait}
       <div>
         <h3>{c["nom"]}</h3>
-        <p class="titre-membre">{c["titre"]} · {c["etab"]}</p>{fait}
-        <p class="liens">{liens}</p>
+        <p class="titre-membre">{c["titre"]} · {c["etab"]}</p>{fait}{liens}
       </div>
     </article>''')
 main = f'''  <p>SOURCE ? ne se fait pas qu'à cinq. Voici les chercheurs et chercheuses, hors du <a href="equipe.html">comité directeur</a>, qui ont prêté leur savoir à une vidéo : en relisant un script, en l'écrivant ou en venant le présenter. Chaque contribution est bénévole, et chaque nom est donné dans la description de la vidéo et sur sa page.</p>

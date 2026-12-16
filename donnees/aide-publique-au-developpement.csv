@@ -1,0 +1,56 @@
+pays,annee,aide_publique_au_developpement,unite,statut,evolution_reelle_appliquee_pct,source
+États-Unis,2015,32311.94,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+États-Unis,2016,34277.43,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+États-Unis,2017,35399.23,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+États-Unis,2018,34523.97,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+États-Unis,2019,32682.99,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+États-Unis,2020,33218.58,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+États-Unis,2021,40921.01,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+États-Unis,2022,52001.97,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+États-Unis,2023,54706.07,"Millions USD, prix constants 2022",estimation,5.2,"Projection : taux d'évolution réel de l'APD totale 2022→2023, OCDE données préliminaires (avril 2024), repris par DevelopmentAid – hors rapport"
+États-Unis,2024,52299.01,"Millions USD, prix constants 2022",estimation,-4.4,"Projection : taux d'évolution réel de l'APD totale 2023→2024, OCDE données préliminaires (avril 2025), tableau repris par le MOFA Japon – hors rapport"
+États-Unis,2025,22540.87,"Millions USD, prix constants 2022",estimation,-56.9,"Projection : taux d'évolution réel de l'APD totale 2024→2025, rapport OCDE DCD(2026)8, Table 2 (Per cent change 2024 to 2025)"
+Allemagne,2015,15839.78,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Allemagne,2016,21817.35,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Allemagne,2017,21279.96,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Allemagne,2018,19564.32,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Allemagne,2019,19206.63,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Allemagne,2020,22746.28,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Allemagne,2021,22430.29,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Allemagne,2022,29122.75,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Allemagne,2023,27433.63,"Millions USD, prix constants 2022",estimation,-5.8,"Projection : taux d'évolution réel de l'APD totale 2022→2023, OCDE données préliminaires (avril 2024), repris par DevelopmentAid – hors rapport"
+Allemagne,2024,22715.05,"Millions USD, prix constants 2022",estimation,-17.2,"Projection : taux d'évolution réel de l'APD totale 2023→2024, OCDE données préliminaires (avril 2025), tableau repris par le MOFA Japon – hors rapport"
+Allemagne,2025,18762.63,"Millions USD, prix constants 2022",estimation,-17.4,"Projection : taux d'évolution réel de l'APD totale 2024→2025, rapport OCDE DCD(2026)8, Table 2 (Per cent change 2024 to 2025)"
+France,2015,5424.68,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+France,2016,5923.5,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+France,2017,6813.61,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+France,2018,7144.36,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+France,2019,7509.78,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+France,2020,10283.04,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+France,2021,9441.23,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+France,2022,10533.46,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+France,2023,9374.78,"Millions USD, prix constants 2022",estimation,-11.0,"Projection : taux d'évolution réel de l'APD totale 2022→2023, OCDE données préliminaires (avril 2024), repris par DevelopmentAid – hors rapport"
+France,2024,9372.9,"Millions USD, prix constants 2022",estimation,-0.02,"Projection : taux d'évolution réel de l'APD totale 2023→2024, OCDE données préliminaires (avril 2025), tableau repris par le MOFA Japon – hors rapport"
+France,2025,8351.26,"Millions USD, prix constants 2022",estimation,-10.9,"Projection : taux d'évolution réel de l'APD totale 2024→2025, rapport OCDE DCD(2026)8, Table 2 (Per cent change 2024 to 2025)"
+Japon,2015,5789.69,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Japon,2016,5926.28,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Japon,2017,7010.34,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Japon,2018,5208.87,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Japon,2019,6265.98,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Japon,2020,8325.36,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Japon,2021,9733.75,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Japon,2022,14124.96,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Japon,2023,16342.58,"Millions USD, prix constants 2022",estimation,15.7,"Projection : taux d'évolution réel de l'APD totale 2022→2023, OCDE données préliminaires (avril 2024), repris par DevelopmentAid – hors rapport"
+Japon,2024,14659.29,"Millions USD, prix constants 2022",estimation,-10.3,"Projection : taux d'évolution réel de l'APD totale 2023→2024, OCDE données préliminaires (avril 2025), tableau repris par le MOFA Japon – hors rapport"
+Japon,2025,13838.37,"Millions USD, prix constants 2022",estimation,-5.6,"Projection : taux d'évolution réel de l'APD totale 2024→2025, rapport OCDE DCD(2026)8, Table 2 (Per cent change 2024 to 2025)"
+Royaume-Uni,2015,11278.96,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Royaume-Uni,2016,12308.79,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Royaume-Uni,2017,12453.96,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Royaume-Uni,2018,12805.42,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Royaume-Uni,2019,14131.29,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Royaume-Uni,2020,12325.74,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Royaume-Uni,2021,9262.2,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Royaume-Uni,2022,11882.62,"Millions USD, prix constants 2022",observé,,OCDE IDS – CAD2a (fichier Source_graphique_apd_evolution_big_5.csv)
+Royaume-Uni,2023,13320.42,"Millions USD, prix constants 2022",estimation,12.1,"Projection : taux d'évolution réel de l'APD totale 2022→2023, OCDE données préliminaires (avril 2024), repris par DevelopmentAid – hors rapport"
+Royaume-Uni,2024,11881.81,"Millions USD, prix constants 2022",estimation,-10.8,"Projection : taux d'évolution réel de l'APD totale 2023→2024, OCDE données préliminaires (avril 2025), tableau repris par le MOFA Japon – hors rapport"
+Royaume-Uni,2025,10598.58,"Millions USD, prix constants 2022",estimation,-10.8,"Projection : taux d'évolution réel de l'APD totale 2024→2025, rapport OCDE DCD(2026)8, Table 2 (Per cent change 2024 to 2025)"

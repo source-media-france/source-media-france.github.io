@@ -21,6 +21,10 @@ EXPL = {
  "un-million-un-milliard.html": "Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, puis les 54 milliards du budget 2027 ramenés à chaque habitant.",
  "peut-on-mesurer-la-corruption.html": "On ne mesure jamais la corruption en entier, mais on en mesure des traces : des avis, des pots-de-vin déclarés, de l'argent qui n'arrive pas, des routes qui coûtent moins que prévu.",
  "ce-graphique-dit-il-la-verite.html": "Avant de croire un graphique, deux questions : d'où part l'échelle, et quelle durée il montre. Avec le chômage, sur un an puis sur dix ans.",
+ "penalite-de-l-enfant.html": "Après une naissance, le salaire des mères décroche et celui des pères ne bouge pas : c'est la pénalité de l'enfant, mesurée en France et dans 134 pays.",
+ "points-ou-pourcentage.html": "Le taux de la taxe foncière à Paris est passé de 13,5 % à 20,5 % : 7 points de plus, ou 52 % de plus. La même hausse, dite de deux façons.",
+ "aide-au-developpement-c-est-quoi.html": "De l'argent public, donné ou prêté par des pays riches à des pays plus pauvres : d'où il vient, par où il passe, et ce qu'il pèse dans le budget.",
+ "aide-au-developpement-est-elle-inefficace.html": "Cinquante ans de recherche en trois périodes : pas de consensus d'abord, des effets sous conditions ensuite, puis des études projet par projet qui montrent que l'aide compte.",
 }
 GRIS_C = ' class="gris"'
 MONO_C = ' class="mono"'
@@ -1039,9 +1043,9 @@ hosp = barres_h("v6", "Effet de l'encadrement des loyers à San Francisco, dans 
 
 page("loyer-et-violences.html", "Le loyer protège-t-il des violences conjugales ?",
      "À San Francisco, l'encadrement des loyers de 1994 a été suivi d'une baisse d'environ 10 % des hospitalisations de femmes après une agression : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences. Résumé, graphiques et sources de la vidéo de Hanna Bony.",
-     "Violences sexistes et sexuelles · bientôt",
+     "Violences sexistes et sexuelles · à paraître le lundi 21 décembre",
      "",
-     "bientôt · script relu et validé par Daniel Pérez-Parra (IRD) · pas encore tournée",
+     "à paraître le lundi 21 décembre 2026 · script relu et validé par Daniel Pérez-Parra (IRD) · pas encore tournée",
      [("La question", "Est-ce qu'un loyer moins cher peut faire reculer les violences conjugales ?"),
       ("La réponse", "À San Francisco, oui : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences. C'est une seule ville, et une seule étude."),
       ("Résumé", "En 1994, les habitants de San Francisco votent pour encadrer les loyers des petits immeubles anciens : le propriétaire ne peut plus augmenter le loyer comme il veut. Une étude publiée en 2026 compare les quartiers où beaucoup de logements sont concernés à ceux où il y en a peu, et compte les femmes hospitalisées après une agression. Dans les quartiers concernés, ce nombre baisse d'environ 10 % en moyenne ; chez les hommes, rien ne bouge. L'hôpital ne dit pas qui a frappé, mais pour les femmes, d'autres travaux montrent que la grande majorité des agressions sont le fait du conjoint. Protéger les victimes, c'est les aider à partir ; mais pas seulement. D'après l'étude, quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences. C'est une seule ville, et une seule étude : il reste du travail à faire. La vidéo se termine par le 3919."),
@@ -1117,9 +1121,9 @@ par_hab = barres_h("mm2", "Ramenés aux 69,1 millions d'habitants : 54 milliards
 
 page("un-million-un-milliard.html", "Un million, un milliard",
      "Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, de trois ans à 2 700 ans, et les 54 milliards du budget 2027 ramenés à 780 euros par habitant. Résumé, graphiques et calculs de la vidéo de Hanna Bony.",
-     "Comprendre les chiffres · bientôt",
+     "Comprendre les chiffres · à paraître le mardi 15 décembre",
      "",
-     PRETE,
+     "à paraître le mardi 15 décembre 2026",
      [("La question", "Budget 2027 : le gouvernement cherche 54 milliards. C'est beaucoup ?"),
       ("La réponse", "Pour le savoir, il faut d'abord voir ce qu'est un milliard : mille fois un million. Ramenés à chaque habitant, 54 milliards font 780 euros ; 54 millions feraient 78 centimes."),
       ("Résumé", "Un million et un milliard, ça sonne pareil, mais ça n'a rien à voir. Un million de mètres, c'est la France du nord au sud ; un milliard de mètres, plus de deux fois la distance de la Terre à la Lune. À mille euros par jour, on est millionnaire en moins de trois ans ; pour être milliardaire, il faut 2 700 ans. Le budget 2027 cherche 54 milliards : divisés par les 69 millions d'habitants, ça fait 780 euros chacun. 54 millions, ce serait 78 centimes. La prochaine fois, écoutez bien duquel des deux on vous parle."),
@@ -1197,9 +1201,9 @@ dix_ans = svg("g3", "Taux de chômage au troisième trimestre : environ 10 % en 
 
 page("ce-graphique-dit-il-la-verite.html", "Ce graphique dit-il la vérité ?",
      "Avec les deux mêmes chiffres du chômage, 7,8 % et 8,2 %, on peut dessiner un graphique où il explose et un autre où il bouge à peine. Deux choses à regarder : d'où part l'échelle, et quelle durée il montre. Résumé, graphiques et sources de la vidéo de Hanna Bony.",
-     "Comprendre les chiffres · bientôt",
+     "Comprendre les chiffres · à paraître le lundi 28 décembre",
      "",
-     PRETE,
+     "à paraître le lundi 28 décembre 2026",
      [("La question", "Le chômage passe de 7,8 % à 8,2 % en un an. Est-ce qu'il explose ?"),
       ("La réponse", "Ça dépend du graphique qu'on vous montre. Avant de le croire, regardez deux choses : d'où part l'échelle, et quelle durée il montre."),
       ("Résumé", "Au troisième trimestre 2026, le chômage est à 8,2 % ; un an plus tôt, il était à 7,8 %. Avec ces deux chiffres, on peut dessiner deux graphiques. Sur le premier, la barre de 2026 est trois fois plus haute que celle de 2025 : on dirait que le chômage a triplé. Sur le second, les deux barres font presque la même taille. La seule différence, c'est l'échelle : sur le premier, elle part de 7,6 ; sur le second, de 0. Le vrai écart, c'est 0,4 point, soit 150 000 chômeurs de plus en un an : ce n'est pas rien, mais ce n'est pas trois fois plus. Autre piège, la durée : sur un an, le chômage monte ; dix ans plus tôt, il était autour de 10 %. Sur dix ans, il a baissé."),
@@ -1370,3 +1374,451 @@ page("peut-on-mesurer-la-corruption.html", "Peut-on mesurer la corruption ?",
        ["Dépenses inexpliquées dans les routes de village", "environ 24 % en moyenne", "vérifié dans la source le 13 décembre 2026 : Olken, 2007, introduction ; 608 villages"],
      ]),
      [("Écriture du script", "Andrea Rouchon", "fait"), ("Tournage et montage", "comité", "fait")])
+
+# =====================================================================================
+# 14-17. Pages ajoutées le 15 décembre 2026, avec le calendrier voté à la réunion du 14 décembre :
+# pénalité de l'enfant et points ou pourcentage (Marine), aide au développement 1 et 2 (Marin).
+# Tout vient de ce qui est dit dans les vidéos (montage/marine-06-penalite.json, marine-07-points.json,
+# marin-07-apd1.json, marin-06-apd2.json), des scripts et des fichiers des chercheurs (Marine/, Marin/)
+# et des références de gabarits/make-miniatures.py. Chiffres de l'Insee relus sur insee.fr le 15 décembre 2026.
+V15 = "vérifié dans la source le 15 décembre 2026"
+
+def courbes(uid, titre, series, x0v, x1v, ymax, yticks, xticks, fmt_y, w=640, h=320, droite=40, unite=None):
+    """Des courbes sur un axe qui part de 0. series = [(nom, {année: valeur}, fort, année de fin des données observées ou None, étiquette de fin)].
+    Après l'année indiquée, le trait est en tirets (estimation). Les étiquettes de fin sont écartées pour ne pas se chevaucher."""
+    gx0, gx1, gy0, gy1 = 56, w - droite, h - 46, 22
+    X = lambda a: gx0 + (a - x0v) / (x1v - x0v) * (gx1 - gx0)
+    Y = lambda v: gy0 - v / ymax * (gy0 - gy1)
+    b = []
+    for t in yticks:
+        b.append(f'<line x1="{gx0}" y1="{Y(t):.1f}" x2="{gx1}" y2="{Y(t):.1f}" stroke="{GRISCLAIR if t else ENCRE}"/>')
+        b.append(texte(gx0 - 8, Y(t) + 5, fmt_y(t), 13, anchor="end", cls="gris"))
+    for a in xticks:
+        b.append(f'<line x1="{X(a):.1f}" y1="{gy0}" x2="{X(a):.1f}" y2="{gy0 + 6}" stroke="{ENCRE}"/>' + texte(X(a), gy0 + 22, str(a), 13, cls="gris"))
+    if unite: b.append(texte((gx0 + gx1) / 2, h - 6, unite, 13, cls="gris"))
+    fins = []
+    for nom, pts, fort, obs, etiq in series:
+        ans = sorted(pts); col = ENCRE if fort else GRIS; ep = 4 if fort else 2
+        plein = [a for a in ans if obs is None or a <= obs]; tirets = [a for a in ans if obs is not None and a >= obs]
+        chemin = lambda l: " ".join(f"{X(a):.1f},{Y(pts[a]):.1f}" for a in l)
+        b.append(f'<polyline points="{chemin(plein)}" fill="none" stroke="{col}" stroke-width="{ep}" stroke-linejoin="round"><title>{esc(nom)}</title></polyline>')
+        if len(tirets) > 1:
+            b.append(f'<polyline points="{chemin(tirets)}" fill="none" stroke="{col}" stroke-width="{ep}" stroke-dasharray="7 5" stroke-linejoin="round"><title>{esc(nom)}, estimation</title></polyline>')
+        b.append(f'<circle cx="{X(ans[-1]):.1f}" cy="{Y(pts[ans[-1]]):.1f}" r="{6 if fort else 4}" fill="{JAUNE if fort else col}" stroke="{ENCRE}" stroke-width="1.5"/>')
+        if etiq: fins.append([Y(pts[ans[-1]]), etiq, fort])
+    fins.sort(key=lambda f: f[0])
+    for i in range(1, len(fins)):                      # au moins 19 px entre deux étiquettes
+        if fins[i][0] - fins[i - 1][0] < 19: fins[i][0] = fins[i - 1][0] + 19
+    for y, etiq, fort in fins:
+        if fort: b.append(f'<rect x="{gx1 + 10}" y="{y - 12:.1f}" width="{len(etiq) * 7.6 + 10:.0f}" height="20" fill="{JAUNE}"/>')
+        b.append(texte(gx1 + 15, y + 4, etiq, 13, anchor="start", gras=True, cls="" if fort else "gris"))
+    return svg(uid, titre, w, h, "".join(b))
+
+def barres_fines(uid, titre, rows, vmax, fmt, unite, w=640, label_w=250):
+    """Des barres couchées serrées, pour une longue liste. rows = [(étiquette, valeur, jaune?)]."""
+    bar_h, gap, top = 20, 9, 10; x0, x1 = label_w, w - 70
+    h = top + len(rows) * (bar_h + gap) + 30
+    X = lambda v: x0 + v / vmax * (x1 - x0)
+    b = []
+    for i, (lab, v, j) in enumerate(rows):
+        y = top + i * (bar_h + gap)
+        b.append(texte(label_w - 10, y + bar_h / 2 + 5, lab, 14, anchor="end", gras=j))
+        b.append(f'<rect x="{x0}" y="{y}" width="{max(X(v) - x0, 2):.1f}" height="{bar_h}" fill="{JAUNE if j else ENCRE}" stroke="{ENCRE}"><title>{esc(lab)} : {esc(fmt(v))}</title></rect>')
+        b.append(texte(X(v) + 8, y + bar_h / 2 + 5, fmt(v), 14, anchor="start", gras=True))
+    b.append(texte((x0 + x1) / 2, h - 6, unite, 13, cls="gris"))
+    return svg(uid, titre, w, h, "".join(b))
+
+# ---- 14. Avoir un enfant, ça change votre salaire ? (Marine, la pénalité de l'enfant)
+# Écart de revenu salarial entre les femmes et les hommes, salariés du privé : Insee Focus n° 377, figure 1a
+# (ancienne série jusqu'en 2011, nouvelle série à partir de 2012). Fichier de Marine : Marine/Child_penalty_data.xlsx.
+ECART = {1995: 33.7, 1996: 34.2, 1997: 34.0, 1998: 34.0, 1999: 34.3, 2000: 34.5, 2001: 34.1, 2002: 33.8, 2003: 33.4, 2004: 32.9, 2005: 32.5, 2006: 32.0, 2007: 31.7,
+         2008: 31.9, 2009: 30.5, 2010: 29.8, 2011: 29.9, 2012: 29.7, 2013: 28.9, 2014: 28.4, 2015: 27.8, 2016: 27.2, 2017: 27.0, 2018: 26.5, 2019: 25.7, 2020: 24.5,
+         2021: 24.4, 2022: 23.2, 2023: 22.2, 2024: 21.8}
+pe_courbe = courbes("pe1", "Écart de revenu salarial entre les femmes et les hommes, salariés du privé : 33,7 % en 1995, 21,8 % en 2024.",
+    [("Écart de revenu salarial", ECART, True, None, "21,8 % en 2024")], 1995, 2024, 40, [0, 10, 20, 30, 40], [1995, 2000, 2005, 2010, 2015, 2020, 2024],
+    lambda v: f"{v} %", droite=150, unite="ce que les femmes gagnent de moins que les hommes, en moyenne, sur l'année")
+pe_escalier = barres_h("pe2", "En 2024, dans le privé : 21,8 % d'écart tout compris, 14,0 % à temps de travail égal, 3,6 % pour le même emploi dans le même établissement.",
+    [("Tout compris", 21.8, "21,8 %", False), ("À temps de travail\négal", 14.0, "14,0 %", False), ("Même emploi,\nmême établissement", 3.6, "3,6 %", True)],
+    25, [0, 5, 10, 15, 20, 25], lambda v: f"{v} %", "écart de salaire entre les femmes et les hommes, salariés du privé, 2024", label_w=190)
+pe_cinq = barres_h("pe3", "Cinq ans après la naissance : les mères les moins bien payées avant la naissance gagnent 39 % de moins que sans enfant, les mieux payées 17 % de moins.",
+    [("Mères les moins\nbien payées", 39, "− 39 %", True), ("Mères les mieux\npayées", 17, "− 17 %", False)],
+    50, [0, 10, 20, 30, 40, 50], lambda v: "0" if v == 0 else f"− {v} %", "salaire annuel, cinq ans après la naissance, par rapport à une femme sans enfant", label_w=170)
+pe_pourquoi = '''<div class="tuiles">
+    <div class="tuile jaune"><p class="quoi">Surtout : elles travaillent moins</p><p>Les mères font <strong>moins d'heures</strong>, et certaines <strong>quittent leur emploi</strong>.</p></div>
+    <div class="tuile"><p class="quoi">Pas vraiment : le salaire horaire</p><p>La perte ne vient pas vraiment d'une baisse de ce qu'elles gagnent <strong>pour une heure de travail</strong>.</p></div>
+  </div>'''
+pe_monde = '''<div class="tuiles">
+    <div class="tuile"><div class="chiffre">134 pays</div><p class="quoi">comparés par d'autres chercheurs</p><p>Dans la plupart, l'emploi des femmes et celui des hommes évoluent de la même façon <strong>jusqu'au premier enfant</strong>. Puis l'emploi des femmes décroche.</p></div>
+    <div class="tuile jaune"><div class="chiffre">26 %</div><p class="quoi">en France</p><p>C'est la baisse de l'emploi des mères par rapport aux pères, en moyenne sur les dix ans qui suivent le premier enfant, d'après la carte montrée dans la vidéo.</p></div>
+  </div>'''
+
+page("penalite-de-l-enfant.html", "Avoir un enfant, ça change votre salaire ?",
+     "Si vous êtes le père, non. Si vous êtes la mère, oui : cinq ans après la naissance de leur enfant, les mères gagnent environ un tiers de moins que si elles n'en avaient pas eu. Résumé, explication en images et sources de la vidéo de Marine de Talancé.",
+     "Inégalités femmes-hommes · à paraître le jeudi 17 décembre",
+     "",
+     "à paraître le jeudi 17 décembre 2026",
+     [("La question", "Avoir un enfant, est-ce que ça change votre salaire ?"),
+      ("La réponse", "Si vous êtes le père, non. Si vous êtes la mère, oui : cinq ans après la naissance de leur enfant, les mères gagnent environ un tiers de moins que ce qu'elles auraient gagné sans enfant. Les économistes appellent ça la pénalité de l'enfant."),
+      ("Résumé", "En France, l'écart de salaire entre les femmes et les hommes a baissé : de 34 % en 1995 à 22 % aujourd'hui. L'essentiel de cet écart vient de ce que les femmes travaillent moins, et souvent dans des métiers et des secteurs moins bien rémunérés. Pourquoi travaillent-elles moins ? Une partie de la réponse se joue à la naissance d'un enfant. Des chercheurs ont suivi les mêmes salariés pendant des années, grâce aux déclarations de salaire des entreprises : cinq ans après la naissance, les mères gagnent environ un tiers de moins que des femmes sans enfant qui gagnaient à peu près la même chose avant. Dix ans après, l'écart s'est réduit, mais il est toujours là. Les mères les moins bien payées perdent le plus ; les pères, eux, ne perdent rien. Et ce n'est pas qu'en France : dans la plupart des 134 pays étudiés par d'autres chercheurs, l'emploi des femmes décroche à la naissance du premier enfant."),
+      ("Avec", MT),
+      ("Sources principales", '<span class="crochet long"><a href="https://doi.org/10.1177/00197939251342494">Pora et Wilner, 2025, ILR Review</a></span> <span class="crochet long"><a href="https://www.insee.fr/fr/statistiques/8743657">Insee Focus n° 377, février 2026</a></span>'),
+      ("La limite", "L'étude française suit des salariés du privé, de 1998 à 2015. Et pour comparer 134 pays, les chercheurs n'ont pu suivre les mêmes personnes dans le temps que dans quelques pays : ailleurs, ils comparent des femmes aux caractéristiques proches, avant et après une naissance."),
+      ("Thème", '<a href="inegalites.html">Inégalités femmes-hommes</a>')],
+     f'''<p class="chapeau">En France, dans le secteur privé, les femmes gagnent en moyenne 22 % de moins que les hommes <span class="crochet">Insee, février 2026</span>. L'écart a baissé depuis trente ans, mais il reste important. Une partie de l'explication se joue à un moment précis : la naissance d'un enfant.</p>
+
+  <figure class="figure">
+    {pe_courbe}
+    <figcaption>L'écart de revenu salarial entre les femmes et les hommes est passé de 33,7 % en 1995 à 21,8 % en 2024. Le revenu salarial, c'est tout ce qu'une personne a gagné comme salariée dans l'année.<span class="src">[Insee Focus n° 377, figure 1a · salariés du secteur privé · la série change de méthode en 2012]</span></figcaption>
+  </figure>
+
+  <h3>D'où vient cet écart ?</h3>
+
+  <p>L'essentiel vient de ce que les femmes travaillent moins sur l'année, et souvent dans des métiers et des secteurs moins bien rémunérés. Quand on compare à temps de travail égal, puis pour le même emploi dans le même établissement, l'écart fond.</p>
+
+  <figure class="figure">
+    {pe_escalier}
+    <figcaption>Tout compris, 21,8 %. À temps de travail égal, 14,0 %. Pour le même emploi dans le même établissement, 3,6 % : la vidéo arrondit à 22 %, 14 % et 4 %.<span class="src">[Insee Focus n° 377 · salariés du secteur privé, 2024 · le dernier chiffre est estimé sur une partie des établissements]</span></figcaption>
+  </figure>
+
+  <h3>Ce qui change à la naissance d'un enfant</h3>
+
+  <p>Mais pourquoi les femmes travaillent-elles moins ? Pour le voir, deux chercheurs, Pierre Pora et Lionel Wilner, ont utilisé les déclarations de salaire que les entreprises envoient chaque année. Elles permettent de suivre les mêmes personnes pendant des années : 155 000 salariés du privé, entre 1998 et 2015. Ils comparent ce que gagnent les mères à ce que gagnent des femmes sans enfant, qui gagnaient à peu près la même chose avant la naissance.</p>
+
+  <p>Le résultat est clair : <strong>cinq ans après la naissance de leur enfant, les mères gagnent environ un tiers de moins</strong> que ce qu'elles auraient gagné si elles n'avaient pas eu d'enfant. Dix ans après, l'écart s'est réduit, mais il est toujours là. Et ce sont les mères qui étaient les moins bien payées qui perdent le plus.</p>
+
+  <figure class="figure">
+    {pe_cinq}
+    <figcaption>Cinq ans après la naissance, les mères les moins bien payées avant la naissance gagnent 39 % de moins que si elles n'avaient pas eu d'enfant ; les mieux payées, 17 % de moins.<span class="src">[Pora et Wilner, 2025, ILR Review · chiffres du graphique montré dans la vidéo]</span></figcaption>
+  </figure>
+
+  <div class="principe"><p>Les pères, eux, ne perdent rien.<br>C'est ce que les économistes appellent la pénalité de l'enfant, ou <em>child penalty</em>.</p></div>
+
+  <h3>Pourquoi les mères perdent-elles autant ?</h3>
+
+  {pe_pourquoi}
+
+  <h3>Et ailleurs ?</h3>
+
+  <p>Ce n'est pas qu'en France. Trois autres chercheurs, Henrik Kleven, Camille Landais et Gabriel Leite-Mariante, ont regardé ce qui se passe dans 134 pays.</p>
+
+  {pe_monde}
+
+  <p>Dans les pays les plus riches, l'arrivée du premier enfant explique l'essentiel de l'écart d'emploi entre les hommes et les femmes. Alors, avoir un enfant, ça change votre salaire ? Si vous êtes le père, non. Si vous êtes la mère, oui.</p>''',
+     ("Ce qu'elle montre, ce qu'elle ne montre pas",
+      ["Que l'écart de salaire entre les femmes et les hommes a baissé depuis 1995, et qu'il reste de 22 % dans le privé.", "Qu'après la naissance d'un enfant, le salaire des mères décroche, pas celui des pères.", "Que les mères perdent surtout parce qu'elles travaillent moins, et que ce décrochage se retrouve dans la plupart des pays."],
+      ["Pourquoi ce sont les mères qui réduisent leur travail, et pas les pères.", "Ce qui se passe dans la fonction publique ou chez les indépendants : l'étude française porte sur les salariés du privé.", "Quelles politiques réduisent cette pénalité."],
+      "Elle montre", "Elle ne montre pas"),
+     liste_sources([
+       '<strong>Gerardin M. (Insee)</strong>, « Écart de salaire entre femmes et hommes en 2024 », <em>Insee Focus</em> n° 377, février 2026 : les écarts de 21,8 %, 14,0 % et 3,6 % en 2024, et leur évolution depuis 1995. Accès libre. <a href="https://www.insee.fr/fr/statistiques/8743657">insee.fr/fr/statistiques/8743657</a>',
+       '<strong>Pora P. et Wilner L.</strong>, « Dissecting Child Penalties », <em>ILR Review</em>, vol. 78, n° 5, 2025, p. 859-884. Les salaires des mères et des pères autour de la naissance, en France, de 1998 à 2015. <a href="https://doi.org/10.1177/00197939251342494">doi.org/10.1177/00197939251342494</a>',
+       '<strong>Kleven H., Landais C. et Leite-Mariante G.</strong>, « The Child Penalty Atlas », <em>Review of Economic Studies</em>, vol. 92, n° 5, 2025, p. 3174-3207. L\'emploi des mères et des pères autour de la première naissance, dans 134 pays. <a href="https://doi.org/10.1093/restud/rdae104">doi.org/10.1093/restud/rdae104</a>',
+     ]),
+     f'''<p>Les chiffres de l'Insee sont ceux de la figure 1a de la publication ; la série complète est dans le fichier ci-dessous.</p>
+
+  <ul>
+    <li><a href="../donnees/ecart-salaire-femmes-hommes.csv" download>ecart-salaire-femmes-hommes.csv</a> : l'écart de revenu salarial, l'écart de salaire à temps de travail égal et l'écart de volume de travail, de 1995 à 2024.</li>
+  </ul>
+
+  {tableau([
+       ["Écart de revenu salarial entre femmes et hommes, privé, 1995", "33,7 %", V15 + " : Insee Focus n° 377, figure 1a ; la vidéo dit 34 %"],
+       ["Écart de revenu salarial entre femmes et hommes, privé, 2024", "21,8 %", V15 + " : Insee Focus n° 377 ; la vidéo dit 22 %"],
+       ["Écart à temps de travail égal (équivalent temps plein), 2024", "14,0 %", V15 + " : Insee Focus n° 377"],
+       ["Écart pour le même emploi dans le même établissement, 2024", "3,6 %", V15 + " : Insee Focus n° 377 ; estimé sur 25 % des établissements, qui représentent 40 % des emplois en équivalent temps plein ; le graphique de la vidéo arrondit à 4 %"],
+       ["Salariés suivis par l'étude française", "155 000, de 1998 à 2015", "d'après le script de Marine de Talancé ; Pora et Wilner, 2025 ; non relu par nos soins dans l'article"],
+       ["Perte de salaire des mères, cinq ans après la naissance", "environ un tiers en moyenne", "d'après le script de Marine de Talancé ; Pora et Wilner, 2025 ; non relu par nos soins dans l'article"],
+       ["Idem, mères les moins bien et les mieux payées avant la naissance", "− 39 % et − 17 %", "graphique fourni par Marine de Talancé, d'après Pora et Wilner, 2025 ; non relu par nos soins dans l'article"],
+       ["Pays comparés", "134", "d'après le script de Marine de Talancé ; Kleven, Landais et Leite-Mariante, 2025"],
+       ["Baisse de l'emploi des mères par rapport aux pères, France", "26 %", "carte fournie par Marine de Talancé, d'après Kleven, Landais et Leite-Mariante, 2025 : moyenne sur les dix ans qui suivent le premier enfant ; non relu par nos soins dans l'article"],
+     ])}''',
+     rel_simple("Marine de Talancé", "de la chercheuse"))
+
+# ---- 15. Taxe foncière à Paris : + 7 points ou + 52 % ? (Marine)
+T0, T1 = 13.5, 20.5          # taux communal de la taxe foncière à Paris, 2022 et 2023 (Insee Analyses n° 91)
+def pp_barres():
+    """Les deux taux, sur un axe qui part de 0 : la hausse de 7 points est la partie jaune."""
+    x0, y0, y1 = 70, 250, 30
+    Y = lambda v: y0 - v / 25 * (y0 - y1)
+    b = []
+    for t in (0, 5, 10, 15, 20, 25):
+        b.append(f'<line x1="{x0}" y1="{Y(t):.1f}" x2="470" y2="{Y(t):.1f}" stroke="{GRISCLAIR if t else ENCRE}"/>' + texte(x0 - 8, Y(t) + 5, f"{t} %", 13, anchor="end", cls="gris"))
+    b.append(f'<rect x="130" y="{Y(T0):.1f}" width="90" height="{y0 - Y(T0):.1f}" fill="{ENCRE}"/>' + texte(175, Y(T0) - 8, "13,5 %", 16, gras=True) + texte(175, y0 + 20, "2022", 14))
+    b.append(f'<rect x="300" y="{Y(T0):.1f}" width="90" height="{y0 - Y(T0):.1f}" fill="{ENCRE}"/>')
+    b.append(f'<rect x="300" y="{Y(T1):.1f}" width="90" height="{Y(T0) - Y(T1):.1f}" fill="{JAUNE}" stroke="{ENCRE}" stroke-width="1.5"/>' + texte(345, Y(T1) - 8, "20,5 %", 16, gras=True) + texte(345, y0 + 20, "2023", 14))
+    b.append(f'<line x1="410" y1="{Y(T0):.1f}" x2="410" y2="{Y(T1):.1f}" stroke="{ENCRE}" stroke-width="2"/><line x1="402" y1="{Y(T0):.1f}" x2="418" y2="{Y(T0):.1f}" stroke="{ENCRE}" stroke-width="2"/><line x1="402" y1="{Y(T1):.1f}" x2="418" y2="{Y(T1):.1f}" stroke="{ENCRE}" stroke-width="2"/>')
+    b.append(texte(428, (Y(T0) + Y(T1)) / 2 - 4, "+ 7 points", 18, anchor="start", gras=True) + texte(428, (Y(T0) + Y(T1)) / 2 + 16, "20,5 − 13,5 = 7", 13, anchor="start", cls="gris"))
+    return svg("pp1", "Le taux de la taxe foncière à Paris : 13,5 % en 2022, 20,5 % en 2023. L'écart entre les deux est de 7 points de pourcentage.", 640, 285, "".join(b))
+def pp_relatif():
+    """La même hausse rapportée au taux de départ : 7 sur 13,5, un peu plus de la moitié."""
+    x0, k = 40, 28
+    b = [texte(x0, 26, "le taux de départ", 14, anchor="start", cls="gris"),
+         f'<rect x="{x0}" y="36" width="{T0 * k:.0f}" height="40" fill="{ENCRE}"/>' + texte(x0 + T0 * k + 10, 62, "13,5", 17, anchor="start", gras=True),
+         texte(x0, 112, "la hausse", 14, anchor="start", cls="gris"),
+         f'<rect x="{x0}" y="122" width="{(T1 - T0) * k:.0f}" height="40" fill="{JAUNE}" stroke="{ENCRE}" stroke-width="1.5"/>' + texte(x0 + (T1 - T0) * k + 10, 148, "7", 17, anchor="start", gras=True),
+         f'<line x1="{x0 + T0 * k / 2:.0f}" y1="30" x2="{x0 + T0 * k / 2:.0f}" y2="170" stroke="{GRIS}" stroke-dasharray="4 4"/>' + texte(x0 + T0 * k / 2, 188, "la moitié du taux de départ", 12, cls="gris"),
+         texte(470, 138, "7 ÷ 13,5 = 0,52", 16, anchor="start", gras=True), texte(470, 160, "soit + 52 %", 16, anchor="start", gras=True)]
+    return svg("pp2", "La hausse de 7 rapportée au taux de départ de 13,5 : un peu plus de la moitié, soit 52 %.", 640, 200, "".join(b))
+pp_deux = '''<div class="tuiles">
+    <div class="tuile"><div class="chiffre">+ 7 points</div><p class="quoi">l'écart brut</p><p>Une simple soustraction : 20,5 − 13,5. On dit « points de pourcentage ».</p></div>
+    <div class="tuile jaune"><div class="chiffre">+ 52 %</div><p class="quoi">l'évolution relative</p><p>La hausse comparée au niveau de départ : 7 ÷ 13,5.</p></div>
+  </div>'''
+pp_qui = '''<div class="tuiles">
+    <div class="tuile"><p class="quoi">« + 7 points »</p><p>Ça paraît modeste. Celui qui veut que la hausse paraisse petite, par exemple parce qu'il est pour le changement, dira peut-être ce chiffre-là.</p></div>
+    <div class="tuile jaune"><p class="quoi">« + 52 % »</p><p>Ça paraît énorme. Celui qui veut que la hausse paraisse grande, par exemple parce qu'il est contre, dira peut-être celui-là.</p></div>
+  </div>'''
+
+page("points-ou-pourcentage.html", "Taxe foncière à Paris : + 7 points ou + 52 % ?",
+     "Les deux. Le taux de la taxe foncière à Paris passe de 13,5 % à 20,5 % : 7 points de pourcentage de plus, ou 52 % de plus par rapport au taux de départ. Résumé, explication en images et source de la vidéo de Marine de Talancé.",
+     "Comprendre les chiffres · à paraître le vendredi 25 décembre",
+     "",
+     "à paraître le vendredi 25 décembre 2026",
+     [("La question", "En 2023, la taxe foncière à Paris a augmenté de 7 points, ou de 52 % : laquelle des deux affirmations est vraie ?"),
+      ("La réponse", "Les deux. Le taux est passé de 13,5 % à 20,5 % : ça fait 7 points de pourcentage de plus (20,5 − 13,5), ou 52 % de plus par rapport au taux de départ (7 ÷ 13,5). C'est la même hausse, dite de deux façons."),
+      ("Résumé", "En 2023, le taux de la taxe foncière à Paris est passé de 13,5 % à 20,5 %. Il y a deux façons de dire de combien il a augmenté. La première : la simple différence, 20,5 moins 13,5, soit 7 points de pourcentage. C'est un écart brut. La deuxième : on regarde comment le taux a évolué par rapport à son niveau de départ. 7 divisé par 13,5, ça fait à peu près la moitié : 52 %. C'est une évolution relative. Les deux sont justes, mais ne donnent pas du tout la même impression : 52 % paraît énorme, 7 points paraît modeste. Celui qui veut que la hausse paraisse petite dira peut-être 7 points ; celui qui veut qu'elle paraisse énorme dira peut-être 52 %. Aucun des deux ne ment. Alors, quand un taux bouge, demandez : en points, ou en pourcentage ?"),
+      ("Avec", MT),
+      ("Source principale", '<span class="crochet long"><a href="https://www.insee.fr/fr/statistiques/7735076">Insee Analyses n° 91, décembre 2023</a></span>'),
+      ("La limite", "Ces chiffres portent sur le taux de la taxe, pas sur le montant payé par chaque propriétaire. Et plus le taux de départ est bas, plus l'écart entre les deux chiffres est grand."),
+      ("Thème", '<a href="comprendre-les-chiffres.html">Comprendre les chiffres</a>')],
+     f'''<p class="chapeau">« La taxe foncière a augmenté de 7 points. » « La taxe foncière a augmenté de 52 %. » Vous avez peut-être entendu les deux. Elles parlent de la même hausse : à Paris, le taux est passé de 13,5 % en 2022 à 20,5 % en 2023 <span class="crochet">Insee, décembre 2023</span>.</p>
+
+  <h3>Première façon : la différence</h3>
+
+  <figure class="figure">
+    {pp_barres()}
+    <figcaption>20,5 moins 13,5, ça fait 7. Le taux a augmenté de 7 points de pourcentage : c'est un écart brut, une simple soustraction.<span class="src">[Insee Analyses n° 91 · taux communal de la taxe foncière à Paris]</span></figcaption>
+  </figure>
+
+  <h3>Deuxième façon : par rapport au départ</h3>
+
+  <figure class="figure">
+    {pp_relatif()}
+    <figcaption>On compare la hausse au niveau de départ : 7 divisé par 13,5, ça fait à peu près la moitié, 0,52. Le taux a augmenté de 52 % par rapport à son niveau initial : c'est une évolution relative.<span class="src">[notre calcul, d'après Insee Analyses n° 91]</span></figcaption>
+  </figure>
+
+  {pp_deux}
+
+  <h3>Les deux sont justes, mais pas la même impression</h3>
+
+  <p>C'est la même hausse. Pourtant, 52 %, ça paraît énorme, alors que 7 points de pourcentage, ça paraît beaucoup plus modeste.</p>
+
+  {pp_qui}
+
+  <div class="principe"><p>Aucun des deux ne ment.<br>Quand un taux bouge, demandez : en points, ou en pourcentage ?</p></div>''',
+     ("Ce qu'elle montre, ce qu'elle ne montre pas",
+      ["Qu'une même hausse peut se dire en points de pourcentage ou en pourcentage.", "Comment on passe de l'un à l'autre : une soustraction pour les points, une division par le taux de départ pour le pourcentage.", "Que le choix du chiffre change l'impression, sans que personne ne mente."],
+      ["De combien la taxe payée par chaque propriétaire a augmenté : les chiffres portent sur le taux.", "Si cette hausse était justifiée.", "Lequel des deux chiffres est « le vrai » : ils sont justes tous les deux."],
+      "Elle montre", "Elle ne montre pas"),
+     liste_sources([
+       '<strong>Insee</strong>, « Les ménages au patrimoine immobilier le plus élevé paient relativement moins de taxe foncière que les ménages les moins dotés », <em>Insee Analyses</em> n° 91, décembre 2023 : « dans la ville de Paris, le taux communal est passé de 13,5 % en 2022 à 20,5 % en 2023 ». Accès libre. <a href="https://www.insee.fr/fr/statistiques/7735076">insee.fr/fr/statistiques/7735076</a>',
+     ]),
+     tableau([
+       ["Taux communal de la taxe foncière à Paris, 2022", "13,5 %", V15 + " : Insee Analyses n° 91"],
+       ["Taux communal de la taxe foncière à Paris, 2023", "20,5 %", V15 + " : Insee Analyses n° 91"],
+       ["Hausse en points de pourcentage", "7 points", "calcul : 20,5 − 13,5"],
+       ["Hausse en pourcentage", "51,9 %", "calcul : 7 ÷ 13,5 = 0,519 ; la vidéo arrondit à 52 %"],
+     ]),
+     rel_simple("Marine de Talancé", "de la chercheuse"))
+
+# ---- 16. L'aide publique au développement, c'est quoi ? (Marin, épisode 1)
+# Versements d'aide des cinq plus grands donateurs, en milliards de dollars, prix constants 2022. 2015-2022 : OCDE, CAD2a.
+# 2023-2025 : estimations de Marin Ferry (Marin/Ressources_video_apd_1/APD_projections_format_long.xlsx), qui prolonge
+# la série avec les taux d'évolution réels de l'aide totale publiés par l'OCDE.
+APD = {"États-Unis": {2015: 32.31, 2016: 34.28, 2017: 35.4, 2018: 34.52, 2019: 32.68, 2020: 33.22, 2021: 40.92, 2022: 52.0, 2023: 54.71, 2024: 52.3, 2025: 22.54},
+       "Allemagne": {2015: 15.84, 2016: 21.82, 2017: 21.28, 2018: 19.56, 2019: 19.21, 2020: 22.75, 2021: 22.43, 2022: 29.12, 2023: 27.43, 2024: 22.72, 2025: 18.76},
+       "Japon": {2015: 5.79, 2016: 5.93, 2017: 7.01, 2018: 5.21, 2019: 6.27, 2020: 8.33, 2021: 9.73, 2022: 14.12, 2023: 16.34, 2024: 14.66, 2025: 13.84},
+       "Royaume-Uni": {2015: 11.28, 2016: 12.31, 2017: 12.45, 2018: 12.81, 2019: 14.13, 2020: 12.33, 2021: 9.26, 2022: 11.88, 2023: 13.32, 2024: 11.88, 2025: 10.6},
+       "France": {2015: 5.42, 2016: 5.92, 2017: 6.81, 2018: 7.14, 2019: 7.51, 2020: 10.28, 2021: 9.44, 2022: 10.53, 2023: 9.37, 2024: 9.37, 2025: 8.35}}
+def _depuis_2023(p): return f"{p} − {round((1 - APD[p][2025] / APD[p][2023]) * 100)} %"
+apd_baisse = courbes("ap3", "L'aide versée par les cinq plus grands donateurs de l'OCDE, de 2015 à 2025 : elle recule partout depuis 2023, de 59 % aux États-Unis et de 11 % en France.",
+    [(p, APD[p], p == "France", 2022, _depuis_2023(p)) for p in ("États-Unis", "Allemagne", "Japon", "Royaume-Uni", "France")],
+    2015, 2025, 60, [0, 10, 20, 30, 40, 50, 60], [2015, 2017, 2019, 2021, 2023, 2025], lambda v: str(v), h=400, droite=170,
+    unite="milliards de dollars, prix constants · en tirets : estimations 2023-2025")
+apd_budget = barres_fines("ap2", "Crédits du budget de l'État en 2026, par mission, en pourcentage du total : l'aide publique au développement en représente 0,8 %, l'enseignement scolaire 20 %.",
+    [("Enseignement scolaire", 20.0, False), ("Défense", 14.8, False), ("Charge de la dette", 13.5, False), ("Recherche, enseignement supérieur", 7.1, False), ("Solidarité", 7.0, False),
+     ("Sécurités", 5.8, False), ("Écologie", 5.1, False), ("Logement, territoires", 5.0, False), ("Travail, emploi", 4.6, False), ("Aide publique au développement", 0.8, True)],
+    22, lambda v: fr(v, 1) + " %", "part des crédits de paiement du budget de l'État, 2026")
+def apd_circuit():
+    """D'où vient l'argent de l'aide et par où il passe : l'État, l'AFD et les marchés, les ministères et les organisations internationales."""
+    b = [boite(250, 12, 330, 50, [("L'État", True), ("le budget de l'aide, financé par nos impôts", False)], "clair"),
+         boite(10, 132, 160, 58, [("Marchés financiers", True)], "clair"),
+         boite(240, 132, 150, 58, [("AFD", True), ("banque publique", False)], "jaune"),
+         boite(436, 132, 198, 58, [("Ministères,", True), ("organisations internationales", False)], "clair"),
+         boite(40, 288, 200, 64, [("Pays émergents", True), ("prêts à un taux plus élevé,", False), ("mais moins cher que le marché", False)], "noir", fs=14),
+         boite(256, 288, 180, 64, [("Pays les plus pauvres", True), ("prêts à taux très bas,", False), ("ou dons", False)], "noir", fs=14),
+         boite(452, 288, 178, 64, [("Pays en développement", True)], "noir", fs=14),
+         fleche(172, 161, 236, 161), texte(205, 124, "elle emprunte", 12, cls="gris"), texte(205, 208, "à taux bas", 12, cls="gris"),
+         fleche(315, 64, 315, 128), texte(307, 100, "subventions", 12, anchor="end", cls="gris"),
+         fleche(535, 64, 535, 128),
+         fleche(285, 192, 160, 284), fleche(335, 192, 345, 284), texte(283, 246, "elle prête", 12, cls="gris"),
+         fleche(538, 192, 540, 284)]
+    return svg("ap1", "Le circuit de l'aide : l'État finance l'aide par l'impôt ; l'Agence française de développement emprunte sur les marchés financiers à taux bas et reprête aux pays émergents et aux pays les plus pauvres, avec des subventions de l'État ; le reste passe par les ministères et les organisations internationales.", 640, 366, "".join(b))
+apd_quoi = '''<div class="tuiles">
+    <div class="tuile jaune"><p class="quoi">De l'argent public</p><p><strong>Donné</strong>, gratuitement donc, <strong>ou prêté</strong>, par des pays riches comme la France ou les États-Unis à des pays plus pauvres.</p></div>
+    <div class="tuile"><p class="quoi">Pour financer leur développement</p><p>Des routes, des ports, l'électrification, des écoles, des centres de santé ou des campagnes de vaccination : tout ce qui permet d'améliorer la vie des populations.</p></div>
+  </div>'''
+
+page("aide-au-developpement-c-est-quoi.html", "L'aide publique au développement, c'est quoi ?",
+     "De l'argent public, donné ou prêté par des pays riches à des pays plus pauvres pour financer leur développement. D'où il vient, par où il passe, ce qu'il coûte. Résumé, explication en images et sources de la vidéo de Marin Ferry.",
+     "Aide au développement · épisode 1 · à paraître le samedi 19 décembre",
+     "",
+     "à paraître le samedi 19 décembre 2026",
+     [("La question", "L'aide publique au développement est très décriée, en France comme à l'international. Mais c'est quoi, au juste ?"),
+      ("La réponse", "C'est de l'argent public, donné ou prêté par des pays riches à des pays plus pauvres pour financer leur développement. Une partie vient des impôts ; une autre est empruntée sur les marchés financiers par une banque publique, en France l'Agence française de développement."),
+      ("Résumé", "L'aide publique au développement, c'est de l'argent public, donné ou prêté par des pays riches à des pays plus pauvres. Il finance des routes, des ports, l'électrification, des écoles, des centres de santé, des campagnes de vaccination. D'où vient-il ? En partie de nos impôts. Une autre partie est empruntée sur les marchés financiers par les banques publiques de développement : en France, l'Agence française de développement (AFD). Adossée à l'État, elle emprunte à taux bas, puis reprête : aux pays émergents, à un taux plus élevé, mais plus avantageux que s'ils empruntaient eux-mêmes ; aux pays les plus pauvres, à taux très bas, ou sous forme de dons, grâce aux subventions de l'État. Le reste de l'aide passe par les ministères et par les contributions aux organisations internationales. C'est un effort de solidarité internationale, qui coûte peu aux contribuables : en France, moins de 1 % de la dépense publique. Pourtant, depuis deux ans, les budgets de l'aide diminuent fortement, en France comme ailleurs."),
+      ("Avec", MF),
+      ("Sources principales", '<span class="crochet long">OCDE, base CAD2a, versements d\'aide publique au développement</span> <span class="crochet long">Loi de finances initiale pour 2026</span>'),
+      ("La limite", "La vidéo explique ce qu'est l'aide et comment elle est financée, pas si elle est efficace : c'est l'objet de l'épisode 2."),
+      ("Thème", '<a href="aide-au-developpement.html">Aide au développement</a> · épisode 1 · ensuite : <a href="aide-au-developpement-est-elle-inefficace.html">l\'aide au développement est-elle inefficace ?</a>')],
+     f'''<p class="chapeau">« Gâchis d'argent public », « scandale » : l'aide publique au développement est depuis quelque temps très décriée, en France comme à l'international. Avant de dire si elle sert à quelque chose, il faut savoir ce que c'est.</p>
+
+  {apd_quoi}
+
+  <h3>D'où vient cet argent, et par où passe-t-il ?</h3>
+
+  <p>En partie de nos impôts. Une autre partie est empruntée sur les marchés financiers par les banques publiques de développement. En France, cette banque, c'est l'Agence française de développement, l'AFD.</p>
+
+  <figure class="figure">
+    {apd_circuit()}
+    <figcaption>Comme l'AFD est adossée à l'État, elle emprunte à taux bas, puis reprête cet argent. Aux pays les plus pauvres, elle prête à taux très bas ou donne, grâce aux subventions de l'État. Le reste de l'aide passe par les ministères et par les contributions aux organisations internationales, comme la Banque mondiale ou les Nations unies.<span class="src">[schéma, d'après l'animation de Marin Ferry]</span></figcaption>
+  </figure>
+
+  <p>L'AFD joue donc un rôle d'intermédiaire : elle fait baisser le coût de l'emprunt pour les pays en développement, tout en restant bénéficiaire. Les intérêts qu'elle reçoit sur ses prêts sont supérieurs à ceux qu'elle verse aux marchés financiers pour rembourser ses propres emprunts.</p>
+
+  <h3>Combien ça coûte ?</h3>
+
+  <p>L'aide publique au développement est un effort de solidarité internationale pour lutter contre la pauvreté. Il coûte aux contribuables, mais peu : en France, moins de 1 % de la dépense publique.</p>
+
+  <figure class="figure">
+    {apd_budget}
+    <figcaption>Dans le budget de l'État pour 2026, la mission « Aide publique au développement » représente 0,8 % des crédits. Les 21 autres missions, non représentées ici, en font ensemble 16,4 %.<span class="src">[Loi de finances initiale pour 2026, crédits de paiement par mission, hors remboursements et dégrèvements d'impôts · graphique de Marin Ferry · « Charge de la dette » : mission Engagements financiers de l'État]</span></figcaption>
+  </figure>
+
+  <h3>Et pourtant, l'aide recule</h3>
+
+  <p>Depuis deux ans, les budgets de l'aide publique au développement diminuent fortement, en France comme ailleurs.</p>
+
+  <figure class="figure">
+    {apd_baisse}
+    <figcaption>L'aide versée par les cinq plus grands donateurs de l'OCDE. À droite, le recul entre 2023 et 2025. Pour 2025, l'OCDE annonce une baisse de 56,9 % aux États-Unis et de 10,9 % en France.<span class="src">[OCDE, base CAD2a, 2015-2022 · 2023-2025 : estimations de Marin Ferry à partir des évolutions de l'aide totale publiées par l'OCDE]</span></figcaption>
+  </figure>
+
+  <p>La cause ? La pression budgétaire dans les pays qui donnent de l'aide, mais aussi un argument souvent répété : l'aide serait inefficace. Est-ce vrai ? La recherche a beaucoup étudié le sujet : c'est <a href="aide-au-developpement-est-elle-inefficace.html">l'épisode 2</a>.</p>''',
+     ("Ce qu'elle montre, ce qu'elle ne montre pas",
+      ["Ce qu'est l'aide publique au développement : de l'argent public, donné ou prêté.", "D'où vient cet argent et par où il passe : les impôts, l'emprunt de l'AFD, les ministères, les organisations internationales.", "Qu'elle pèse peu dans le budget, et qu'elle recule depuis deux ans."],
+      ["Si l'aide est efficace : c'est l'épisode 2.", "Quels pays reçoivent l'aide de la France, et pour quels projets.", "S'il faut augmenter ou réduire ce budget : c'est un choix politique."],
+      "Elle montre", "Elle ne montre pas"),
+     liste_sources([
+       '<strong>OCDE</strong>, base de données CAD2a, « Versements d\'aide (APD) vers les pays et régions » : les versements de 2015 à 2022, en dollars constants de 2022. Accès libre. <a href="https://data-explorer.oecd.org/">data-explorer.oecd.org</a>',
+       '<strong>OCDE</strong>, Direction de la coopération pour le développement, « Preliminary official development assistance levels in 2025 », DCD(2026)8, avril 2026 : en 2025, l\'aide recule de 56,9 % aux États-Unis, 17,4 % en Allemagne, 10,9 % en France, 10,8 % au Royaume-Uni et 5,6 % au Japon.',
+       '<strong>Loi de finances initiale pour 2026</strong>, crédits de paiement par mission : la part de la mission « Aide publique au développement ».',
+       '<strong>Agence française de développement</strong>, émission obligataire de janvier 2026 : le taux auquel l\'AFD emprunte sur les marchés, affiché dans l\'animation de la vidéo.',
+     ]),
+     f'''<p>Les séries du dernier graphique sont dans le fichier ci-dessous, avec, pour chaque ligne, sa source et son statut : observé, ou estimé.</p>
+
+  <ul>
+    <li><a href="../donnees/aide-publique-au-developpement.csv" download>aide-publique-au-developpement.csv</a> : l'aide versée par les cinq plus grands donateurs de l'OCDE, de 2015 à 2025.</li>
+  </ul>
+
+  {tableau([
+       ["Part de la mission « Aide publique au développement » dans les crédits du budget de l'État, 2026", "0,8 %", "graphique de Marin Ferry, d'après la loi de finances initiale pour 2026 ; non relu par nos soins dans la loi de finances"],
+       ["Aide versée par la France en 2022", "10,5 milliards de dollars", "OCDE, base CAD2a ; fichier de données de Marin Ferry"],
+       ["Recul de l'aide en 2025 : États-Unis, Allemagne, France, Royaume-Uni, Japon", "− 56,9 %, − 17,4 %, − 10,9 %, − 10,8 %, − 5,6 %", V15 + " : OCDE, DCD(2026)8, données préliminaires, en termes réels"],
+       ["Recul de l'aide entre 2023 et 2025 : États-Unis, Allemagne, Royaume-Uni, Japon, France", "− 59 %, − 32 %, − 20 %, − 15 %, − 11 %", "estimations de Marin Ferry : la série CAD2a prolongée avec les évolutions de l'aide totale publiées par l'OCDE ; le taux de 2023 est repris d'une source secondaire"],
+     ])}''',
+     rel_simple("Marin Ferry"))
+
+# ---- 17. L'aide au développement est-elle inefficace ? (Marin, épisode 2)
+def apd_frise():
+    """Les trois périodes de la recherche sur l'efficacité de l'aide."""
+    X = lambda a: 40 + (a - 1970) * 10
+    b = [f'<rect x="{X(1970)}" y="70" width="{X(2000) - X(1970)}" height="44" fill="{BLANC}" stroke="{ENCRE}" stroke-width="1.5"/>',
+         f'<rect x="{X(2000)}" y="70" width="{X(2015) - X(2000)}" height="44" fill="{BLANC}" stroke="{ENCRE}" stroke-width="1.5"/>',
+         f'<rect x="{X(2015)}" y="70" width="{X(2026) - X(2015)}" height="44" fill="{JAUNE}" stroke="{ENCRE}" stroke-width="1.5"/>']
+    for n, a0, a1 in (("1", 1970, 2000), ("2", 2000, 2015), ("3", 2015, 2026)):
+        b.append(texte((X(a0) + X(a1)) / 2, 99, n, 20, gras=True))
+    for a in (1970, 1980, 1990, 2000, 2010, 2020):
+        b.append(f'<line x1="{X(a)}" y1="114" x2="{X(a)}" y2="121" stroke="{ENCRE}"/>' + texte(X(a), 136, str(a), 12, cls="gris"))
+    b += [texte(X(1985), 40, "L'aide et la croissance", 14, gras=True), texte(X(1985), 58, "pas de consensus", 13, cls="gris"),
+          texte(X(2007.5), 164, "Un effet positif,", 14, gras=True), texte(X(2007.5), 182, "sous conditions", 14, gras=True),
+          texte(X(2020.5) - 20, 40, "Des données projet par projet", 14, gras=True), texte(X(2020.5) - 20, 58, "l'aide compte, en moyenne", 13, cls="gris")]
+    return svg("ae1", "Trois périodes de recherche : des années 1970 au début des années 2000, l'effet de l'aide sur la croissance, sans consensus ; des années 2000 au milieu des années 2010, un effet positif sous conditions ; depuis dix ans, des données projet par projet.", 640, 196, "".join(b))
+def apd_methode():
+    """La comparaison que permettent les données localisées."""
+    b = [boite(30, 30, 250, 86, [("Près d'un projet d'aide", True), ("des habitants qui vivent", False), ("à proximité", False)], "jaune"),
+         boite(360, 30, 250, 86, [("Plus loin", True), ("des habitants qui auront", False), ("un projet plus tard", False)], "clair"),
+         f'<line x1="290" y1="73" x2="350" y2="73" stroke="{ENCRE}" stroke-width="3" marker-end="url(#fl)" marker-start="url(#fl)"/>',
+         texte(320, 62, "on compare", 13, cls="gris"),
+         texte(320, 150, "Si les premiers vont mieux que les seconds, c'est l'effet du projet.", 14, gras=True)]
+    return svg("ae2", "La méthode des études récentes : comparer des habitants proches d'un projet d'aide à d'autres, plus éloignés, qui bénéficieront d'un projet plus tard.", 640, 170, "".join(b))
+apd_conditions = '''<div class="tuiles">
+    <div class="tuile"><p class="quoi">Des pays mieux gouvernés</p><p>L'aide semble plus efficace quand elle va là où elle est mieux utilisée. <span class="crochet long">Burnside et Dollar, 2000</span> <span class="crochet long">Angeles et Neanidis, 2009</span></p></div>
+    <div class="tuile"><p class="quoi">Des pays plus vulnérables</p><p>Au changement climatique et aux conflits : l'aide finance la reconstruction et sert de filet de sécurité. <span class="crochet long">Guillaumont et Chauvet, 2001</span> <span class="crochet long">Collier et Hoeffler, 2004</span></p></div>
+    <div class="tuile"><p class="quoi">Des donateurs coordonnés</p><p>Quand les donateurs se coordonnent, on évite les doublons et le gaspillage. <span class="crochet long">Djankov, Montalvo et Reynal-Querol, 2009</span></p></div>
+  </div>'''
+apd_resultats = '''<div class="tuiles">
+    <div class="tuile jaune"><p class="quoi">Santé</p><p>L'aide <strong>réduit la mortalité infantile</strong> et <strong>la dénutrition</strong>.</p></div>
+    <div class="tuile jaune"><p class="quoi">Éducation</p><p>Elle <strong>améliore l'accès à l'éducation</strong>.</p></div>
+    <div class="tuile jaune"><p class="quoi">Services publics</p><p>Elle <strong>réduit les inégalités d'accès</strong> aux services publics, notamment pour les plus vulnérables.</p></div>
+    <div class="tuile jaune"><p class="quoi">Économie locale</p><p>Elle <strong>favorise l'activité des entreprises</strong> proches des projets, notamment grâce à de meilleures infrastructures.</p></div>
+  </div>'''
+
+page("aide-au-developpement-est-elle-inefficace.html", "L'aide au développement est-elle inefficace ?",
+     "Ce n'est pas ce que disent les études récentes : en moyenne, les projets d'aide comptent pour les populations locales. Trois périodes de recherche, expliquées en images, avec les sources de la vidéo de Marin Ferry.",
+     "Aide au développement · épisode 2 · bientôt",
+     "",
+     PRETE,
+     [("La question", "L'aide publique au développement est accusée d'être inutile. Ces accusations sont-elles fondées ?"),
+      ("La réponse", "Ce n'est pas ce que disent les études récentes. Depuis une dizaine d'années, des données localisées projet par projet montrent qu'en moyenne l'aide réduit la mortalité infantile et la dénutrition, améliore l'accès à l'éducation et favorise l'activité des entreprises proches des projets."),
+      ("Résumé", "« Dépenses inutiles », « gaspillage » : l'aide publique au développement est très fortement remise en cause depuis près d'un an. Or son efficacité est un des thèmes les plus étudiés en économie du développement. Ces travaux s'analysent en trois périodes. Des années 1970 au début des années 2000, la recherche étudie l'effet de l'aide sur la croissance, sans parvenir à un consensus : selon les études, l'effet est nul ou positif. Des années 2000 au milieu des années 2010, avec de meilleures données et de meilleures méthodes, les études trouvent des effets positifs, mais sous conditions : des pays mieux gouvernés, des pays plus vulnérables, des donateurs qui se coordonnent. Depuis dix ans, on dispose de données localisées pour chaque projet : en moyenne, l'aide réduit la mortalité infantile et la dénutrition, améliore l'accès à l'éducation, réduit les inégalités d'accès aux services publics et favorise l'activité des entreprises. Réduire l'aide est donc un choix politique : l'argument de son inefficacité ne correspond pas à ce que disent les études récentes."),
+      ("Avec", MF),
+      ("Relecture scientifique", "Relu par Lisa Chauvet, Professeure des Universités, Université Paris 1 Panthéon-Sorbonne"),
+      ("Sources principales", '<span class="crochet long"><a href="https://doi.org/10.1257/aer.90.4.847">Burnside et Dollar, 2000, American Economic Review</a></span> <span class="crochet long"><a href="https://doi.org/10.1016/j.worlddev.2017.12.022">Kotsadam et al., 2018, World Development</a></span>'),
+      ("La limite", "Ce sont des effets moyens. Les travaux plus anciens, qui cherchaient un effet sur la croissance des pays, n'ont pas trouvé de consensus, puis des effets positifs sous conditions : pays mieux gouvernés, pays plus vulnérables, donateurs coordonnés."),
+      ("Thème", '<a href="aide-au-developpement.html">Aide au développement</a> · épisode 2 · avant : <a href="aide-au-developpement-c-est-quoi.html">l\'aide publique au développement, c\'est quoi ?</a>')],
+     f'''<p class="chapeau">« Dépenses inutiles », « gaspillage » : l'aide publique au développement est, depuis près d'un an, très fortement remise en cause, à commencer par sa supposée inefficacité. Ça tombe bien : l'efficacité de l'aide est un des thèmes les plus étudiés en économie du développement.</p>
+
+  <figure class="figure">
+    {apd_frise()}
+    <figcaption>Les travaux sur l'efficacité de l'aide s'analysent en trois grandes périodes.<span class="src">[frise, d'après l'animation de Marin Ferry]</span></figcaption>
+  </figure>
+
+  <h3>1. Des années 1970 au début des années 2000 : pas de consensus</h3>
+
+  <p>Peu après les indépendances, la recherche étudie l'effet de l'aide sur la croissance des pays qui la reçoivent, sans parvenir à un consensus : selon les études, l'effet est soit nul, soit positif.</p>
+
+  <h3>2. Des années 2000 au milieu des années 2010 : un effet positif, sous conditions</h3>
+
+  <p>Avec de meilleures données et de meilleures méthodes, les études trouvent des effets positifs, mais pas partout ni toujours.</p>
+
+  {apd_conditions}
+
+  <h3>3. Les dix dernières années : des données projet par projet</h3>
+
+  <p>On dispose désormais de données localisées pour chaque projet d'aide. Elles permettent de comparer des personnes qui vivent près d'un projet à d'autres, plus éloignées, qui bénéficieront d'un projet plus tard.</p>
+
+  <figure class="figure">
+    {apd_methode()}
+    <figcaption>C'est par exemple ce que fait une étude sur les projets d'aide et la mortalité infantile au Nigeria.<span class="src">[illustration de la méthode · exemple : Kotsadam et al., 2018, World Development]</span></figcaption>
+  </figure>
+
+  <p>Résultat : en moyenne, l'aide publique au développement change la vie des personnes qui vivent près des projets.</p>
+
+  {apd_resultats}
+
+  <div class="principe"><p>C'est ce que montre aujourd'hui l'essentiel de la recherche : les projets d'aide comptent pour les populations locales.</p></div>
+
+  <p>Réduire l'aide est donc un choix politique, car l'argument de son inefficacité ne correspond pas à ce que disent les études récentes. Pour rappel, l'aide publique au développement représente moins de 1 % de la dépense publique en France : c'est peu pour nous, mais d'après la recherche, cela fait une vraie différence pour les pays qui la reçoivent. Ce qu'est l'aide et comment elle est financée, c'est <a href="aide-au-developpement-c-est-quoi.html">l'épisode 1</a>.</p>''',
+     ("Ce qu'elle montre, ce qu'elle ne montre pas",
+      ["Que la recherche sur l'efficacité de l'aide a changé de question et de méthode en cinquante ans.", "Que les études récentes, projet par projet, trouvent en moyenne des effets sur la santé, l'éducation et l'activité locale.", "Que l'argument de l'inefficacité ne correspond pas à ces études."],
+      ["Que chaque projet d'aide fonctionne : ce sont des effets moyens.", "Que l'aide fait croître l'économie des pays qui la reçoivent : là-dessus, les travaux anciens ne s'accordent pas.", "S'il faut augmenter ou réduire l'aide : c'est un choix politique."],
+      "Elle montre", "Elle ne montre pas"),
+     liste_sources([
+       '<strong>Burnside C. et Dollar D.</strong>, « Aid, Policies, and Growth », <em>American Economic Review</em>, vol. 90, n° 4, 2000. <a href="https://doi.org/10.1257/aer.90.4.847">doi.org/10.1257/aer.90.4.847</a>',
+       '<strong>Guillaumont P. et Chauvet L.</strong>, « Aid and Performance: A Reassessment », <em>Journal of Development Studies</em>, vol. 37, n° 6, 2001. <a href="https://doi.org/10.1080/713601083">doi.org/10.1080/713601083</a>',
+       '<strong>Collier P. et Hoeffler A.</strong>, « Aid, policy and growth in post-conflict societies », <em>European Economic Review</em>, vol. 48, n° 5, 2004. <a href="https://doi.org/10.1016/j.euroecorev.2003.11.005">doi.org/10.1016/j.euroecorev.2003.11.005</a>',
+       '<strong>Angeles L. et Neanidis K.</strong>, « Aid effectiveness: the role of the local elite », <em>Journal of Development Economics</em>, vol. 90, n° 1, 2009. <a href="https://doi.org/10.1016/j.jdeveco.2008.05.002">doi.org/10.1016/j.jdeveco.2008.05.002</a>',
+       '<strong>Djankov S., Montalvo J. et Reynal-Querol M.</strong>, « Aid with multiple personalities », <em>Journal of Comparative Economics</em>, vol. 37, n° 2, 2009. <a href="https://doi.org/10.1016/j.jce.2008.09.005">doi.org/10.1016/j.jce.2008.09.005</a>',
+       '<strong>Kotsadam A. et al.</strong>, « Development aid and infant mortality. Micro-level evidence from Nigeria », <em>World Development</em>, vol. 105, 2018. <a href="https://doi.org/10.1016/j.worlddev.2017.12.022">doi.org/10.1016/j.worlddev.2017.12.022</a>',
+     ]),
+     None,
+     [("Écriture du script", "Marin Ferry", "fait"), ("Relecture scientifique", "Lisa Chauvet", "fait"), ("Tournage et montage", "comité", "fait"),
+      ("Accord du chercheur sur la version montée", "Marin Ferry", "fait")])
