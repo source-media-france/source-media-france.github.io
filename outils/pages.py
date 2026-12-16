@@ -1121,9 +1121,9 @@ par_hab = barres_h("mm2", "Ramenés aux 69,1 millions d'habitants : 54 milliards
 
 page("un-million-un-milliard.html", "Un million, un milliard",
      "Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, de trois ans à 2 700 ans, et les 54 milliards du budget 2027 ramenés à 780 euros par habitant. Résumé, graphiques et calculs de la vidéo de Hanna Bony.",
-     "Comprendre les chiffres · à paraître le mardi 15 décembre",
+     "Comprendre les chiffres · sortie le mardi 15 décembre",
      "",
-     "à paraître le mardi 15 décembre 2026",
+     "sortie le mardi 15 décembre 2026",
      [("La question", "Budget 2027 : le gouvernement cherche 54 milliards. C'est beaucoup ?"),
       ("La réponse", "Pour le savoir, il faut d'abord voir ce qu'est un milliard : mille fois un million. Ramenés à chaque habitant, 54 milliards font 780 euros ; 54 millions feraient 78 centimes."),
       ("Résumé", "Un million et un milliard, ça sonne pareil, mais ça n'a rien à voir. Un million de mètres, c'est la France du nord au sud ; un milliard de mètres, plus de deux fois la distance de la Terre à la Lune. À mille euros par jour, on est millionnaire en moins de trois ans ; pour être milliardaire, il faut 2 700 ans. Le budget 2027 cherche 54 milliards : divisés par les 69 millions d'habitants, ça fait 780 euros chacun. 54 millions, ce serait 78 centimes. La prochaine fois, écoutez bien duquel des deux on vous parle."),
