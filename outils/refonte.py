@@ -107,6 +107,8 @@ YT = {
     "dette-publique-pourquoi-elle-augmente": "ThFe_8-4nJA",
     "peut-on-mesurer-la-corruption": "qXotXpK19dQ",
     "un-million-un-milliard": "VWJ5YrGNSTY",
+    "penalite-de-l-enfant": "uBkWEyt-t-U",
+    # samedi 19 décembre à 18 h : ajouter  "aide-au-developpement-c-est-quoi": "MB2hKlNI2CY",
 }
 def en_ligne(v):
     """Une vidéo est « sortie » dès que son identifiant YouTube est dans YT."""
