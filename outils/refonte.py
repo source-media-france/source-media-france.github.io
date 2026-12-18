@@ -361,7 +361,7 @@ main = f'''  <div class="sommaire"><ul>
 
   {num(4, "Indépendance", "independance")}
 
-  <p>SOURCE ? est une association loi 1901, déclarée en décembre 2026 sous le numéro RNA W771023813. Son siège est au laboratoire ERUDITE de l'Université Gustave Eiffel. Elle a pour objet de produire et de diffuser des contenus d'information fondés sur la recherche scientifique et relus par des chercheurs, d'en rendre publiques les sources, les données et les méthodes, de mener des actions d'éducation aux médias et à l'information, et de former des chercheurs à la communication scientifique.</p>
+  <p>SOURCE ? est une association loi 1901, déclarée en décembre 2026 sous le numéro RNA W771023813. Elle a pour objet de produire et de diffuser des contenus d'information fondés sur la recherche scientifique et relus par des chercheurs, d'en rendre publiques les sources, les données et les méthodes, de mener des actions d'éducation aux médias et à l'information, et de former des chercheurs à la communication scientifique.</p>
 
   <p>Son bureau : <strong>Hanna Bony</strong>, présidente ; <strong>Marine de Talancé</strong>, trésorière ; <strong>Marin Ferry</strong>, secrétaire.</p>
 
@@ -382,11 +382,11 @@ LIENS = {
     "AR": [("LinkedIn", "https://www.linkedin.com/in/andrearouchon/")],
 }
 MEMBRES = [
-    ("HB", "Membre du comité directeur. Elle publie les vidéos sur Instagram, TikTok, YouTube et Facebook."),
+    ("HB", "Membre du comité directeur. Présidente de l'association."),
     ("MC", "Membre du comité directeur."),
-    ("MT", "Membre du comité directeur."),
-    ("MF", "Membre du comité directeur. Il publie les vidéos sur LinkedIn."),
-    ("AR", "Membre du comité directeur. Il a construit l'espace de travail du collectif."),
+    ("MT", "Membre du comité directeur. Trésorière de l'association."),
+    ("MF", "Membre du comité directeur. Secrétaire de l'association."),
+    ("AR", "Membre du comité directeur. Membre fondateur de l'association. Il a construit l'espace de travail du collectif."),
 ]
 SPECIALITES = {
     "HB": "Violences faites aux femmes, normes sociales, évaluation des politiques publiques",
@@ -428,7 +428,7 @@ for k, role in MEMBRES:
     </article>''')
 main = f'''  <p>SOURCE ? a été fondé par cinq chercheurs, qui forment son comité directeur. Le comité tient la ligne éditoriale, choisit les sujets, relit et valide chaque script et chaque vidéo avant publication. Pendant les deux premiers mois, ce sont aussi les visages des vidéos.</p>
 
-  <p>Depuis décembre 2026, SOURCE ? est une association loi 1901 : Hanna Bony en est la présidente, Marine de Talancé la trésorière et Marin Ferry le secrétaire. Le détail est sur la page <a href="a-propos.html#independance">Notre mission</a>.</p>
+  <p>Depuis décembre 2026, SOURCE ? est une association loi 1901. Le détail est sur la page <a href="a-propos.html#independance">Notre mission</a>.</p>
 
   <div class="membres">
 {chr(10).join(fiches)}
