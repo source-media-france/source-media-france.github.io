@@ -62,7 +62,7 @@ V = [
       x="On ne mesure jamais la corruption en entier, mais on en mesure des traces : des avis, des pots-de-vin déclarés, de l'argent qui n'arrive pas, des routes qui coûtent moins que prévu."),
  dict(t="Pourquoi la corruption varie-t-elle d'un pays à l'autre ?", th="corruption", ep=3, date="2026-12-23", a="AR", x=""),
  dict(t="Les dépenses d'éducation en France", th="education", date="2026-12-31", a="MT",
-      x="Combien la France dépense pour l'école, et ce que la recherche en dit. Page en préparation."),
+      x="Combien la France dépense pour l'école, et ce que la recherche en dit."),
  # calendrier voté à la réunion du 14 décembre 2026 (reunions/2026-12-14-reunion-4)
  dict(t="Avoir un enfant, ça change votre salaire ?", th="inegalites", date="2026-12-17", a="MT", page="penalite-de-l-enfant.html",
       x="Après une naissance, le salaire des mères décroche et celui des pères ne bouge pas : c'est la pénalité de l'enfant, mesurée en France et dans 134 pays."),
@@ -76,7 +76,7 @@ V = [
  dict(t="Un million, un milliard", th="comprendre-les-chiffres", date="2026-12-15", a="HB", page="un-million-un-milliard.html", x="Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, puis les 54 milliards du budget 2027 ramenés à chaque habitant."),
  dict(t="Ce graphique dit-il la vérité ?", th="comprendre-les-chiffres", date="2026-12-28", a="HB", page="ce-graphique-dit-il-la-verite.html", x="Avant de croire un graphique, deux questions : d'où part l'échelle, et quelle durée il montre. Avec le chômage, sur un an puis sur dix ans."),
  dict(t="Combien y a-t-il d'immigrés en France ?", th="immigration", ep=3, a="MT", x="Pourquoi on entend des chiffres si différents : ça dépend de qui compte, et comment."),
- dict(t="Faut-il s'inquiéter de la dette ?", th="dette-publique", ep=3, date="2026-12-29", a="MF", x="Pourquoi tout dépend de la taille de la dette par rapport à l'économie. Titre provisoire."),
+ dict(t="Faut-il s'inquiéter de la dette ?", th="dette-publique", ep=3, date="2026-12-29", a="MF", x="Pourquoi tout dépend de la taille de la dette par rapport à l'économie."),
  dict(t="Quelles sont les conséquences de la corruption sur l'économie ?", th="corruption", ep=4, a="AR", x=""),
  dict(t="Comment lutter contre la corruption ?", th="corruption", ep=5, a="AR", x=""),
  dict(t="285 000 victimes : les violences augmentent-elles ?", th="violences", a="HB", page="violences-conjugales-285000.html", x="Ce que compte le chiffre des violences conjugales enregistrées : ce que la police voit, pas tout ce qui se passe."),

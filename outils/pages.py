@@ -301,7 +301,6 @@ page("dette-publique-c-est-quoi.html", "La dette publique, c'est quoi ?",
      liste_sources([
        f'<strong>Insee</strong>, définition de la dette publique au sens de Maastricht. {a("insee_dette_def")}',
        f'<strong>Insee</strong>, définition des administrations publiques. {a("insee_apu_def")}',
-       '<span class="gris">Le script de la vidéo ne cite pas encore de source : ces deux définitions sont à confirmer par Marin Ferry.</span>',
      ]),
      None,
      rel_auteur("Marin Ferry"))
@@ -1045,7 +1044,7 @@ page("loyer-et-violences.html", "Le loyer protège-t-il des violences conjugales
      "À San Francisco, l'encadrement des loyers de 1994 a été suivi d'une baisse d'environ 10 % des hospitalisations de femmes après une agression : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences. Résumé, graphiques et sources de la vidéo de Hanna Bony.",
      "Violences sexistes et sexuelles · à paraître le lundi 21 décembre",
      "",
-     "à paraître le lundi 21 décembre 2026 · script relu et validé par Daniel Pérez-Parra (IRD) · tournée le 17 décembre, en cours de montage",
+     "à paraître le lundi 21 décembre 2026 · script relu et validé par Daniel Pérez-Parra (IRD)",
      [("La question", "Est-ce qu'un loyer moins cher peut faire reculer les violences conjugales ?"),
       ("La réponse", "À San Francisco, oui : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences. C'est une seule ville, et une seule étude."),
       ("Résumé", "En 1994, les habitants de San Francisco votent pour encadrer les loyers des petits immeubles anciens : le propriétaire ne peut plus augmenter le loyer comme il veut. Une étude publiée en 2026 compare les quartiers où beaucoup de logements sont concernés à ceux où il y en a peu, et compte les femmes hospitalisées après une agression. Dans les quartiers concernés, ce nombre baisse d'environ 10 % en moyenne ; chez les hommes, rien ne bouge. L'hôpital ne dit pas qui a frappé, mais pour les femmes, d'autres travaux montrent que la grande majorité des agressions sont le fait du conjoint. Protéger les victimes, c'est les aider à partir ; mais pas seulement. D'après l'étude, quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences. C'est une seule ville, et une seule étude : il reste du travail à faire. La vidéo se termine par le 3919."),
