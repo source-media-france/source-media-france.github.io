@@ -1454,9 +1454,9 @@ pe_monde = '''<div class="tuiles">
 
 page("penalite-de-l-enfant.html", "Avoir un enfant, ça change votre salaire ?",
      "Si vous êtes le père, non. Si vous êtes la mère, oui : cinq ans après la naissance de leur enfant, les mères gagnent environ un tiers de moins que si elles n'en avaient pas eu. Résumé, explication en images et sources de la vidéo de Marine de Talancé.",
-     "Inégalités femmes-hommes · à paraître le jeudi 17 décembre",
+     "Inégalités femmes-hommes · sortie le jeudi 17 décembre",
      "",
-     "à paraître le jeudi 17 décembre 2026",
+     "sortie le jeudi 17 décembre 2026",
      [("La question", "Avoir un enfant, est-ce que ça change votre salaire ?"),
       ("La réponse", "Si vous êtes le père, non. Si vous êtes la mère, oui : cinq ans après la naissance de leur enfant, les mères gagnent environ un tiers de moins que ce qu'elles auraient gagné sans enfant. Les économistes appellent ça la pénalité de l'enfant."),
       ("Résumé", "En France, l'écart de salaire entre les femmes et les hommes a baissé : de 34 % en 1995 à 22 % aujourd'hui. L'essentiel de cet écart vient de ce que les femmes travaillent moins, et souvent dans des métiers et des secteurs moins bien rémunérés. Pourquoi travaillent-elles moins ? Une partie de la réponse se joue à la naissance d'un enfant. Des chercheurs ont suivi les mêmes salariés pendant des années, grâce aux déclarations de salaire des entreprises : cinq ans après la naissance, les mères gagnent environ un tiers de moins que des femmes sans enfant qui gagnaient à peu près la même chose avant. Dix ans après, l'écart s'est réduit, mais il est toujours là. Les mères les moins bien payées perdent le plus ; les pères, eux, ne perdent rien. Et ce n'est pas qu'en France : dans la plupart des 134 pays étudiés par d'autres chercheurs, l'emploi des femmes décroche à la naissance du premier enfant."),
