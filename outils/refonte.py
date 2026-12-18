@@ -170,7 +170,7 @@ def nav(p, cur):
 def footer(p):
     return f'''<footer class="pied"><div class="wrap">
   <p class="signature"><span class="surligne">T'as la source ? On va la chercher.</span></p>
-  <p>SOURCE ? est un collectif de chercheurs. Toutes les contributions sont bénévoles ; le média n'a ni financement ni partenaire.</p>
+  <p>SOURCE ? est une association de chercheurs (loi 1901). Toutes les contributions sont bénévoles ; le média n'a ni financement ni partenaire.</p>
   <p class="reseaux"><a href="{INSTA}">Instagram</a> · <a href="{TIKTOK}">TikTok</a> · <a href="{YOUTUBE}">YouTube</a> · <a href="{FACEBOOK}">Facebook</a> · <a href="{LINKEDIN}">LinkedIn</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
   <p>Une erreur dans une vidéo ? <a href="{p}corrections.html">Signalez-la</a>. Vous êtes chercheur ou chercheuse ? <a href="{p}contribuer.html">Proposez un script</a>.</p>
   <p class="meta">Site de coulisses de SOURCE ? · <a href="{p}contact.html">contact</a></p>
@@ -361,7 +361,11 @@ main = f'''  <div class="sommaire"><ul>
 
   {num(4, "Indépendance", "independance")}
 
-  <p>SOURCE ? est un collectif de chercheurs, qui a vocation à devenir une association loi 1901. Il n'a ni financement ni partenaire, et toutes les contributions sont bénévoles. Si un financement se présente un jour, nous dirons publiquement de qui il vient et à quoi il sert.</p>
+  <p>SOURCE ? est une association loi 1901, déclarée en décembre 2026 sous le numéro RNA W771023813. Son siège est au laboratoire ERUDITE de l'Université Gustave Eiffel. Elle a pour objet de produire et de diffuser des contenus d'information fondés sur la recherche scientifique et relus par des chercheurs, d'en rendre publiques les sources, les données et les méthodes, de mener des actions d'éducation aux médias et à l'information, et de former des chercheurs à la communication scientifique.</p>
+
+  <p>Son bureau : <strong>Hanna Bony</strong>, présidente ; <strong>Marine de Talancé</strong>, trésorière ; <strong>Marin Ferry</strong>, secrétaire.</p>
+
+  <p>L'association est indépendante de tout parti politique, de tout intérêt économique et de toute institution : aucun financeur, partenaire ou donateur ne peut intervenir dans le choix, l'écriture ou la publication des contenus. Elle n'a aujourd'hui ni financement ni partenaire, et toutes les contributions sont bénévoles. Ses statuts l'engagent à publier chaque année sur ce site la liste de ses financements : de qui ils viennent et à quoi ils servent.</p>
 
   <p>Les chercheurs parlent en leur nom, pas au nom de leur institution. Les prises de position n'engagent que leur auteur.</p>
 
@@ -423,6 +427,8 @@ for k, role in MEMBRES:
       </div>
     </article>''')
 main = f'''  <p>SOURCE ? a été fondé par cinq chercheurs, qui forment son comité directeur. Le comité tient la ligne éditoriale, choisit les sujets, relit et valide chaque script et chaque vidéo avant publication. Pendant les deux premiers mois, ce sont aussi les visages des vidéos.</p>
+
+  <p>Depuis décembre 2026, SOURCE ? est une association loi 1901 : Hanna Bony en est la présidente, Marine de Talancé la trésorière et Marin Ferry le secrétaire. Le détail est sur la page <a href="a-propos.html#independance">Notre mission</a>.</p>
 
   <div class="membres">
 {chr(10).join(fiches)}
