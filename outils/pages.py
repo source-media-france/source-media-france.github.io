@@ -778,10 +778,7 @@ DIFF_TRIB = """<div class="adecider">
     <span class="etiquette">PRÉCISIONS SUR LA VIDÉO</span>
     <p>Deux phrases de la vidéo reprennent la première version de l'étude (2021), que l'article publié en 2024 nuance. « 61 % de délai en moins » : c'est le chiffre de 2021 ; l'article publié donne une baisse de 38 à 66 % selon le calcul, soit 40 à 69 jours de moins. « Pas moins d'homicides » : l'article publié ne trouve pas de résultat concluant sur les homicides, sans pouvoir exclure un effet. Le reste de la vidéo correspond à l'article publié.</p>
   </div>"""
-DIFF_LOYER = """<div class="adecider">
-    <span class="etiquette">À AJUSTER DANS LE SCRIPT</span>
-    <p>« Huit agressions sur dix sont liées au conjoint » : ce chiffre vient de la version de 2022 de l'étude de San Francisco, qui l'attribue à Aizer (2010). Mais Aizer écrit « trois quarts ». On peut dire « trois agressions sur quatre ». Cet encadré disparaîtra quand la vidéo sera tournée dans sa version corrigée.</p>
-  </div>"""
+DIFF_LOYER = """<p class="gris">Note : la vidéo dit qu'environ huit agressions sur dix sont liées au conjoint. Ce chiffre vient de la version de 2022 de l'étude de San Francisco, qui l'attribue à Anna Aizer (2010) ; Aizer, elle, écrit « les trois quarts ». L'ordre de grandeur reste le même.</p>"""
 
 # ---- 8. 285 000 victimes
 def grille(uid, titre, n_jaune, legende_j, legende_n):
