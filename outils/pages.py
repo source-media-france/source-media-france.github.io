@@ -1657,9 +1657,9 @@ apd_quoi = '''<div class="tuiles">
 
 page("aide-au-developpement-c-est-quoi.html", "L'aide publique au développement, c'est quoi ?",
      "De l'argent public, donné ou prêté par des pays riches à des pays plus pauvres pour financer leur développement. D'où il vient, par où il passe, ce qu'il coûte. Résumé, explication en images et sources de la vidéo de Marin Ferry.",
-     "Aide au développement · épisode 1 · à paraître le samedi 19 décembre",
+     "Aide au développement · épisode 1 · sortie le samedi 19 décembre",
      "",
-     "à paraître le samedi 19 décembre 2026",
+     "sortie le samedi 19 décembre 2026",
      [("La question", "L'aide publique au développement est très décriée, en France comme à l'international. Mais c'est quoi, au juste ?"),
       ("La réponse", "C'est de l'argent public, donné ou prêté par des pays riches à des pays plus pauvres pour financer leur développement. Une partie vient des impôts ; une autre est empruntée sur les marchés financiers par une banque publique, en France l'Agence française de développement."),
       ("Résumé", "L'aide publique au développement, c'est de l'argent public, donné ou prêté par des pays riches à des pays plus pauvres. Il finance des routes, des ports, l'électrification, des écoles, des centres de santé, des campagnes de vaccination. D'où vient-il ? En partie de nos impôts. Une autre partie est empruntée sur les marchés financiers par les banques publiques de développement : en France, l'Agence française de développement (AFD). Adossée à l'État, elle emprunte à taux bas, puis reprête : aux pays émergents, à un taux plus élevé, mais plus avantageux que s'ils empruntaient eux-mêmes ; aux pays les plus pauvres, à taux très bas, ou sous forme de dons, grâce aux subventions de l'État. Le reste de l'aide passe par les ministères et par les contributions aux organisations internationales. C'est un effort de solidarité internationale, qui coûte peu aux contribuables : en France, moins de 1 % de la dépense publique. Pourtant, depuis deux ans, les budgets de l'aide diminuent fortement, en France comme ailleurs."),
