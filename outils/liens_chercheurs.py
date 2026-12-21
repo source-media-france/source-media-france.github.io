@@ -14,6 +14,7 @@ LIENS = {
     "Marin Ferry": "https://marinferry.github.io/",
     "Andrea Rouchon": "https://www.linkedin.com/in/andrearouchon/",
     "Daniel Pérez-Parra": "https://dperezparra.github.io/fr/",
+    "Lisa Chauvet": "https://sites.google.com/site/lisachauvetdial/home",
 }
 SAUTES = {"a", "head", "script", "style", "svg", "button", "label", "select", "textarea"}
 NOMS = re.compile("|".join(re.escape(n).replace(r"\ ", r"(?:\ |&nbsp;|\s)") for n in LIENS))
