@@ -450,7 +450,7 @@ CONTRIB = [
          relu=["tribunaux-specialises.html", "loyer-et-violences.html"]),
     # ajoutée le 15 décembre 2026 à la demande d'Hanna : relectrice de l'épisode 2 sur l'aide au développement
     dict(nom="Lisa Chauvet", titre="Professeure des Universités", etab="Université Paris 1 Panthéon-Sorbonne", liens=[("Site", "https://sites.google.com/site/lisachauvetdial/home")],
-         role="A relu le script de", relu=["aide-au-developpement-est-elle-inefficace.html"]),
+         relu=["aide-au-developpement-est-elle-inefficace.html"]),
 ]
 VP = {v["page"]: v for v in V if v.get("page")}
 def video_contrib(page):

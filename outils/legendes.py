@@ -104,6 +104,6 @@ LEG.update({
  'aide-au-developpement-est-elle-inefficace.html': ["L'aide au développement est-elle inefficace ?",
      "Ce n'est pas ce que disent les études récentes. Depuis une dizaine d'années, des données localisées projet par projet montrent qu'en moyenne l'aide réduit la mortalité infantile et la dénutrition, améliore l'accès à l'éducation et favorise l'activité des entreprises proches des projets.",
      "Série Aide au développement, épisode 2.", AVEC_MF,
-     "Relu par Lisa Chauvet, professeure des universités (Université Paris 1 Panthéon-Sorbonne).",
+     "Script relu et validé par Lisa Chauvet, professeure des universités (Université Paris 1 Panthéon-Sorbonne).",
      "Sources : Burnside et Dollar (2000), American Economic Review ; Guillaumont et Chauvet (2001), Journal of Development Studies ; Collier et Hoeffler (2004), European Economic Review ; Angeles et Neanidis (2009), Journal of Development Economics ; Djankov, Montalvo et Reynal-Querol (2009), Journal of Comparative Economics ; Kotsadam et al. (2018), World Development."],
 })
