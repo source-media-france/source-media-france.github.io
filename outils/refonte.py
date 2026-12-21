@@ -447,7 +447,7 @@ CONTRIB = [
     dict(nom="Daniel Pérez-Parra", titre="Chercheur postdoctoral en économie",
          etab="Institut de recherche pour le développement (IRD), LEDa-DIAL (Université Paris-Dauphine) et CES (Université Paris 1 Panthéon-Sorbonne)",
          liens=[("Site", "https://dperezparra.github.io/fr/")],
-         relu=["tribunaux-specialises.html", "violences-conjugales-285000.html", "loyer-et-violences.html"]),
+         relu=["tribunaux-specialises.html", "loyer-et-violences.html"]),
     # ajoutée le 15 décembre 2026 à la demande d'Hanna : relectrice de l'épisode 2 sur l'aide au développement
     dict(nom="Lisa Chauvet", titre="Professeure des Universités", etab="Université Paris 1 Panthéon-Sorbonne", liens=[("Site", "https://sites.google.com/site/lisachauvetdial/home")],
          role="A relu le script de", relu=["aide-au-developpement-est-elle-inefficace.html"]),

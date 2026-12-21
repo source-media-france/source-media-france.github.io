@@ -742,7 +742,7 @@ page("migrant-ou-refugie.html", "Migrant ou réfugié : est-ce la même chose ?"
      rel_auteur("Marine de Talancé", "de la chercheuse"))
 
 # =====================================================================================
-# 8-10. Violences conjugales (Hanna) — scripts relus et validés par Daniel Pérez-Parra
+# 8-10. Violences conjugales (Hanna) — scripts des tribunaux et du loyer relus et validés par Daniel Pérez-Parra (pas celui des 285 000)
 DPP = f'<a href="{L["perez_parra"]}">Daniel Pérez-Parra</a>, chercheur postdoctoral en économie à l’Institut de recherche pour le développement (IRD), affilié au LEDa-DIAL (Université Paris-Dauphine) et au CES (Université Paris 1 Panthéon-Sorbonne)'
 ECOUTE = f'''<div class="principe"><p>Victime ou témoin de violences : appelez le 3919, Violences Femmes Info. C'est gratuit, anonyme, et ouvert jour et nuit. En cas de danger immédiat : le 17.</p></div>
 
@@ -803,12 +803,11 @@ page("violences-conjugales-285000.html", "285 000 victimes : les violences augme
      "En 2025, 285 000 victimes de violences conjugales ont été enregistrées par la police et la gendarmerie, 5 % de plus qu'en 2024. Ce chiffre compte ce que la police voit, pas tout ce qui se passe. Résumé, graphiques et sources de la vidéo de Hanna Bony.",
      "Violences sexistes et sexuelles · bientôt",
      "",
-     "bientôt · vidéo tournée et montée · script relu et validé par Daniel Pérez-Parra (IRD)",
+     "bientôt · vidéo tournée et montée",
      [("La question", "285 000 victimes de violences conjugales enregistrées en 2025, 5 % de plus en un an : est-ce qu'il y a plus de violences ?"),
       ("La réponse", "Ce chiffre ne permet pas de le dire. Il compte les victimes que la police et la gendarmerie ont enregistrées, pas toutes les victimes : la plupart ne portent jamais plainte."),
       ("Résumé", "Le ministère de l'Intérieur a publié en novembre 2026 le nombre de victimes de violences conjugales enregistrées par la police et la gendarmerie en 2025 : 285 000, 5 % de plus qu'en 2024. Plus de huit sur dix sont des femmes, et le chiffre monte de près de 10 % par an depuis 2016. Mais il ne compte que ce que la police voit. Quand le ministère interroge directement la population, seules 13 % des victimes disent avoir porté plainte. Et parmi les victimes enregistrées en 2025, près d'une sur trois signale des violences subies avant 2025 : elle vient seulement de les dire à la police. Quand le chiffre monte, il y a donc deux explications possibles : plus de violences, ou plus de victimes qui parlent. Ce chiffre seul ne peut pas trancher. La vidéo se termine par le 3919."),
       ("Avec", HB),
-      ("Relecture scientifique", f'Script relu et validé par {DPP}'),
       ("Source principale", f'<span class="crochet long">{a("ssmsi", "SSMSI, Interstats Info rapide, 5 novembre 2026")}</span>'),
       ("La limite", "Ni le chiffre enregistré ni l'enquête ne disent à eux seuls si les violences augmentent : le premier dépend de qui porte plainte, la seconde n'interroge qu'un échantillon de la population."),
       ("Thème", '<a href="violences.html">Violences sexistes et sexuelles</a>'),
