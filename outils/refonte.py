@@ -188,7 +188,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 <meta name="description" content="{desc}">
 <link rel="icon" href="{p}assets/logo/logo-jaune.png">
 {FONTS}
-<link rel="stylesheet" href="{p}style.css?v=20261209c">
+<link rel="stylesheet" href="{p}style.css?v=20261221">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -210,7 +210,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 </div></main>
 
 {footer(p)}
-<script src="{p}site.js?v=20261209c"></script>
+<script src="{p}site.js?v=20261221"></script>
 </body>
 </html>
 '''
