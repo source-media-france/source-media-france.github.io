@@ -451,6 +451,9 @@ CONTRIB = [
     # ajoutée le 15 décembre 2026 à la demande d'Hanna : relectrice de l'épisode 2 sur l'aide au développement
     dict(nom="Lisa Chauvet", titre="Professeure des Universités", etab="Université Paris 1 Panthéon-Sorbonne", liens=[("Site", "https://sites.google.com/site/lisachauvetdial/home")],
          relu=["aide-au-developpement-est-elle-inefficace.html"]),
+    # ajouté le 21 décembre 2026 à la demande d'Hanna : relecteur de la vidéo de Marine sur la pénalité de l'enfant
+    dict(nom="Emmanuel Valat", titre="Maître de conférences en économie", etab="Université Gustave Eiffel, laboratoire ERUDITE", liens=[("Site", "https://sites.google.com/site/emmanuelvalat/")],
+         relu=["penalite-de-l-enfant.html"]),
 ]
 VP = {v["page"]: v for v in V if v.get("page")}
 def video_contrib(page):

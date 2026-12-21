@@ -1456,6 +1456,7 @@ page("penalite-de-l-enfant.html", "Avoir un enfant, ça change votre salaire ?",
       ("La réponse", "Si vous êtes le père, non. Si vous êtes la mère, oui : cinq ans après la naissance de leur enfant, les mères gagnent environ un tiers de moins que ce qu'elles auraient gagné sans enfant. Les économistes appellent ça la pénalité de l'enfant."),
       ("Résumé", "En France, l'écart de salaire entre les femmes et les hommes a baissé : de 34 % en 1995 à 22 % aujourd'hui. L'essentiel de cet écart vient de ce que les femmes travaillent moins, et souvent dans des métiers et des secteurs moins bien rémunérés. Pourquoi travaillent-elles moins ? Une partie de la réponse se joue à la naissance d'un enfant. Des chercheurs ont suivi les mêmes salariés pendant des années, grâce aux déclarations de salaire des entreprises : cinq ans après la naissance, les mères gagnent environ un tiers de moins que des femmes sans enfant qui gagnaient à peu près la même chose avant. Dix ans après, l'écart s'est réduit, mais il est toujours là. Les mères les moins bien payées perdent le plus ; les pères, eux, ne perdent rien. Et ce n'est pas qu'en France : dans la plupart des 134 pays étudiés par d'autres chercheurs, l'emploi des femmes décroche à la naissance du premier enfant."),
       ("Avec", MT),
+      ("Relecture scientifique", 'Script relu et validé par <a class="chercheur" href="https://sites.google.com/site/emmanuelvalat/">Emmanuel Valat</a>, maître de conférences en économie, Université Gustave Eiffel (ERUDITE)'),
       ("Sources principales", '<span class="crochet long"><a href="https://doi.org/10.1177/00197939251342494">Pora et Wilner, 2025, ILR Review</a></span> <span class="crochet long"><a href="https://doi.org/10.1093/restud/rdae104">Kleven, Landais et Leite-Mariante, 2025, Review of Economic Studies</a></span> <span class="crochet long"><a href="https://www.insee.fr/fr/statistiques/8743657">Insee Focus n° 377, février 2026</a></span>'),
       ("La limite", "L'étude française suit des salariés du privé, de 1998 à 2015. Et pour comparer 134 pays, les chercheurs n'ont pu suivre les mêmes personnes dans le temps que dans quelques pays : ailleurs, ils comparent des femmes aux caractéristiques proches, avant et après une naissance."),
       ("Thème", '<a href="inegalites.html">Inégalités femmes-hommes</a>')],
@@ -1525,7 +1526,8 @@ page("penalite-de-l-enfant.html", "Avoir un enfant, ça change votre salaire ?",
        ["Pays comparés", "134", "d'après le script de Marine de Talancé ; Kleven, Landais et Leite-Mariante, 2025"],
        ["Baisse de l'emploi des mères par rapport aux pères, France", "26 %", "carte fournie par Marine de Talancé, d'après Kleven, Landais et Leite-Mariante, 2025 : moyenne sur les dix ans qui suivent le premier enfant ; non relu par nos soins dans l'article"],
      ])}''',
-     rel_simple("Marine de Talancé", "de la chercheuse"))
+     [("Écriture du script", "Marine de Talancé", "fait"), ("Relecture scientifique", "Emmanuel Valat", "fait"), ("Tournage et montage", "comité", "fait"),
+      ("Accord de la chercheuse sur la version montée", "Marine de Talancé", "fait")])
 
 # ---- 15. Taxe foncière à Paris : + 7 points ou + 52 % ? (Marine)
 T0, T1 = 13.5, 20.5          # taux communal de la taxe foncière à Paris, 2022 et 2023 (Insee Analyses n° 91)
