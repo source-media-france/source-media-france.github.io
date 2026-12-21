@@ -109,6 +109,7 @@ YT = {
     "un-million-un-milliard": "VWJ5YrGNSTY",
     "penalite-de-l-enfant": "uBkWEyt-t-U",
     "aide-au-developpement-c-est-quoi": "MB2hKlNI2CY",
+    "loyer-et-violences": "kKqGJDX30u4",
 }
 def en_ligne(v):
     """Une vidéo est « sortie » dès que son identifiant YouTube est dans YT."""
