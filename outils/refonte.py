@@ -487,7 +487,7 @@ for c in CONTRIB:
     </article>''')
 main = f'''  <p>SOURCE ? ne se fait pas qu'à cinq. Voici les chercheurs et chercheuses, hors du <a href="equipe.html">comité directeur</a>, qui ont prêté leur savoir à une vidéo : en relisant un script, en l'écrivant ou en venant le présenter. Chaque contribution est bénévole, et chaque nom est donné dans la description de la vidéo et sur sa page.</p>
 
-  {num(1, "Ils ont relu nos scripts")}
+  {num(1, "Ils ont relu nos scripts", "relecteurs")}
 
   <p>Avant le tournage, un spécialiste du sujet relit le script : il vérifie que les chiffres disent bien ce que dit la recherche, et que rien d'important ne manque.</p>
 
