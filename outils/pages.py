@@ -1565,9 +1565,9 @@ pp_qui = '''<div class="tuiles">
 
 page("points-ou-pourcentage.html", "Taxe foncière à Paris : + 7 points ou + 52 % ?",
      "Les deux. Le taux de la taxe foncière à Paris passe de 13,5 % à 20,5 % : 7 points de pourcentage de plus, ou 52 % de plus par rapport au taux de départ. Résumé, explication en images et source de la vidéo de Marine de Talancé.",
-     "Comprendre les chiffres · à paraître le vendredi 25 décembre",
+     "Comprendre les chiffres · à paraître le mercredi 23 décembre",
      "",
-     "à paraître le vendredi 25 décembre 2026",
+     "à paraître le mercredi 23 décembre 2026",
      [("La question", "En 2023, la taxe foncière à Paris a augmenté de 7 points, ou de 52 % : laquelle des deux affirmations est vraie ?"),
       ("La réponse", "Les deux. Le taux est passé de 13,5 % à 20,5 % : ça fait 7 points de pourcentage de plus (20,5 − 13,5), ou 52 % de plus par rapport au taux de départ (7 ÷ 13,5). C'est la même hausse, dite de deux façons."),
       ("Résumé", "En 2023, le taux de la taxe foncière à Paris est passé de 13,5 % à 20,5 %. Il y a deux façons de dire de combien il a augmenté. La première : la simple différence, 20,5 moins 13,5, soit 7 points de pourcentage. C'est un écart brut. La deuxième : on regarde comment le taux a évolué par rapport à son niveau de départ. 7 divisé par 13,5, ça fait à peu près la moitié : 52 %. C'est une évolution relative. Les deux sont justes, mais ne donnent pas du tout la même impression : 52 % paraît énorme, 7 points paraît modeste. Celui qui veut que la hausse paraisse petite dira peut-être 7 points ; celui qui veut qu'elle paraisse énorme dira peut-être 52 %. Aucun des deux ne ment. Alors, quand un taux bouge, demandez : en points, ou en pourcentage ?"),
@@ -1760,9 +1760,9 @@ apd_resultats = '''<div class="tuiles">
 
 page("aide-au-developpement-est-elle-inefficace.html", "L'aide au développement est-elle inefficace ?",
      "Ce n'est pas ce que disent les études récentes : en moyenne, les projets d'aide comptent pour les populations locales. Trois périodes de recherche, expliquées en images, avec les sources de la vidéo de Marin Ferry.",
-     "Aide au développement · épisode 2 · bientôt",
+     "Aide au développement · épisode 2 · à paraître le mardi 29 décembre",
      "",
-     PRETE,
+     "à paraître le mardi 29 décembre 2026",
      [("La question", "L'aide publique au développement est accusée d'être inutile. Ces accusations sont-elles fondées ?"),
       ("La réponse", "Ce n'est pas ce que disent les études récentes. Depuis une dizaine d'années, des données localisées projet par projet montrent qu'en moyenne l'aide réduit la mortalité infantile et la dénutrition, améliore l'accès à l'éducation et favorise l'activité des entreprises proches des projets."),
       ("Résumé", "« Dépenses inutiles », « gaspillage » : l'aide publique au développement est très fortement remise en cause depuis près d'un an. Or son efficacité est un des thèmes les plus étudiés en économie du développement. Ces travaux s'analysent en trois périodes. Des années 1970 au début des années 2000, la recherche étudie l'effet de l'aide sur la croissance, sans parvenir à un consensus : selon les études, l'effet est nul ou positif. Des années 2000 au milieu des années 2010, avec de meilleures données et de meilleures méthodes, les études trouvent des effets positifs, mais sous conditions : des pays mieux gouvernés, des pays plus vulnérables, des donateurs qui se coordonnent. Depuis dix ans, on dispose de données localisées pour chaque projet : en moyenne, l'aide réduit la mortalité infantile et la dénutrition, améliore l'accès à l'éducation, réduit les inégalités d'accès aux services publics et favorise l'activité des entreprises. Réduire l'aide est donc un choix politique : l'argument de son inefficacité ne correspond pas à ce que disent les études récentes."),
