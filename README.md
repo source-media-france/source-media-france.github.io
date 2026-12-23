@@ -10,7 +10,7 @@ C'est le « site de coulisses » décidé lors de la première réunion du comit
 
 ```
 index.html                 Accueil : ce qu'est SOURCE ?, le lancement, les trois questions
-videos/calendrier.html     Le calendrier des sorties (vidéos datées, puis « Bientôt »)
+videos/calendrier.html     Le calendrier des sorties (un mois à la fois, fiche au clic, puis « Bientôt »)
 videos/index.html          Toutes les séries
 videos/<thème>.html        Une page par série : le-media, comprendre-les-chiffres, immigration…
 videos/<vidéo>.html        Une page par vidéo

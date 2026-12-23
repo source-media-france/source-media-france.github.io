@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&family=Source+Sans+3:wght@400;700&family=Source+Serif+4:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=20261221">
+<link rel="stylesheet" href="../style.css?v=20261223">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -59,52 +59,297 @@
 
   <p>Toutes les sorties, jour par jour. Chaque vidéo a sa page, avec ses sources et ses données, et la vidéo elle-même dès sa sortie.</p>
 
-  <p class="cal-legende"><span class="cal-video en-ligne"><span class="cal-titre">En ligne</span></span> la vidéo est sortie : cliquez pour la voir avec ses sources <span class="cal-video a-venir"><span class="cal-titre">À venir</span></span> la date est prévue <span class="cal-pastille" aria-hidden="true"></span> aujourd'hui</p>
+  <h2><span class="num">1</span>Mois par mois</h2>
 
-  <h2><span class="num">1</span>Décembre 2026</h2>
+  <div class="cal-barre" role="group" aria-label="Choisir un mois" hidden>
+    <button type="button" class="cal-fleche" data-pas="-1" aria-label="Mois précédent">←</button>
+    <button type="button" data-mois="2026-12">Décembre 2026</button><button type="button" data-mois="2027-01">Janvier 2027</button>
+    <button type="button" class="cal-fleche" data-pas="1" aria-label="Mois suivant">→</button>
+  </div>
 
+  <p class="cal-legende">Cliquez sur une vidéo pour voir de quoi elle parle.<br><span class="cal-cle"><span class="cal-video en-ligne"><span class="cal-titre">En ligne</span></span> déjà sortie</span> <span class="cal-cle"><span class="cal-video a-venir"><span class="cal-titre">À venir</span></span> date prévue</span> <span class="cal-cle"><span class="cal-pastille" aria-hidden="true"></span> aujourd'hui</span></p>
+
+  <section class="cal-bloc" id="mois-2026-12" data-mois="2026-12" aria-label="Décembre 2026">
+  <h3 class="cal-nom">Décembre 2026</h3>
   <div class="cal">
     <div class="cal-entete" aria-hidden="true"><div>Lun.</div><div>Mar.</div><div>Mer.</div><div>Jeu.</div><div>Ven.</div><div>Sam.</div><div>Dim.</div></div>
     <div class="cal-grille">
       <div class="cal-jour hors" aria-hidden="true"></div>
-      <div class="cal-jour charge" data-jour="2026-12-01"><span class="cal-date"><span class="cal-jsem">mardi </span>1<sup>er</sup><span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="presentation-du-media.html" aria-label="Présentation du média, en ligne"><span class="cal-theme">Le média</span><span class="cal-titre">Présentation du média</span><span class="cal-qui">Hanna</span></a><a class="cal-video en-ligne" href="immigre-ou-etranger.html" aria-label="Immigré ou étranger : est-ce la même chose ?, en ligne"><span class="cal-theme">Immigration · ép. 1</span><span class="cal-titre">Immigré ou étranger : est-ce la même chose ?</span><span class="cal-qui">Marine</span></a><a class="cal-video en-ligne" href="dette-publique-c-est-quoi.html" aria-label="La dette publique, c'est quoi ?, en ligne"><span class="cal-theme">Dette publique · ép. 1</span><span class="cal-titre">La dette publique, c'est quoi ?</span><span class="cal-qui">Marin</span></a><a class="cal-video en-ligne" href="corruption-definition.html" aria-label="La corruption, c'est quoi ?, en ligne"><span class="cal-theme">Corruption · ép. 1</span><span class="cal-titre">La corruption, c'est quoi ?</span><span class="cal-qui">Andrea</span></a><a class="cal-video en-ligne" href="taille-des-classes.html" aria-label="Moins d'élèves par classe, ça marche ?, en ligne"><span class="cal-theme">Éducation</span><span class="cal-titre">Moins d'élèves par classe, ça marche ?</span><span class="cal-qui">Hanna</span></a></div>
+      <div class="cal-jour charge" data-jour="2026-12-01"><span class="cal-date"><span class="cal-jsem">mardi </span>1<sup>er</sup><span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="presentation-du-media.html" data-fiche="fiche-0" aria-label="Présentation du média, en ligne"><span class="cal-theme">Le média</span><span class="cal-titre">Présentation du média</span><span class="cal-qui">Hanna</span></a><a class="cal-video en-ligne" href="immigre-ou-etranger.html" data-fiche="fiche-1" aria-label="Immigré ou étranger : est-ce la même chose ?, en ligne"><span class="cal-theme">Immigration · ép. 1</span><span class="cal-titre">Immigré ou étranger : est-ce la même chose ?</span><span class="cal-qui">Marine</span></a><a class="cal-video en-ligne" href="dette-publique-c-est-quoi.html" data-fiche="fiche-2" aria-label="La dette publique, c'est quoi ?, en ligne"><span class="cal-theme">Dette publique · ép. 1</span><span class="cal-titre">La dette publique, c'est quoi ?</span><span class="cal-qui">Marin</span></a><a class="cal-video en-ligne" href="corruption-definition.html" data-fiche="fiche-3" aria-label="La corruption, c'est quoi ?, en ligne"><span class="cal-theme">Corruption · ép. 1</span><span class="cal-titre">La corruption, c'est quoi ?</span><span class="cal-qui">Andrea</span></a><a class="cal-video en-ligne" href="taille-des-classes.html" data-fiche="fiche-4" aria-label="Moins d'élèves par classe, ça marche ?, en ligne"><span class="cal-theme">Éducation</span><span class="cal-titre">Moins d'élèves par classe, ça marche ?</span><span class="cal-qui">Hanna</span></a></div>
       <div class="cal-jour vide" data-jour="2026-12-02"><span class="cal-date"><span class="cal-jsem">mercredi </span>2<span class="cal-mois"> décembre</span></span></div>
       <div class="cal-jour vide" data-jour="2026-12-03"><span class="cal-date"><span class="cal-jsem">jeudi </span>3<span class="cal-mois"> décembre</span></span></div>
       <div class="cal-jour vide" data-jour="2026-12-04"><span class="cal-date"><span class="cal-jsem">vendredi </span>4<span class="cal-mois"> décembre</span></span></div>
       <div class="cal-jour vide" data-jour="2026-12-05"><span class="cal-date"><span class="cal-jsem">samedi </span>5<span class="cal-mois"> décembre</span></span></div>
-      <div class="cal-jour" data-jour="2026-12-06"><span class="cal-date"><span class="cal-jsem">dimanche </span>6<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="moyenne-mediane.html" aria-label="Le Français « moyen » existe-t-il ?, en ligne"><span class="cal-theme">Comprendre les chiffres</span><span class="cal-titre">Le Français « moyen » existe-t-il ?</span><span class="cal-qui">Hanna</span></a></div>
-      <div class="cal-jour" data-jour="2026-12-07"><span class="cal-date"><span class="cal-jsem">lundi </span>7<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="tribunaux-specialises.html" aria-label="Tribunaux spécialisés dans les violences intrafamiliales : ce que l'Espagne a vu, en ligne"><span class="cal-theme">Violences sexistes et sexuelles</span><span class="cal-titre">Tribunaux spécialisés dans les violences intrafamiliales : ce que l'Espagne a vu</span><span class="cal-qui">Hanna</span></a></div>
+      <div class="cal-jour" data-jour="2026-12-06"><span class="cal-date"><span class="cal-jsem">dimanche </span>6<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="moyenne-mediane.html" data-fiche="fiche-5" aria-label="Le Français « moyen » existe-t-il ?, en ligne"><span class="cal-theme">Comprendre les chiffres</span><span class="cal-titre">Le Français « moyen » existe-t-il ?</span><span class="cal-qui">Hanna</span></a></div>
+      <div class="cal-jour" data-jour="2026-12-07"><span class="cal-date"><span class="cal-jsem">lundi </span>7<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="tribunaux-specialises.html" data-fiche="fiche-22" aria-label="Tribunaux spécialisés dans les violences intrafamiliales : ce que l'Espagne a vu, en ligne"><span class="cal-theme">Violences sexistes et sexuelles</span><span class="cal-titre">Tribunaux spécialisés dans les violences intrafamiliales : ce que l'Espagne a vu</span><span class="cal-qui">Hanna</span></a></div>
       <div class="cal-jour vide" data-jour="2026-12-08"><span class="cal-date"><span class="cal-jsem">mardi </span>8<span class="cal-mois"> décembre</span></span></div>
-      <div class="cal-jour" data-jour="2026-12-09"><span class="cal-date"><span class="cal-jsem">mercredi </span>9<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="migrant-ou-refugie.html" aria-label="Migrant ou réfugié : est-ce la même chose ?, en ligne"><span class="cal-theme">Immigration · ép. 2</span><span class="cal-titre">Migrant ou réfugié : est-ce la même chose ?</span><span class="cal-qui">Marine</span></a></div>
+      <div class="cal-jour" data-jour="2026-12-09"><span class="cal-date"><span class="cal-jsem">mercredi </span>9<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="migrant-ou-refugie.html" data-fiche="fiche-6" aria-label="Migrant ou réfugié : est-ce la même chose ?, en ligne"><span class="cal-theme">Immigration · ép. 2</span><span class="cal-titre">Migrant ou réfugié : est-ce la même chose ?</span><span class="cal-qui">Marine</span></a></div>
       <div class="cal-jour vide" data-jour="2026-12-10"><span class="cal-date"><span class="cal-jsem">jeudi </span>10<span class="cal-mois"> décembre</span></span></div>
-      <div class="cal-jour" data-jour="2026-12-11"><span class="cal-date"><span class="cal-jsem">vendredi </span>11<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="dette-publique-pourquoi-elle-augmente.html" aria-label="Pourquoi la dette publique augmente-t-elle ?, en ligne"><span class="cal-theme">Dette publique · ép. 2</span><span class="cal-titre">Pourquoi la dette publique augmente-t-elle ?</span><span class="cal-qui">Marin</span></a></div>
+      <div class="cal-jour" data-jour="2026-12-11"><span class="cal-date"><span class="cal-jsem">vendredi </span>11<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="dette-publique-pourquoi-elle-augmente.html" data-fiche="fiche-7" aria-label="Pourquoi la dette publique augmente-t-elle ?, en ligne"><span class="cal-theme">Dette publique · ép. 2</span><span class="cal-titre">Pourquoi la dette publique augmente-t-elle ?</span><span class="cal-qui">Marin</span></a></div>
       <div class="cal-jour vide" data-jour="2026-12-12"><span class="cal-date"><span class="cal-jsem">samedi </span>12<span class="cal-mois"> décembre</span></span></div>
-      <div class="cal-jour" data-jour="2026-12-13"><span class="cal-date"><span class="cal-jsem">dimanche </span>13<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="peut-on-mesurer-la-corruption.html" aria-label="Peut-on mesurer la corruption ?, en ligne"><span class="cal-theme">Corruption · ép. 2</span><span class="cal-titre">Peut-on mesurer la corruption ?</span><span class="cal-qui">Andrea</span></a></div>
+      <div class="cal-jour" data-jour="2026-12-13"><span class="cal-date"><span class="cal-jsem">dimanche </span>13<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="peut-on-mesurer-la-corruption.html" data-fiche="fiche-8" aria-label="Peut-on mesurer la corruption ?, en ligne"><span class="cal-theme">Corruption · ép. 2</span><span class="cal-titre">Peut-on mesurer la corruption ?</span><span class="cal-qui">Andrea</span></a></div>
       <div class="cal-jour vide" data-jour="2026-12-14"><span class="cal-date"><span class="cal-jsem">lundi </span>14<span class="cal-mois"> décembre</span></span></div>
-      <div class="cal-jour" data-jour="2026-12-15"><span class="cal-date"><span class="cal-jsem">mardi </span>15<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="un-million-un-milliard.html" aria-label="Un million, un milliard, en ligne"><span class="cal-theme">Comprendre les chiffres</span><span class="cal-titre">Un million, un milliard</span><span class="cal-qui">Hanna</span></a></div>
+      <div class="cal-jour" data-jour="2026-12-15"><span class="cal-date"><span class="cal-jsem">mardi </span>15<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="un-million-un-milliard.html" data-fiche="fiche-15" aria-label="Un million, un milliard, en ligne"><span class="cal-theme">Comprendre les chiffres</span><span class="cal-titre">Un million, un milliard</span><span class="cal-qui">Hanna</span></a></div>
       <div class="cal-jour vide" data-jour="2026-12-16"><span class="cal-date"><span class="cal-jsem">mercredi </span>16<span class="cal-mois"> décembre</span></span></div>
-      <div class="cal-jour" data-jour="2026-12-17"><span class="cal-date"><span class="cal-jsem">jeudi </span>17<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="penalite-de-l-enfant.html" aria-label="Avoir un enfant, ça change votre salaire ?, en ligne"><span class="cal-theme">Inégalités femmes-hommes</span><span class="cal-titre">Avoir un enfant, ça change votre salaire ?</span><span class="cal-qui">Marine</span></a></div>
+      <div class="cal-jour" data-jour="2026-12-17"><span class="cal-date"><span class="cal-jsem">jeudi </span>17<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="penalite-de-l-enfant.html" data-fiche="fiche-11" aria-label="Avoir un enfant, ça change votre salaire ?, en ligne"><span class="cal-theme">Inégalités femmes-hommes</span><span class="cal-titre">Avoir un enfant, ça change votre salaire ?</span><span class="cal-qui">Marine</span></a></div>
       <div class="cal-jour vide" data-jour="2026-12-18"><span class="cal-date"><span class="cal-jsem">vendredi </span>18<span class="cal-mois"> décembre</span></span></div>
-      <div class="cal-jour" data-jour="2026-12-19"><span class="cal-date"><span class="cal-jsem">samedi </span>19<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="aide-au-developpement-c-est-quoi.html" aria-label="L'aide publique au développement, c'est quoi ?, en ligne"><span class="cal-theme">Aide au développement · ép. 1</span><span class="cal-titre">L'aide publique au développement, c'est quoi ?</span><span class="cal-qui">Marin</span></a></div>
+      <div class="cal-jour" data-jour="2026-12-19"><span class="cal-date"><span class="cal-jsem">samedi </span>19<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="aide-au-developpement-c-est-quoi.html" data-fiche="fiche-12" aria-label="L'aide publique au développement, c'est quoi ?, en ligne"><span class="cal-theme">Aide au développement · ép. 1</span><span class="cal-titre">L'aide publique au développement, c'est quoi ?</span><span class="cal-qui">Marin</span></a></div>
       <div class="cal-jour vide" data-jour="2026-12-20"><span class="cal-date"><span class="cal-jsem">dimanche </span>20<span class="cal-mois"> décembre</span></span></div>
-      <div class="cal-jour" data-jour="2026-12-21"><span class="cal-date"><span class="cal-jsem">lundi </span>21<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="loyer-et-violences.html" aria-label="Le loyer protège-t-il des violences conjugales ?, en ligne"><span class="cal-theme">Violences sexistes et sexuelles</span><span class="cal-titre">Le loyer protège-t-il des violences conjugales ?</span><span class="cal-qui">Hanna</span></a></div>
+      <div class="cal-jour" data-jour="2026-12-21"><span class="cal-date"><span class="cal-jsem">lundi </span>21<span class="cal-mois"> décembre</span></span><a class="cal-video en-ligne" href="loyer-et-violences.html" data-fiche="fiche-23" aria-label="Le loyer protège-t-il des violences conjugales ?, en ligne"><span class="cal-theme">Violences sexistes et sexuelles</span><span class="cal-titre">Le loyer protège-t-il des violences conjugales ?</span><span class="cal-qui">Hanna</span></a></div>
       <div class="cal-jour vide" data-jour="2026-12-22"><span class="cal-date"><span class="cal-jsem">mardi </span>22<span class="cal-mois"> décembre</span></span></div>
-      <div class="cal-jour" data-jour="2026-12-23"><span class="cal-date"><span class="cal-jsem">mercredi </span>23<span class="cal-mois"> décembre</span></span><a class="cal-video a-venir" href="points-ou-pourcentage.html" aria-label="Taxe foncière à Paris : + 7 points ou + 52 % ?, à venir"><span class="cal-theme">Comprendre les chiffres</span><span class="cal-titre">Taxe foncière à Paris : + 7 points ou + 52 % ?</span><span class="cal-qui">Marine</span></a></div>
+      <div class="cal-jour" data-jour="2026-12-23"><span class="cal-date"><span class="cal-jsem">mercredi </span>23<span class="cal-mois"> décembre</span></span><a class="cal-video a-venir" href="points-ou-pourcentage.html" data-fiche="fiche-13" aria-label="Taxe foncière à Paris : + 7 points ou + 52 % ?, à venir"><span class="cal-theme">Comprendre les chiffres</span><span class="cal-titre">Taxe foncière à Paris : + 7 points ou + 52 % ?</span><span class="cal-qui">Marine</span></a></div>
       <div class="cal-jour vide" data-jour="2026-12-24"><span class="cal-date"><span class="cal-jsem">jeudi </span>24<span class="cal-mois"> décembre</span></span></div>
-      <div class="cal-jour" data-jour="2026-12-25"><span class="cal-date"><span class="cal-jsem">vendredi </span>25<span class="cal-mois"> décembre</span></span><span class="cal-video a-venir" aria-label="Pourquoi la corruption varie-t-elle d'un pays à l'autre ?, à venir"><span class="cal-theme">Corruption · ép. 3</span><span class="cal-titre">Pourquoi la corruption varie-t-elle d'un pays à l'autre ?</span><span class="cal-qui">Andrea</span></span></div>
+      <div class="cal-jour" data-jour="2026-12-25"><span class="cal-date"><span class="cal-jsem">vendredi </span>25<span class="cal-mois"> décembre</span></span><span class="cal-video a-venir" data-fiche="fiche-9" aria-label="Pourquoi la corruption varie-t-elle d'un pays à l'autre ?, à venir"><span class="cal-theme">Corruption · ép. 3</span><span class="cal-titre">Pourquoi la corruption varie-t-elle d'un pays à l'autre ?</span><span class="cal-qui">Andrea</span></span></div>
       <div class="cal-jour vide" data-jour="2026-12-26"><span class="cal-date"><span class="cal-jsem">samedi </span>26<span class="cal-mois"> décembre</span></span></div>
       <div class="cal-jour vide" data-jour="2026-12-27"><span class="cal-date"><span class="cal-jsem">dimanche </span>27<span class="cal-mois"> décembre</span></span></div>
-      <div class="cal-jour" data-jour="2026-12-28"><span class="cal-date"><span class="cal-jsem">lundi </span>28<span class="cal-mois"> décembre</span></span><a class="cal-video a-venir" href="ce-graphique-dit-il-la-verite.html" aria-label="Ce graphique dit-il la vérité ?, à venir"><span class="cal-theme">Comprendre les chiffres</span><span class="cal-titre">Ce graphique dit-il la vérité ?</span><span class="cal-qui">Hanna</span></a></div>
-      <div class="cal-jour" data-jour="2026-12-29"><span class="cal-date"><span class="cal-jsem">mardi </span>29<span class="cal-mois"> décembre</span></span><a class="cal-video a-venir" href="aide-au-developpement-est-elle-inefficace.html" aria-label="L'aide au développement est-elle inefficace ?, à venir"><span class="cal-theme">Aide au développement · ép. 2</span><span class="cal-titre">L'aide au développement est-elle inefficace ?</span><span class="cal-qui">Marin</span></a></div>
+      <div class="cal-jour" data-jour="2026-12-28"><span class="cal-date"><span class="cal-jsem">lundi </span>28<span class="cal-mois"> décembre</span></span><a class="cal-video a-venir" href="ce-graphique-dit-il-la-verite.html" data-fiche="fiche-16" aria-label="Ce graphique dit-il la vérité ?, à venir"><span class="cal-theme">Comprendre les chiffres</span><span class="cal-titre">Ce graphique dit-il la vérité ?</span><span class="cal-qui">Hanna</span></a></div>
+      <div class="cal-jour" data-jour="2026-12-29"><span class="cal-date"><span class="cal-jsem">mardi </span>29<span class="cal-mois"> décembre</span></span><a class="cal-video a-venir" href="aide-au-developpement-est-elle-inefficace.html" data-fiche="fiche-14" aria-label="L'aide au développement est-elle inefficace ?, à venir"><span class="cal-theme">Aide au développement · ép. 2</span><span class="cal-titre">L'aide au développement est-elle inefficace ?</span><span class="cal-qui">Marin</span></a></div>
       <div class="cal-jour vide" data-jour="2026-12-30"><span class="cal-date"><span class="cal-jsem">mercredi </span>30<span class="cal-mois"> décembre</span></span></div>
-      <div class="cal-jour" data-jour="2026-12-31"><span class="cal-date"><span class="cal-jsem">jeudi </span>31<span class="cal-mois"> décembre</span></span><span class="cal-video a-venir" aria-label="Les dépenses d'éducation en France, à venir"><span class="cal-theme">Éducation</span><span class="cal-titre">Les dépenses d'éducation en France</span><span class="cal-qui">Marine</span></span></div>
+      <div class="cal-jour" data-jour="2026-12-31"><span class="cal-date"><span class="cal-jsem">jeudi </span>31<span class="cal-mois"> décembre</span></span><span class="cal-video a-venir" data-fiche="fiche-10" aria-label="Les dépenses d'éducation en France, à venir"><span class="cal-theme">Éducation</span><span class="cal-titre">Les dépenses d'éducation en France</span><span class="cal-qui">Marine</span></span></div>
       <div class="cal-jour hors" aria-hidden="true"></div>
       <div class="cal-jour hors" aria-hidden="true"></div>
       <div class="cal-jour hors" aria-hidden="true"></div>
     </div>
   </div>
+  </section>
 
-  <h2><span class="num">2</span>Bientôt</h2>
+  <section class="cal-bloc" id="mois-2027-01" data-mois="2027-01" aria-label="Janvier 2027">
+  <h3 class="cal-nom">Janvier 2027</h3>
+  <p class="cal-rien">Les dates de janvier seront ajoutées ici. En attendant, voici <a href="#bientot">les prochaines vidéos</a>.</p>
+  <div class="cal">
+    <div class="cal-entete" aria-hidden="true"><div>Lun.</div><div>Mar.</div><div>Mer.</div><div>Jeu.</div><div>Ven.</div><div>Sam.</div><div>Dim.</div></div>
+    <div class="cal-grille">
+      <div class="cal-jour hors" aria-hidden="true"></div>
+      <div class="cal-jour hors" aria-hidden="true"></div>
+      <div class="cal-jour hors" aria-hidden="true"></div>
+      <div class="cal-jour hors" aria-hidden="true"></div>
+      <div class="cal-jour vide" data-jour="2027-01-01"><span class="cal-date"><span class="cal-jsem">vendredi </span>1<sup>er</sup><span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-02"><span class="cal-date"><span class="cal-jsem">samedi </span>2<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-03"><span class="cal-date"><span class="cal-jsem">dimanche </span>3<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-04"><span class="cal-date"><span class="cal-jsem">lundi </span>4<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-05"><span class="cal-date"><span class="cal-jsem">mardi </span>5<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-06"><span class="cal-date"><span class="cal-jsem">mercredi </span>6<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-07"><span class="cal-date"><span class="cal-jsem">jeudi </span>7<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-08"><span class="cal-date"><span class="cal-jsem">vendredi </span>8<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-09"><span class="cal-date"><span class="cal-jsem">samedi </span>9<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-10"><span class="cal-date"><span class="cal-jsem">dimanche </span>10<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-11"><span class="cal-date"><span class="cal-jsem">lundi </span>11<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-12"><span class="cal-date"><span class="cal-jsem">mardi </span>12<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-13"><span class="cal-date"><span class="cal-jsem">mercredi </span>13<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-14"><span class="cal-date"><span class="cal-jsem">jeudi </span>14<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-15"><span class="cal-date"><span class="cal-jsem">vendredi </span>15<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-16"><span class="cal-date"><span class="cal-jsem">samedi </span>16<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-17"><span class="cal-date"><span class="cal-jsem">dimanche </span>17<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-18"><span class="cal-date"><span class="cal-jsem">lundi </span>18<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-19"><span class="cal-date"><span class="cal-jsem">mardi </span>19<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-20"><span class="cal-date"><span class="cal-jsem">mercredi </span>20<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-21"><span class="cal-date"><span class="cal-jsem">jeudi </span>21<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-22"><span class="cal-date"><span class="cal-jsem">vendredi </span>22<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-23"><span class="cal-date"><span class="cal-jsem">samedi </span>23<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-24"><span class="cal-date"><span class="cal-jsem">dimanche </span>24<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-25"><span class="cal-date"><span class="cal-jsem">lundi </span>25<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-26"><span class="cal-date"><span class="cal-jsem">mardi </span>26<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-27"><span class="cal-date"><span class="cal-jsem">mercredi </span>27<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-28"><span class="cal-date"><span class="cal-jsem">jeudi </span>28<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-29"><span class="cal-date"><span class="cal-jsem">vendredi </span>29<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-30"><span class="cal-date"><span class="cal-jsem">samedi </span>30<span class="cal-mois"> janvier</span></span></div>
+      <div class="cal-jour vide" data-jour="2027-01-31"><span class="cal-date"><span class="cal-jsem">dimanche </span>31<span class="cal-mois"> janvier</span></span></div>
+    </div>
+  </div>
+  </section>
+
+  <template id="fiche-0">
+<img src="../assets/videos/presentation-du-media.jpg" alt="" width="600" height="1067">
+    <article class="carte">
+      <span class="format">Le média · sortie le mardi 1<sup>er</sup> décembre</span>
+      <h3><a href="presentation-du-media.html">Présentation du média</a></h3>
+      <p>Des chercheurs vont chercher la source de ce qu'on entend partout : un chiffre ou une actu, ce que la recherche en dit, et une minute pour le raconter, la source à l'écran.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://hannabony.com/">Hanna Bony</a></strong><span class="qui-titre">Doctorante en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="presentation-du-media.html">Voir la vidéo et ses sources</a></p>
+  </template>
+  <template id="fiche-1">
+<img src="../assets/videos/immigre-ou-etranger.jpg" alt="" width="600" height="1067">
+    <article class="carte">
+      <span class="format">Immigration · épisode 1 · sortie le mardi 1<sup>er</sup> décembre</span>
+      <h3><a href="immigre-ou-etranger.html">Immigré ou étranger : est-ce la même chose ?</a></h3>
+      <p>La différence entre immigré et étranger, selon l'Insee : on reste immigré toute sa vie, on cesse d'être étranger en devenant français.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://marinedetalance.weebly.com/">Marine de Talancé</a></strong><span class="qui-titre">Enseignante-chercheuse en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="immigre-ou-etranger.html">Voir la vidéo et ses sources</a></p>
+  </template>
+  <template id="fiche-2">
+<img src="../assets/videos/dette-publique-c-est-quoi.jpg" alt="" width="600" height="1067">
+    <article class="carte">
+      <span class="format">Dette publique · épisode 1 · sortie le mardi 1<sup>er</sup> décembre</span>
+      <h3><a href="dette-publique-c-est-quoi.html">La dette publique, c'est quoi ?</a></h3>
+      <p>Qui emprunte quand on parle de dette publique, et comment un déficit se transforme en dette.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://marinferry.github.io/">Marin Ferry</a></strong><span class="qui-titre">Enseignant-chercheur en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="dette-publique-c-est-quoi.html">Voir la vidéo et ses sources</a></p>
+  </template>
+  <template id="fiche-3">
+<img src="../assets/videos/corruption-definition.jpg" alt="" width="600" height="1067">
+    <article class="carte">
+      <span class="format">Corruption · épisode 1 · sortie le mardi 1<sup>er</sup> décembre</span>
+      <h3><a href="corruption-definition.html">La corruption, c'est quoi ?</a></h3>
+      <p>Utiliser le pouvoir lié à une fonction publique à des fins personnelles, en violation de règles en vigueur. Dans les sociétés démocratiques, elle prend trois formes : grande, bureaucratique et législative. Ces formes reflètent les institutions de chaque pays, et la frontière avec certaines pratiques légales est parfois floue.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://www.linkedin.com/in/andrearouchon/">Andrea Rouchon</a></strong><span class="qui-titre">Doctorant en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="corruption-definition.html">Voir la vidéo et ses sources</a></p>
+  </template>
+  <template id="fiche-4">
+<img src="../assets/videos/taille-des-classes.jpg" alt="" width="600" height="1067">
+    <article class="carte">
+      <span class="format">Éducation · sortie le mardi 1<sup>er</sup> décembre</span>
+      <h3><a href="taille-des-classes.html">Moins d'élèves par classe, ça marche ?</a></h3>
+      <p>Ce qu'ont montré le Tennessee et les CP dédoublés en France : ça aide les plus jeunes, surtout les plus défavorisés. Au lycée, personne n'a fait le test.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://hannabony.com/">Hanna Bony</a></strong><span class="qui-titre">Doctorante en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="taille-des-classes.html">Voir la vidéo et ses sources</a></p>
+  </template>
+  <template id="fiche-5">
+<img src="../assets/videos/moyenne-mediane.jpg" alt="" width="600" height="1067">
+    <article class="carte">
+      <span class="format">Comprendre les chiffres · sortie le dimanche 6 décembre</span>
+      <h3><a href="moyenne-mediane.html">Le Français « moyen » existe-t-il ?</a></h3>
+      <p>Pourquoi le salaire moyen n'est pas le salaire du milieu, avec les chiffres 2025 de l'Insee : la moyenne et la médiane.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://hannabony.com/">Hanna Bony</a></strong><span class="qui-titre">Doctorante en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="moyenne-mediane.html">Voir la vidéo et ses sources</a></p>
+  </template>
+  <template id="fiche-6">
+<img src="../assets/videos/migrant-ou-refugie.jpg" alt="" width="600" height="1067">
+    <article class="carte">
+      <span class="format">Immigration · épisode 2 · sortie le mercredi 9 décembre</span>
+      <h3><a href="migrant-ou-refugie.html">Migrant ou réfugié : est-ce la même chose ?</a></h3>
+      <p>Pourquoi « migrant » est un mot large et « réfugié » un statut précis, défini par la Convention de Genève de 1951.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://marinedetalance.weebly.com/">Marine de Talancé</a></strong><span class="qui-titre">Enseignante-chercheuse en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="migrant-ou-refugie.html">Voir la vidéo et ses sources</a></p>
+  </template>
+  <template id="fiche-7">
+<img src="../assets/videos/dette-publique-pourquoi-elle-augmente.jpg" alt="" width="600" height="1067">
+    <article class="carte">
+      <span class="format">Dette publique · épisode 2 · sortie le vendredi 11 décembre</span>
+      <h3><a href="dette-publique-pourquoi-elle-augmente.html">Pourquoi la dette publique augmente-t-elle ?</a></h3>
+      <p>La différence entre le déficit et la dette, et pourquoi la dette monte tant que le déficit dépasse ce qui est remboursé : l'image de la baignoire.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://marinferry.github.io/">Marin Ferry</a></strong><span class="qui-titre">Enseignant-chercheur en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="dette-publique-pourquoi-elle-augmente.html">Voir la vidéo et ses sources</a></p>
+  </template>
+  <template id="fiche-8">
+<img src="../assets/videos/peut-on-mesurer-la-corruption.jpg" alt="" width="600" height="1067">
+    <article class="carte">
+      <span class="format">Corruption · épisode 2 · sortie le dimanche 13 décembre</span>
+      <h3><a href="peut-on-mesurer-la-corruption.html">Peut-on mesurer la corruption ?</a></h3>
+      <p>On ne mesure jamais la corruption en entier, mais on en mesure des traces : des avis, des pots-de-vin déclarés, de l'argent qui n'arrive pas, des routes qui coûtent moins que prévu.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://www.linkedin.com/in/andrearouchon/">Andrea Rouchon</a></strong><span class="qui-titre">Doctorant en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="peut-on-mesurer-la-corruption.html">Voir la vidéo et ses sources</a></p>
+  </template>
+  <template id="fiche-9">
+
+    <article class="carte a-venir">
+      <span class="format">Corruption · épisode 3 · à paraître le vendredi 25 décembre</span>
+      <h3>Pourquoi la corruption varie-t-elle d'un pays à l'autre ?</h3>
+      <p class="gris">Le résumé sera disponible à la date de sortie.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://www.linkedin.com/in/andrearouchon/">Andrea Rouchon</a></strong><span class="qui-titre">Doctorant en économie · Université Gustave Eiffel</span></p>
+    </article>
+
+  </template>
+  <template id="fiche-10">
+
+    <article class="carte a-venir">
+      <span class="format">Éducation · à paraître le jeudi 31 décembre</span>
+      <h3>Les dépenses d'éducation en France</h3>
+      <p class="gris">Combien la France dépense pour l'école, et ce que la recherche en dit.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://marinedetalance.weebly.com/">Marine de Talancé</a></strong><span class="qui-titre">Enseignante-chercheuse en économie · Université Gustave Eiffel</span></p>
+    </article>
+
+  </template>
+  <template id="fiche-11">
+<img src="../assets/videos/penalite-de-l-enfant.jpg" alt="" width="600" height="1067">
+    <article class="carte">
+      <span class="format">Inégalités femmes-hommes · sortie le jeudi 17 décembre</span>
+      <h3><a href="penalite-de-l-enfant.html">Avoir un enfant, ça change votre salaire ?</a></h3>
+      <p>Après une naissance, le salaire des mères décroche et celui des pères ne bouge pas : c'est la pénalité de l'enfant, mesurée en France et dans 134 pays.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://marinedetalance.weebly.com/">Marine de Talancé</a></strong><span class="qui-titre">Enseignante-chercheuse en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="penalite-de-l-enfant.html">Voir la vidéo et ses sources</a></p>
+  </template>
+  <template id="fiche-12">
+<img src="../assets/videos/aide-au-developpement-c-est-quoi.jpg" alt="" width="600" height="1067">
+    <article class="carte">
+      <span class="format">Aide au développement · épisode 1 · sortie le samedi 19 décembre</span>
+      <h3><a href="aide-au-developpement-c-est-quoi.html">L'aide publique au développement, c'est quoi ?</a></h3>
+      <p>De l'argent public, donné ou prêté par des pays riches à des pays plus pauvres : d'où il vient, par où il passe, et ce qu'il pèse dans le budget.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://marinferry.github.io/">Marin Ferry</a></strong><span class="qui-titre">Enseignant-chercheur en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="aide-au-developpement-c-est-quoi.html">Voir la vidéo et ses sources</a></p>
+  </template>
+  <template id="fiche-13">
+
+    <article class="carte">
+      <span class="format">Comprendre les chiffres · à paraître le mercredi 23 décembre</span>
+      <h3><a href="points-ou-pourcentage.html">Taxe foncière à Paris : + 7 points ou + 52 % ?</a></h3>
+      <p>Le taux de la taxe foncière à Paris est passé de 13,5 % à 20,5 % : 7 points de plus, ou 52 % de plus. La même hausse, dite de deux façons.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://marinedetalance.weebly.com/">Marine de Talancé</a></strong><span class="qui-titre">Enseignante-chercheuse en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="points-ou-pourcentage.html">Lire la page et ses sources</a></p>
+  </template>
+  <template id="fiche-14">
+
+    <article class="carte">
+      <span class="format">Aide au développement · épisode 2 · à paraître le mardi 29 décembre</span>
+      <h3><a href="aide-au-developpement-est-elle-inefficace.html">L'aide au développement est-elle inefficace ?</a></h3>
+      <p>Cinquante ans de recherche en trois périodes : pas de consensus d'abord, des effets sous conditions ensuite, puis des études projet par projet qui montrent que l'aide compte.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://marinferry.github.io/">Marin Ferry</a></strong><span class="qui-titre">Enseignant-chercheur en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="aide-au-developpement-est-elle-inefficace.html">Lire la page et ses sources</a></p>
+  </template>
+  <template id="fiche-15">
+<img src="../assets/videos/un-million-un-milliard.jpg" alt="" width="600" height="1067">
+    <article class="carte">
+      <span class="format">Comprendre les chiffres · sortie le mardi 15 décembre</span>
+      <h3><a href="un-million-un-milliard.html">Un million, un milliard</a></h3>
+      <p>Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, puis les 54 milliards du budget 2027 ramenés à chaque habitant.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://hannabony.com/">Hanna Bony</a></strong><span class="qui-titre">Doctorante en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="un-million-un-milliard.html">Voir la vidéo et ses sources</a></p>
+  </template>
+  <template id="fiche-16">
+
+    <article class="carte">
+      <span class="format">Comprendre les chiffres · à paraître le lundi 28 décembre</span>
+      <h3><a href="ce-graphique-dit-il-la-verite.html">Ce graphique dit-il la vérité ?</a></h3>
+      <p>Avant de croire un graphique, deux questions : d'où part l'échelle, et quelle durée il montre. Avec le chômage, sur un an puis sur dix ans.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://hannabony.com/">Hanna Bony</a></strong><span class="qui-titre">Doctorante en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="ce-graphique-dit-il-la-verite.html">Lire la page et ses sources</a></p>
+  </template>
+  <template id="fiche-22">
+<img src="../assets/videos/tribunaux-specialises.jpg" alt="" width="600" height="1067">
+    <article class="carte">
+      <span class="format">Violences sexistes et sexuelles · sortie le lundi 7 décembre</span>
+      <h3><a href="tribunaux-specialises.html">Tribunaux spécialisés dans les violences intrafamiliales : ce que l'Espagne a vu</a></h3>
+      <p>En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://hannabony.com/">Hanna Bony</a></strong><span class="qui-titre">Doctorante en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="tribunaux-specialises.html">Voir la vidéo et ses sources</a></p>
+  </template>
+  <template id="fiche-23">
+<img src="../assets/videos/loyer-et-violences.jpg" alt="" width="600" height="1067">
+    <article class="carte">
+      <span class="format">Violences sexistes et sexuelles · sortie le lundi 21 décembre</span>
+      <h3><a href="loyer-et-violences.html">Le loyer protège-t-il des violences conjugales ?</a></h3>
+      <p>Ce qu'une étude sur San Francisco a trouvé : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences.</p>
+      <p class="avec">Avec <strong><a class="chercheur" href="https://hannabony.com/">Hanna Bony</a></strong><span class="qui-titre">Doctorante en économie · Université Gustave Eiffel</span></p>
+    </article>
+<p><a class="fiche-lien" href="loyer-et-violences.html">Voir la vidéo et ses sources</a></p>
+  </template>
+
+  <h2 id="bientot"><span class="num">2</span>Bientôt</h2>
 
   <p>Ces vidéos sont écrites ou tournées. Leur date de sortie sera ajoutée ici.</p>
 
@@ -149,6 +394,6 @@
   <p>Une erreur dans une vidéo ? <a href="../corrections.html">Signalez-la</a>. Vous êtes chercheur ou chercheuse ? <a href="../contribuer.html">Proposez un script</a>.</p>
   <p class="meta">Site de coulisses de SOURCE ? · <a href="../contact.html">contact</a></p>
 </div></footer>
-<script src="../site.js?v=20261221"></script>
+<script src="../site.js?v=20261223"></script>
 </body>
 </html>

@@ -188,7 +188,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 <meta name="description" content="{desc}">
 <link rel="icon" href="{p}assets/logo/logo-jaune.png">
 {FONTS}
-<link rel="stylesheet" href="{p}style.css?v=20261221">
+<link rel="stylesheet" href="{p}style.css?v=20261223">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -210,7 +210,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 </div></main>
 
 {footer(p)}
-<script src="{p}site.js?v=20261221"></script>
+<script src="{p}site.js?v=20261223"></script>
 </body>
 </html>
 '''
@@ -222,8 +222,12 @@ def num(i, t, ident=None):
     return f'<h2{idattr}><span class="num">{i}</span>{t}</h2>'
 
 # ------------------------------------------------------------------ 1. Calendrier
-# Une grille par mois (lundi → dimanche). Sur téléphone, site.js n'y touche pas : le CSS la
-# transforme en liste des seuls jours qui ont une vidéo. Le jour J est marqué par site.js.
+# Une grille par mois (lundi → dimanche). Sur téléphone, le CSS la transforme en liste des seuls
+# jours qui ont une vidéo. site.js n'affiche qu'un mois à la fois (boutons des mois et flèches),
+# marque le jour J et ouvre la fiche d'une vidéo au clic. Sans JavaScript : tous les mois à la
+# suite, et chaque vidéo mène à sa page.
+# Les mois vont du premier au dernier mois daté, et au moins jusqu'à MOIS_OUVERT.
+MOIS_OUVERT = (2027, 1)
 JOURS_COURTS = ["Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam.", "Dim."]
 def etiquette_cal(v):
     theme = TH[v["th"]][0] + (f" · ép. {v['ep']}" if v.get("ep") else "")
@@ -232,8 +236,19 @@ def etiquette_cal(v):
     nom = PERS[v["a"]][0].split()[0] if v.get("a") else ""
     corps = f'<span class="cal-theme">{theme}</span><span class="cal-titre">{v["t"]}</span>' + (f'<span class="cal-qui">{nom}</span>' if nom else "")
     if v.get("page"):
-        return f'<a class="cal-video {etat}" href="{v["page"]}" aria-label="{v["t"]}, {aide}">{corps}</a>'
-    return f'<span class="cal-video {etat}" aria-label="{v["t"]}, {aide}">{corps}</span>'
+        return f'<a class="cal-video {etat}" href="{v["page"]}" data-fiche="fiche-{V.index(v)}" aria-label="{v["t"]}, {aide}">{corps}</a>'
+    return f'<span class="cal-video {etat}" data-fiche="fiche-{V.index(v)}" aria-label="{v["t"]}, {aide}">{corps}</span>'
+def fiche_cal(v):
+    """Ce qui s'ouvre au clic dans le calendrier : la carte de la vidéo, sa miniature si elle est sortie, le lien vers sa page."""
+    img = f'<img src="../assets/videos/{v["page"][:-5]}.jpg" alt="" width="600" height="1067">' if en_ligne(v) else ""
+    lien = ""
+    if v.get("page"):
+        lien = f'<p><a class="fiche-lien" href="{v["page"]}">{"Voir la vidéo et ses sources" if en_ligne(v) else "Lire la page et ses sources"}</a></p>'
+    return f'''  <template id="fiche-{V.index(v)}">
+{img}
+{carte(v, montrer_theme=True, vide="Le résumé sera disponible à la date de sortie.")}
+{lien}
+  </template>'''
 def grille_mois(annee, mois):
     premier = datetime.date(annee, mois, 1)
     debut = premier - datetime.timedelta(days=premier.weekday())
@@ -260,18 +275,40 @@ def grille_mois(annee, mois):
 {chr(10).join(cases)}
     </div>
   </div>'''
-mois_cal = sorted({(int(v["date"][:4]), int(v["date"][5:7])) for v in V if v.get("date")})
-blocs_mois = []
-for i, (an, mo) in enumerate(mois_cal, start=1):
-    blocs_mois.append(f'  {num(i, MOIS[mo-1].capitalize() + " " + str(an))}\n\n{grille_mois(an, mo)}')
-legende = '''  <p class="cal-legende"><span class="cal-video en-ligne"><span class="cal-titre">En ligne</span></span> la vidéo est sortie : cliquez pour la voir avec ses sources <span class="cal-video a-venir"><span class="cal-titre">À venir</span></span> la date est prévue <span class="cal-pastille" aria-hidden="true"></span> aujourd'hui</p>'''
+dates_mois = sorted({(int(v["date"][:4]), int(v["date"][5:7])) for v in V if v.get("date")})
+mois_cal = [dates_mois[0]]
+while mois_cal[-1] < max(dates_mois[-1], MOIS_OUVERT):
+    an, mo = mois_cal[-1]
+    mois_cal.append((an + (mo == 12), mo % 12 + 1))
+blocs_mois, boutons_mois = [], []
+for an, mo in mois_cal:
+    cle, nom_mois = f"{an}-{mo:02d}", f"{MOIS[mo-1].capitalize()} {an}"
+    vide_mois = "" if (an, mo) in dates_mois else f'\n  <p class="cal-rien">Les dates de {MOIS[mo-1]} seront ajoutées ici. En attendant, voici <a href="#bientot">les prochaines vidéos</a>.</p>'
+    boutons_mois.append(f'<button type="button" data-mois="{cle}">{nom_mois}</button>')
+    blocs_mois.append(f'''  <section class="cal-bloc" id="mois-{cle}" data-mois="{cle}" aria-label="{nom_mois}">
+  <h3 class="cal-nom">{nom_mois}</h3>{vide_mois}
+{grille_mois(an, mo)}
+  </section>''')
+barre_mois = f'''  <div class="cal-barre" role="group" aria-label="Choisir un mois" hidden>
+    <button type="button" class="cal-fleche" data-pas="-1" aria-label="Mois précédent">←</button>
+    {"".join(boutons_mois)}
+    <button type="button" class="cal-fleche" data-pas="1" aria-label="Mois suivant">→</button>
+  </div>'''
+fiches_cal = chr(10).join(fiche_cal(v) for v in V if v.get("date"))
+legende = '''  <p class="cal-legende">Cliquez sur une vidéo pour voir de quoi elle parle.<br><span class="cal-cle"><span class="cal-video en-ligne"><span class="cal-titre">En ligne</span></span> déjà sortie</span> <span class="cal-cle"><span class="cal-video a-venir"><span class="cal-titre">À venir</span></span> date prévue</span> <span class="cal-cle"><span class="cal-pastille" aria-hidden="true"></span> aujourd'hui</span></p>'''
 main = f'''  <p>Toutes les sorties, jour par jour. Chaque vidéo a sa page, avec ses sources et ses données, et la vidéo elle-même dès sa sortie.</p>
+
+  {num(1, "Mois par mois")}
+
+{barre_mois}
 
 {legende}
 
 {(chr(10) + chr(10)).join(blocs_mois)}
 
-  {num(len(mois_cal) + 1, "Bientôt")}
+{fiches_cal}
+
+  {num(2, "Bientôt", "bientot")}
 
   <p>Ces vidéos sont écrites ou tournées. Leur date de sortie sera ajoutée ici.</p>
 
