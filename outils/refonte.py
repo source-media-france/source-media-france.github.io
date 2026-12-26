@@ -60,7 +60,7 @@ V = [
       x="La différence entre le déficit et la dette, et pourquoi la dette monte tant que le déficit dépasse ce qui est remboursé : l'image de la baignoire."),
  dict(t="Peut-on mesurer la corruption ?", th="corruption", ep=2, date="2026-12-13", page="peut-on-mesurer-la-corruption.html", a="AR",
       x="On ne mesure jamais la corruption en entier, mais on en mesure des traces : des avis, des pots-de-vin déclarés, de l'argent qui n'arrive pas, des routes qui coûtent moins que prévu."),
- dict(t="Pourquoi la corruption varie-t-elle d'un pays à l'autre ?", th="corruption", ep=3, date="2026-12-25", a="AR", x=""),
+ dict(t="Pourquoi la corruption varie-t-elle d'un pays à l'autre ?", th="corruption", ep=3, a="AR", x=""),
  dict(t="Les dépenses d'éducation en France", th="education", date="2026-12-31", a="MT",
       x="Combien la France dépense pour l'école, et ce que la recherche en dit."),
  # calendrier voté à la réunion du 14 décembre 2026 (reunions/2026-12-14-reunion-4)
@@ -109,6 +109,7 @@ YT = {
     "penalite-de-l-enfant": "uBkWEyt-t-U",
     "aide-au-developpement-c-est-quoi": "MB2hKlNI2CY",
     "loyer-et-violences": "kKqGJDX30u4",
+    "points-ou-pourcentage": "oOZDuaOLS5s",
 }
 def en_ligne(v):
     """Une vidéo est « sortie » dès que son identifiant YouTube est dans YT."""

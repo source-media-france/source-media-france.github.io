@@ -1565,9 +1565,9 @@ pp_qui = '''<div class="tuiles">
 
 page("points-ou-pourcentage.html", "Taxe foncière à Paris : + 7 points ou + 52 % ?",
      "Les deux. Le taux de la taxe foncière à Paris passe de 13,5 % à 20,5 % : 7 points de pourcentage de plus, ou 52 % de plus par rapport au taux de départ. Résumé, explication en images et source de la vidéo de Marine de Talancé.",
-     "Comprendre les chiffres · à paraître le mercredi 23 décembre",
+     "Comprendre les chiffres · sortie le mercredi 23 décembre",
      "",
-     "à paraître le mercredi 23 décembre 2026",
+     "sortie le mercredi 23 décembre 2026",
      [("La question", "En 2023, la taxe foncière à Paris a augmenté de 7 points, ou de 52 % : laquelle des deux affirmations est vraie ?"),
       ("La réponse", "Les deux. Le taux est passé de 13,5 % à 20,5 % : ça fait 7 points de pourcentage de plus (20,5 − 13,5), ou 52 % de plus par rapport au taux de départ (7 ÷ 13,5). C'est la même hausse, dite de deux façons."),
       ("Résumé", "En 2023, le taux de la taxe foncière à Paris est passé de 13,5 % à 20,5 %. Il y a deux façons de dire de combien il a augmenté. La première : la simple différence, 20,5 moins 13,5, soit 7 points de pourcentage. C'est un écart brut. La deuxième : on regarde comment le taux a évolué par rapport à son niveau de départ. 7 divisé par 13,5, ça fait à peu près la moitié : 52 %. C'est une évolution relative. Les deux sont justes, mais ne donnent pas du tout la même impression : 52 % paraît énorme, 7 points paraît modeste. Celui qui veut que la hausse paraisse petite dira peut-être 7 points ; celui qui veut qu'elle paraisse énorme dira peut-être 52 %. Aucun des deux ne ment. Alors, quand un taux bouge, demandez : en points, ou en pourcentage ?"),
