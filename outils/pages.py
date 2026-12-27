@@ -20,6 +20,7 @@ EXPL = {
  "migrant-ou-refugie.html": "Pourquoi « migrant » est un mot large et « réfugié » un statut précis, défini par la Convention de Genève de 1951.",
  "un-million-un-milliard.html": "Entre un million et un milliard, tout est multiplié par mille : de la France à la Lune, puis les 54 milliards du budget 2027 ramenés à chaque habitant.",
  "peut-on-mesurer-la-corruption.html": "On ne mesure jamais la corruption en entier, mais on en mesure des traces : des avis, des pots-de-vin déclarés, de l'argent qui n'arrive pas, des routes qui coûtent moins que prévu.",
+ "pourquoi-la-corruption-varie.html": "La richesse compte, mais pas seulement : à revenu égal, les écarts restent grands. L'État de droit, l'éducation ou une démocratie ancienne reviennent souvent, mais ce sont surtout des corrélations.",
  "ce-graphique-dit-il-la-verite.html": "Avant de croire un graphique, deux questions : d'où part l'échelle, et quelle durée il montre. Avec le chômage, sur un an puis sur dix ans.",
  "penalite-de-l-enfant.html": "Après une naissance, le salaire des mères décroche et celui des pères ne bouge pas : c'est la pénalité de l'enfant, mesurée en France et dans 134 pays.",
  "points-ou-pourcentage.html": "Le taux de la taxe foncière à Paris est passé de 13,5 % à 20,5 % : 7 points de plus, ou 52 % de plus. La même hausse, dite de deux façons.",
@@ -572,7 +573,7 @@ page("moyenne-mediane.html", "Le Français « moyen » existe-t-il ?",
      "Le salaire moyen dans le privé est de 2 797 euros net, le salaire médian de 2 238 euros : la moyenne n'est pas le milieu. Résumé, formules, exemples et sources de la vidéo de Hanna Bony.",
      "Comprendre les chiffres · sortie le dimanche 6 décembre",
      "L'Insee vient de publier le salaire moyen dans le privé : deux mille sept cent quatre-vingt-dix-sept euros net par mois. Vous gagnez moins ? Vous êtes comme la majorité des salariés.",
-     "sortie le dimanche 6 décembre 2026 · carrousel le lundi 7 décembre",
+     "sortie le dimanche 6 décembre 2026 · carrousel le mardi 8 décembre",
      [("La question", "Quand on dit « salaire moyen », est-ce que la moitié des gens gagnent moins ?"),
       ("La réponse", "Non. La moyenne n'est pas le milieu. Le milieu, c'est la médiane, et elle est nettement plus basse : plus de la moitié des salariés gagnent moins que le salaire moyen."),
       ("Résumé", "L'Insee a publié en octobre 2026 le salaire moyen dans le secteur privé en 2025 : 2 797 euros net par mois, en équivalent temps plein. Une moyenne, c'est tous les salaires additionnés, puis divisés par le nombre de salariés : les très hauts salaires tirent le résultat vers le haut. L'autre chiffre, c'est la médiane, le salaire du milieu : la moitié des salariés gagne moins, la moitié gagne plus. Elle est de 2 238 euros, soit 559 euros de moins que la moyenne. C'est la médiane qui dit où l'on se situe par rapport aux autres. Quand on vous parle du Français moyen, demandez : la moyenne, ou le milieu ?"),
@@ -955,7 +956,7 @@ page("tribunaux-specialises.html", "Tribunaux spécialisés dans les violences i
      "La loi intégrale crée un tribunal des violences sexuelles et intrafamiliales. En Espagne, les tribunaux spécialisés ont fait monter les plaintes et accéléré les jugements, sans mieux protéger des violences les plus graves. Résumé, schémas et sources de la vidéo de Hanna Bony.",
      "Violences sexistes et sexuelles · sortie le lundi 7 décembre",
      "",
-     "sortie le lundi 7 décembre 2026 · carrousel le mardi 8 décembre · script relu et validé par Daniel Pérez-Parra (IRD)",
+     "sortie le lundi 7 décembre 2026 · carrousel le mercredi 9 décembre · script relu et validé par Daniel Pérez-Parra (IRD)",
      [("La question", "La loi intégrale crée un tribunal spécialisé pour les violences sexuelles et intrafamiliales. L'Espagne en a depuis vingt ans : qu'est-ce que ça a changé ?"),
       ("La réponse", "Plus de plaintes, jugées plus vite. Pas plus de protection, du moins en Espagne."),
       ("Résumé", "La loi intégrale, adoptée par l'Assemblée nationale le 13 octobre 2026 et en cours d'examen au Sénat, crée un tribunal des violences sexuelles et intrafamiliales. L'Espagne a des tribunaux spécialisés depuis vingt ans, ouverts petit à petit, district par district. Des économistes ont comparé les districts qui en avaient un à ceux qui n'en avaient pas encore. Là où le tribunal ouvre, les plaintes augmentent de 28 %, sans que la justice en abandonne davantage : ce ne sont pas de fausses plaintes. Les affaires sont aussi jugées beaucoup plus vite : de 38 à 66 % de délai en moins selon l'article publié. Mais sur la protection des victimes, l'étude ne voit pas de changement : pas plus d'ordonnances de protection, pas moins de violences graves, et pas d'effet net sur les homicides. La vidéo se termine par le 3919."),
@@ -1196,9 +1197,9 @@ dix_ans = svg("g3", "Taux de chômage au troisième trimestre : environ 10 % en 
 
 page("ce-graphique-dit-il-la-verite.html", "Ce graphique dit-il la vérité ?",
      "Avec les deux mêmes chiffres du chômage, 7,8 % et 8,2 %, on peut dessiner un graphique où il explose et un autre où il bouge à peine. Deux choses à regarder : d'où part l'échelle, et quelle durée il montre. Résumé, graphiques et sources de la vidéo de Hanna Bony.",
-     "Comprendre les chiffres · à paraître le lundi 28 décembre",
+     "Comprendre les chiffres · à paraître le dimanche 27 décembre",
      "",
-     "à paraître le lundi 28 décembre 2026",
+     "à paraître le dimanche 27 décembre 2026",
      [("La question", "Le chômage passe de 7,8 % à 8,2 % en un an. Est-ce qu'il explose ?"),
       ("La réponse", "Ça dépend du graphique qu'on vous montre. Avant de le croire, regardez deux choses : d'où part l'échelle, et quelle durée il montre."),
       ("Résumé", "Au troisième trimestre 2026, le chômage est à 8,2 % ; un an plus tôt, il était à 7,8 %. Avec ces deux chiffres, on peut dessiner deux graphiques. Sur le premier, la barre de 2026 est trois fois plus haute que celle de 2025 : on dirait que le chômage a triplé. Sur le second, les deux barres font presque la même taille. La seule différence, c'est l'échelle : sur le premier, elle part de 7,6 ; sur le second, de 0. Le vrai écart, c'est 0,4 point, soit 150 000 chômeurs de plus en un an : ce n'est pas rien, mais ce n'est pas trois fois plus. Autre piège, la durée : sur un an, le chômage monte ; dix ans plus tôt, il était autour de 10 %. Sur dix ans, il a baissé."),
@@ -1292,7 +1293,7 @@ page("peut-on-mesurer-la-corruption.html", "Peut-on mesurer la corruption ?",
       ("Avec", AR_L),
       ("Sources principales", f'<span class="crochet long"><a href="https://www.transparency.org/en/cpi/2025">Transparency International, Indice de perception de la corruption 2025</a></span> <span class="crochet long"><a href="https://doi.org/10.1146/annurev-economics-080511-110917">Olken et Pande, 2012, Annual Review of Economics</a></span>'),
       ("La limite", "Chaque exemple de la vidéo mesure une forme précise de corruption, dans un pays et à une époque donnés : aucun ne donne un chiffre global. La vidéo ne dit pas non plus pourquoi la corruption varie d'un pays à l'autre : c'est l'épisode 3."),
-      ("Thème", '<a href="corruption.html">Corruption</a> · épisode 2 · avant : <a href="corruption-definition.html">la corruption, c\'est quoi ?</a>')],
+      ("Thème", '<a href="corruption.html">Corruption</a> · épisode 2 · avant : <a href="corruption-definition.html">la corruption, c\'est quoi ?</a> · après : <a href="pourquoi-la-corruption-varie.html">pourquoi varie-t-elle d\'un pays à l\'autre ?</a>')],
      f'''<p class="chapeau">66 sur 100 : c'est la note de la France dans l'Indice de perception de la corruption 2025, publié par Transparency International <span class="crochet">Transparency International, février 2026</span>. Mais la corruption se fait en cachette. Comment peut-on noter quelque chose que ceux qui sont au courant cherchent à cacher ?</p>
 
   <figure class="figure">
@@ -1344,7 +1345,7 @@ page("peut-on-mesurer-la-corruption.html", "Peut-on mesurer la corruption ?",
     <figcaption>En moyenne, environ 24 % des dépenses déclarées ne correspondent à rien de ce que les ingénieurs ont trouvé.<span class="src">[Olken, 2007, Journal of Political Economy]</span></figcaption>
   </figure>
 
-  <p>Alors, peut-on mesurer la corruption ? Oui, mais jamais en entier. On en mesure des traces, avec des méthodes aussi variées que la corruption elle-même, et chacune a des limites qu'il faut garder en tête. Reste une autre question : pourquoi la corruption semble-t-elle varier autant d'un pays à l'autre ? C'est le sujet de l'épisode 3.</p>''',
+  <p>Alors, peut-on mesurer la corruption ? Oui, mais jamais en entier. On en mesure des traces, avec des méthodes aussi variées que la corruption elle-même, et chacune a des limites qu'il faut garder en tête. Reste une autre question : pourquoi la corruption semble-t-elle varier autant d'un pays à l'autre ? C'est le sujet de <a href="pourquoi-la-corruption-varie.html">l'épisode 3</a>.</p>''',
      ("Ce qu'elle montre, ce qu'elle ne montre pas",
       ["Que la corruption ne se mesure qu'à travers ses traces, avec des méthodes différentes selon sa forme.", "Que le classement de Transparency International mesure des perceptions, pas la corruption elle-même.", "Trois mesures plus directes, chacune avec sa limite : ce que déclarent les entreprises, l'argent qui n'arrive pas, le coût réel d'une route."],
       ["Combien il y a de corruption en France, ni dans le monde : aucun de ces exemples ne donne un chiffre global.", "Que les pays mal notés sont forcément plus corrompus que les autres.", "Pourquoi la corruption varie d'un pays à l'autre : c'est l'épisode 3."],
@@ -1819,3 +1820,166 @@ page("aide-au-developpement-est-elle-inefficace.html", "L'aide au développement
      None,
      [("Écriture du script", "Marin Ferry", "fait"), ("Relecture scientifique", "Lisa Chauvet", "fait"), ("Tournage et montage", "comité", "fait"),
       ("Accord du chercheur sur la version montée", "Marin Ferry", "fait")])
+
+
+# =====================================================================================
+# 15. Pourquoi la corruption varie-t-elle d'un pays à l'autre ? (Andrea, corruption épisode 3)
+# Tout vient du dossier Andrea/Video-3 (script-tournage.tex, sources) et du montage Andrea/montage/corruption3-v1.
+# Chiffres vérifiés le 26 décembre 2026 dans les PDF du dossier Sources. Les points du nuage sont relevés
+# sur la figure 1 de Svensson (2005) : PIB réel par habitant en 1995, indice Control of Corruption 2002.
+C3_PTS = [(277, 2.27), (326, 2.39), (540, 2.85), (737, 2.36), (737, 2.5), (786, 4.41), (901, 3.84), (1131, 2.39), (1263, 2.24), (1296, 2.64), (1329, 4.39), (1361, 3.74), (1394, 2.53), (1723, 3.91), (1723, 4.2), (1756, 4.41), (1789, 2.39), (1789, 2.53), (1937, 2.27), (2117, 2.75), (2167, 2.64), (2183, 2.39), (2610, 1.62), (2692, 3.08), (2807, 3.52), (2972, 2.91), (3037, 2.27), (3070, 3.35), (3202, 2.17), (3530, 3.4), (3810, 2.95), (3826, 3.2), (3859, 3.51), (3925, 2.88), (4220, 3.03), (4352, 2.28), (4401, 3.45), (4418, 2.7), (4746, 4.41), (4943, 2.84), (5026, 1.79), (5141, 1.62), (5173, 2.76), (5239, 2.63), (5239, 3.58), (5321, 2.87), (5519, 2.97), (5666, 2.73), (5666, 3.28), (5831, 2.15), (5896, 2.67), (6061, 1.74), (6192, 2.4), (6192, 2.75), (6258, 3.75), (6357, 3.82), (6422, 2.87), (6882, 2.54), (6915, 1.98), (6915, 3.44), (7063, 3.58), (7112, 3.31), (7425, 2.26), (7507, 1.84), (7802, 3.47), (7868, 3.35), (8427, 3.47), (8460, 3.07), (8723, 1.9), (8854, 3.05), (8953, 0.95), (9150, 2.11), (9281, 1.71), (9446, 1.98), (9478, 2.54), (9758, 1.3), (10004, 2.22), (10662, 3.27), (11664, 2.1), (11812, 1.96), (12255, 1.93), (12255, 3.3), (12748, 1.92), (13455, 2.11), (13521, 1.17), (14309, 2.17), (14605, 1.21), (15525, 1.04), (15591, 1.69), (16150, 0.25), (16511, 1.09), (18154, 0.25), (18499, 0.83), (18762, 0.25), (18795, 1.21), (19074, 0.14), (19732, 0.14), (19830, 1.58), (20060, 0.53), (20225, 1.05), (20487, 1.7), (21112, 0.93), (21868, 0.28), (22837, 0.59), (23084, 0.47), (23347, 2.57), (23379, 1.44), (23807, 2.6), (24201, 2.6), (24464, 0.33), (24940, 0.5), (25713, 0.23), (26008, 0.98), (26468, 0.23), (29196, 0.73), (35144, 0.5)]
+C3_NOMMES = (("Argentine", 10662, 3.27, 11, 5, "start"), ("Russie", 7112, 3.31, -11, 5, "end"), ("Venezuela", 6915, 3.44, 0, -12, "middle"))
+
+def echelle_ipc3():
+    """L'échelle de l'Indice de perception de la corruption, avec les deux bouts du classement 2025."""
+    x0, x1, y = 40, 600, 70
+    X = lambda v: x0 + v / 100 * (x1 - x0)
+    b = [f'<rect x="{x0}" y="{y}" width="{x1-x0}" height="22" fill="none" stroke="{ENCRE}" stroke-width="1.5"/>',
+         f'<rect x="{X(9):.1f}" y="{y}" width="{X(89)-X(9):.1f}" height="22" fill="{JAUNE}" stroke="{ENCRE}" stroke-width="1.5"/>']
+    for v in (0, 25, 50, 75, 100):
+        b.append(f'<line x1="{X(v):.1f}" y1="{y+22}" x2="{X(v):.1f}" y2="{y+30}" stroke="{ENCRE}"/>' + texte(X(v), y + 46, str(v), 13, cls="gris"))
+    b.append(fleche(X(9), 30, X(9), y - 4, 2)); b.append(texte(X(9) - 10, 22, "Somalie, Soudan du Sud : 9", 15, anchor="start", gras=True))
+    b.append(fleche(X(89), 30, X(89), y - 4, 2)); b.append(texte(X(89) + 10, 22, "Danemark : 89", 15, anchor="end", gras=True))
+    b.append(texte(x0, y + 72, "très corrompu", 14, anchor="start", gras=True))
+    b.append(texte(x1, y + 72, "très propre", 14, anchor="end", gras=True))
+    return svg("v1", "Indice de perception de la corruption 2025 : 89 sur 100 pour le Danemark, premier du classement, 9 pour la Somalie et le Soudan du Sud, derniers.", 640, 160, "".join(b))
+
+def nuage_c3(uid, titre, nommes=False):
+    """Le nuage de la figure 1 de Svensson (2005) : un point par pays, le revenu en abscisse (échelle
+    logarithmique, pour que la courbe de l'article devienne une droite), la corruption en ordonnée."""
+    import math
+    x0, x1, y0, y1 = 70, 600, 330, 40
+    X = lambda g: x0 + (math.log(g) - math.log(230)) / (math.log(38000) - math.log(230)) * (x1 - x0)
+    Y = lambda c: y0 - c / 4.6 * (y0 - y1)
+    reg = lambda g: 7.852 - 0.638 * math.log(g)
+    b = [f'<line x1="{x0}" y1="{y0}" x2="{x1+18}" y2="{y0}" stroke="{ENCRE}" stroke-width="2" marker-end="url(#fl)"/>',
+         f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y1-16}" stroke="{ENCRE}" stroke-width="2" marker-end="url(#fl)"/>']
+    for g, lab in ((300, "300 $"), (1000, "1 000 $"), (3000, "3 000 $"), (10000, "10 000 $"), (30000, "30 000 $")):
+        b.append(f'<line x1="{X(g):.1f}" y1="{y0}" x2="{X(g):.1f}" y2="{y0+6}" stroke="{ENCRE}"/>' + texte(round(X(g), 1), y0 + 22, lab, 12, cls="gris"))
+    b.append(f'<line x1="{X(300):.1f}" y1="{Y(reg(300)):.1f}" x2="{X(35000):.1f}" y2="{Y(reg(35000)):.1f}" stroke="{JAUNE}" stroke-width="8"/>')
+    b.append(f'<line x1="{X(300):.1f}" y1="{Y(reg(300)):.1f}" x2="{X(35000):.1f}" y2="{Y(reg(35000)):.1f}" stroke="{ENCRE}" stroke-width="1.5"/>')
+    for g, c in C3_PTS:
+        b.append(f'<circle cx="{X(g):.1f}" cy="{Y(c):.1f}" r="3.6" fill="{ENCRE}"/>')
+    if nommes:
+        for nom, g, c, dx, dy, anc in C3_NOMMES:
+            b.append(f'<circle cx="{X(g):.1f}" cy="{Y(c):.1f}" r="6" fill="{JAUNE}" stroke="{ENCRE}" stroke-width="2"/>')
+        for nom, g, c, dx, dy, anc in C3_NOMMES:
+            w = 8.4 * len(nom) + 10; xt = X(g) + dx; xr = xt if anc == "start" else xt - w if anc == "end" else xt - w / 2
+            b.append(f'<rect x="{xr - 5 if anc == "start" else xr + 5 if anc == "end" else xr:.1f}" y="{Y(c) + dy - 15:.1f}" width="{w:.1f}" height="20" fill="{JAUNE}"/>')
+            b.append(texte(round(xt, 1), round(Y(c) + dy, 1), nom, 14, anchor=anc, gras=True))
+    b.append(texte(x0 + 10, y1 - 14, "plus corrompu", 13, anchor="start", gras=True))
+    b.append(texte(x1 + 18, y0 + 46, "revenu par habitant : plus riche →", 13, anchor="end", gras=True))
+    return svg(uid, titre, 640, 388, "".join(b))
+
+suspects_c3 = '''<div class="tuiles">
+    <div class="tuile"><p class="quoi">L'histoire</p><p>Une étude de 2000 trouve <strong>moins de corruption perçue</strong> dans les pays de tradition protestante et dans les anciennes colonies britanniques. <span class="crochet">Treisman, 2000</span></p></div>
+    <div class="tuile"><p class="quoi">Les institutions</p><p>Le fait que la démocratie soit <strong>installée depuis plusieurs décennies</strong>, ou même la façon d'élire les députés. <span class="crochet">Treisman, 2000</span> <span class="crochet">Persson, Tabellini et Trebbi, 2003</span></p></div>
+    <div class="tuile"><p class="quoi">L'éducation</p><p>Là où on va le plus à l'école, on observe moins de corruption. Même entre États américains : <strong>les plus diplômés ont moins d'agents publics condamnés</strong> pour des faits de corruption. <span class="crochet">Svensson, 2005</span> <span class="crochet">Glaeser et Saks, 2006</span></p></div>
+    <div class="tuile"><p class="quoi">La presse</p><p>Là où elle est plus libre, <strong>la corruption paraît plus faible</strong>. <span class="crochet">Brunetti et Weder, 2003</span></p></div>
+  </div>'''
+
+tri_c3 = '''<div class="tuiles">
+    <div class="tuile jaune"><p class="quoi">Ce qui résiste le mieux</p><p><strong>L'État de droit</strong> : des règles qui s'appliquent vraiment à tous. Ressortent aussi, entre autres, <strong>l'éducation</strong> et <strong>la part de femmes au Parlement</strong>.</p></div>
+    <div class="tuile"><p class="quoi">Ce qui ne résiste pas</p><p><strong>La religion</strong> et <strong>le passé colonial</strong> ne ressortent plus nettement. Même <strong>la liberté de la presse</strong> ne résiste pas à ce tri.</p></div>
+  </div>'''
+
+page("pourquoi-la-corruption-varie.html", "Pourquoi la corruption varie-t-elle d'un pays à l'autre ?",
+     "La richesse compte, mais pas seulement : à revenu égal, les écarts restent grands. L'État de droit, l'éducation ou une démocratie ancienne reviennent souvent, mais ce sont surtout des corrélations. Résumé, explication en images et sources de la vidéo d'Andrea Rouchon.",
+     "Corruption · épisode 3 · à paraître le vendredi 1<sup>er</sup> janvier",
+     "",
+     "à paraître le vendredi 1<sup>er</sup> janvier 2027",
+     [("La question", "89 sur 100 pour le Danemark, 9 pour la Somalie et le Soudan du Sud : pourquoi la corruption semble-t-elle varier autant d'un pays à l'autre ?"),
+      ("La réponse", "La richesse compte, mais pas seulement. L'État de droit, l'éducation ou une démocratie ancienne reviennent souvent dans les études, avec un poids qui change selon le niveau de corruption du pays. Mais qui pèse le plus, et dans quel sens ? On ne sait pas encore le dire."),
+      ("Résumé", "Dans le dernier classement mondial de Transparency International, les écarts entre les pays sont immenses. Premier suspect : la richesse. Plus un pays est riche, moins il est jugé corrompu, mais ce lien ne dit pas qui entraîne qui, et à revenu égal les pays restent très dispersés. Les chercheurs ont donc d'autres suspects : l'histoire, les institutions, l'éducation, la presse. Problème : la liste change d'une étude à l'autre. Deux économistes ont fait le tri entre 36 explications possibles, sur 123 pays : ce qui résiste le mieux, c'est l'État de droit ; la religion, le passé colonial et même la liberté de la presse ne résistent pas. Avec une autre mesure, des affaires de pots-de-vin poursuivies en justice plutôt que des opinions, l'effet de la presse libre revient. Et la culture ? Dans un jeu de laboratoire à Oxford, les étudiants de licence venus de pays jugés plus corrompus versaient ou acceptaient plus souvent un pot-de-vin, mais pas ceux de master ou de doctorat : les normes du pays d'origine peuvent peser en partie, et changer avec le contexte."),
+      ("Avec", AR_L),
+      ("Sources principales", '<span class="crochet long"><a href="https://www.transparency.org/en/cpi/2025">Transparency International, Indice de perception de la corruption 2025</a></span> <span class="crochet long"><a href="https://doi.org/10.1257/089533005774357860">Svensson, 2005, Journal of Economic Perspectives</a></span> <span class="crochet long"><a href="https://doi.org/10.1016/j.worlddev.2018.05.013">Jetter et Parmeter, 2018, World Development</a></span>'),
+      ("La limite", "Il s'agit surtout de corrélations : un suspect n'est pas un coupable. Une presse plus libre fait-elle reculer la corruption, ou les pays les moins corrompus laissent-ils la presse plus libre ? Difficile à trancher. Et la plupart de ces études mesurent la corruption perçue, pas la corruption elle-même : c'était le sujet de l'épisode 2."),
+      ("Thème", '<a href="corruption.html">Corruption</a> · épisode 3 · avant : <a href="peut-on-mesurer-la-corruption.html">peut-on mesurer la corruption ?</a>')],
+     f'''<p class="chapeau">89 sur 100 pour le Danemark, 9 pour la Somalie et le Soudan du Sud : dans l'Indice de perception de la corruption 2025, les écarts entre les pays sont immenses <span class="crochet">Transparency International, février 2026</span>. Pourquoi la corruption semble-t-elle varier autant d'un pays à l'autre ?</p>
+
+  <figure class="figure">
+    {echelle_ipc3()}
+    <figcaption>Les deux bouts du classement 2025, sur 182 pays et territoires : 0 pour un secteur public perçu comme très corrompu, 100 pour un secteur public perçu comme très propre.<span class="src">[Transparency International, Indice de perception de la corruption 2025]</span></figcaption>
+  </figure>
+
+  <h3>Premier suspect : la richesse</h3>
+
+  <p>Sur ce graphique, chaque point est un pays. Plus un pays est riche, moins il est jugé corrompu.</p>
+
+  <figure class="figure">
+    {nuage_c3("v2", "Nuage de points : chaque point est un pays. Plus le revenu par habitant est élevé, plus la corruption mesurée est faible.")}
+    <figcaption>En abscisse, le revenu par habitant (PIB réel par habitant en 1995) ; en ordonnée, la corruption (indice Control of Corruption de la Banque mondiale, 2002). Les points sont relevés sur la figure de l'article, à la précision du dessin. L'axe du revenu est gradué de façon à ce que chaque graduation multiplie le revenu par trois environ.<span class="src">[D'après Svensson, 2005, figure 1]</span></figcaption>
+  </figure>
+
+  <p>Mais attention : ce lien ne dit pas qui entraîne qui. La richesse aide peut-être à combattre la corruption. Mais la corruption, elle aussi, freine l'économie, et peut empêcher un pays de s'enrichir <span class="crochet">Olken et Pande, 2012</span>.</p>
+
+  <h3>À revenu égal, les points s'étalent</h3>
+
+  <p>Et le revenu n'explique pas tout. À revenu égal, les pays restent dispersés de part et d'autre de la droite.</p>
+
+  <figure class="figure">
+    {nuage_c3("v3", "Le même nuage de points, avec trois pays entourés : l'Argentine, la Russie et le Venezuela sont au-dessus de la droite, plus corrompus que ce que leur revenu laisserait prévoir.", True)}
+    <figcaption>L'Argentine, la Russie ou le Venezuela sont plus corrompus que ce que leur revenu laisserait prévoir. La plupart des pays d'Afrique subsaharienne, eux, sont proches de la droite : au niveau attendu.<span class="src">[D'après Svensson, 2005, figure 1]</span></figcaption>
+  </figure>
+
+  <h3>D'autres suspects</h3>
+
+  <p>Alors, à revenu égal, qu'est-ce qui joue ? Les chercheurs ont d'autres suspects. Mais un suspect n'est pas un coupable : ces études repèrent des liens, pas des preuves.</p>
+
+  {suspects_c3}
+
+  <h3>Le tri de deux économistes</h3>
+
+  <p>Problème : la liste des explications possibles change d'une étude à l'autre. Deux économistes ont donc fait le tri <span class="crochet">Jetter et Parmeter, 2018</span>.</p>
+
+  <div class="tuiles">
+    <div class="tuile jaune"><div class="chiffre">36</div><p class="quoi">explications possibles</p><p>Celles que les études précédentes avaient avancées.</p></div>
+    <div class="tuile"><div class="chiffre">123</div><p class="quoi">pays</p><p>Comparés avec la même mesure de la corruption.</p></div>
+    <div class="tuile"><div class="chiffre">69 milliards</div><p class="quoi">de combinaisons, à peu près</p><p>Chaque explication peut être gardée ou écartée : 2 multiplié 36 fois par lui-même.</p></div>
+  </div>
+
+  {tri_c3}
+
+  <p>Mais avec une autre mesure, des affaires de pots-de-vin poursuivies en justice plutôt que des opinions, l'effet de la presse libre revient, avec à ses côtés celui d'une démocratie ancienne et de la place des femmes au Parlement. Et le pétrole va avec plus de corruption <span class="crochet">Escresa et Picci, 2020</span>.</p>
+
+  <h3>Et la culture ?</h3>
+
+  <p>À Oxford, dans un jeu de laboratoire, des étudiants de 34 pays pouvaient verser ou accepter un pot-de-vin. En licence, en moyenne, ceux qui venaient d'un pays jugé plus corrompu le faisaient plus souvent. Pas en master ou en doctorat. Et ces pratiques sont moins fréquentes quand le nombre d'années passées au Royaume-Uni est plus élevé. Les auteurs en concluent que les normes du pays d'origine peuvent peser en partie, mais qu'elles peuvent changer avec le contexte <span class="crochet">Barr et Serra, 2010</span>.</p>
+
+  <h3>Surtout des corrélations</h3>
+
+  <p>Une presse plus libre fait-elle reculer la corruption, ou les pays les moins corrompus laissent-ils la presse plus libre ? Difficile à trancher.</p>
+
+  <p>Alors, pourquoi de tels écarts ? La richesse compte, mais pas seulement. L'État de droit, l'éducation ou une démocratie ancienne reviennent souvent, avec un poids qui change en fonction du niveau de corruption du pays <span class="crochet">Billger et Goel, 2009</span>. Mais qui pèse le plus, et dans quel sens ? On ne sait pas encore le dire. Reste à savoir ce que la corruption coûte à l'économie : c'est le sujet de l'épisode 4.</p>''',
+     ("Ce qu'elle montre, ce qu'elle ne montre pas",
+      ["Que les pays plus riches sont, en moyenne, jugés moins corrompus, mais qu'à revenu égal les écarts restent grands.", "Que la liste des explications change d'une étude à l'autre, et que l'État de droit est ce qui résiste le mieux quand on les confronte toutes.", "Que les normes du pays d'origine peuvent peser en partie, et changer avec le contexte."],
+      ["Ce qui cause la corruption : ces études repèrent des liens, pas des preuves.", "Quel facteur pèse le plus, ni dans quel sens : on ne sait pas encore le dire.", "Ce que la corruption coûte à l'économie : c'est l'épisode 4."],
+      "Elle montre", "Elle ne montre pas"),
+     liste_sources([
+       '<strong>Transparency International</strong>, <em>Corruption Perceptions Index 2025</em>, février 2026 : les notes du Danemark (89), de la Somalie et du Soudan du Sud (9). Accès libre. <a href="https://www.transparency.org/en/cpi/2025">transparency.org/en/cpi/2025</a>',
+       '<strong>Svensson J.</strong>, « Eight Questions about Corruption », <em>Journal of Economic Perspectives</em>, vol. 19, n° 3, 2005, p. 19-42. Le nuage de points (figure 1), l\'Argentine, la Russie, le Venezuela et l\'Afrique subsaharienne. Accès libre. <a href="https://doi.org/10.1257/089533005774357860">doi.org/10.1257/089533005774357860</a>',
+       '<strong>Olken B. A. et Pande R.</strong>, « Corruption in Developing Countries », <em>Annual Review of Economics</em>, vol. 4, 2012, p. 479-509. Le lien entre richesse et corruption peut aller dans les deux sens. <a href="https://doi.org/10.1146/annurev-economics-080511-110917">doi.org/10.1146/annurev-economics-080511-110917</a>',
+       '<strong>Treisman D.</strong>, « The causes of corruption: a cross-national study », <em>Journal of Public Economics</em>, vol. 76, 2000, p. 399-457. Tradition protestante, anciennes colonies britanniques, démocratie ancienne. <a href="https://doi.org/10.1016/S0047-2727(99)00092-4">doi.org/10.1016/S0047-2727(99)00092-4</a>',
+       '<strong>Persson T., Tabellini G. et Trebbi F.</strong>, « Electoral Rules and Corruption », <em>Journal of the European Economic Association</em>, vol. 1, n° 4, 2003, p. 958-989. La façon d\'élire les députés. <a href="https://doi.org/10.1162/154247603322493203">doi.org/10.1162/154247603322493203</a>',
+       '<strong>Glaeser E. L. et Saks R. E.</strong>, « Corruption in America », <em>Journal of Public Economics</em>, vol. 90, 2006, p. 1053-1072. Les agents publics condamnés pour corruption, par État américain. <a href="https://doi.org/10.1016/j.jpubeco.2005.08.007">doi.org/10.1016/j.jpubeco.2005.08.007</a>',
+       '<strong>Brunetti A. et Weder B.</strong>, « A free press is bad news for corruption », <em>Journal of Public Economics</em>, vol. 87, 2003, p. 1801-1824. <a href="https://doi.org/10.1016/S0047-2727(01)00186-4">doi.org/10.1016/S0047-2727(01)00186-4</a>',
+       '<strong>Jetter M. et Parmeter C. F.</strong>, « Sorting through global corruption determinants: Institutions and education matter – Not culture », <em>World Development</em>, vol. 109, 2018, p. 279-294. Le tri entre 36 explications, sur 123 pays. <a href="https://doi.org/10.1016/j.worlddev.2018.05.013">doi.org/10.1016/j.worlddev.2018.05.013</a>',
+       '<strong>Escresa L. et Picci L.</strong>, « The determinants of cross-border corruption », <em>Public Choice</em>, vol. 184, 2020, p. 351-378. La mesure par les affaires poursuivies en justice. <a href="https://doi.org/10.1007/s11127-019-00764-7">doi.org/10.1007/s11127-019-00764-7</a>',
+       '<strong>Barr A. et Serra D.</strong>, « Corruption and culture: An experimental analysis », <em>Journal of Public Economics</em>, vol. 94, 2010, p. 862-869. Le jeu de laboratoire d\'Oxford. <a href="https://doi.org/10.1016/j.jpubeco.2010.07.006">doi.org/10.1016/j.jpubeco.2010.07.006</a>',
+       '<strong>Billger S. M. et Goel R. K.</strong>, « Do existing corruption levels matter in controlling corruption? Cross-country quantile regression estimates », <em>Journal of Development Economics</em>, vol. 90, 2009, p. 299-305. Un poids qui change selon le niveau de corruption du pays. <a href="https://doi.org/10.1016/j.jdeveco.2008.07.006">doi.org/10.1016/j.jdeveco.2008.07.006</a>',
+       '<strong>Jain A. K.</strong>, « Corruption: A Review », <em>Journal of Economic Surveys</em>, vol. 15, n° 1, 2001, p. 71-121. <a href="https://doi.org/10.1111/1467-6419.00133">doi.org/10.1111/1467-6419.00133</a>',
+     ]),
+     tableau([
+       ["Note du Danemark, Indice de perception de la corruption 2025", "89 sur 100", "vérifié dans la source le 26 décembre 2026 : rapport CPI 2025, Transparency International ; premier du classement"],
+       ["Note de la Somalie et du Soudan du Sud", "9 sur 100", "idem ; derniers du classement, sur 182 pays et territoires"],
+       ["Le nuage de points", "un point par pays", "vérifié dans la source le 26 décembre 2026 : Svensson, 2005, figure 1 ; PIB réel par habitant en 1995, indice Control of Corruption 2002 ; les points de la vidéo et de cette page sont relevés sur la figure"],
+       ["Argentine, Russie, Venezuela", "plus corrompus que leur revenu ne le laisserait prévoir", "idem ; l'article dit « relativement corrompus compte tenu de leur niveau de revenu »"],
+       ["Explications passées au tri", "36, sur 123 pays", "vérifié dans la source le 26 décembre 2026 : Jetter et Parmeter, 2018"],
+       ["Combinaisons possibles", "68 719 476 736, soit près de 69 milliards", "idem ; les auteurs ne les estiment pas toutes une à une : leur méthode en parcourt un grand nombre"],
+       ["Ce qui ressort du tri", "État de droit, efficacité du gouvernement, urbanisation, part de femmes au Parlement, durée de l'école primaire", "idem ; la vidéo cite l'État de droit, l'éducation et les femmes au Parlement, « entre autres »"],
+       ["Affaires de pots-de-vin poursuivies en justice", "corruption entre pays, 2000 à 2014", "vérifié dans la source le 26 décembre 2026 : Escresa et Picci, 2020 ; des trois liens cités, celui avec la part de femmes au Parlement est le moins solide"],
+       ["Agents publics condamnés aux États-Unis", "par État, 1976 à 2002", "vérifié dans la source le 26 décembre 2026 : Glaeser et Saks, 2006 ; condamnations fédérales rapportées à la population"],
+       ["Le jeu d'Oxford", "195 participants, 34 pays", "vérifié dans la source le 26 décembre 2026 : Barr et Serra, 2010, expérience de 2005 ; le résultat sur les années passées au Royaume-Uni réunit les expériences de 2005 et de 2007 et porte sur les étudiants non britanniques"],
+     ]),
+     [("Écriture du script", "Andrea Rouchon", "fait"), ("Tournage et montage", "comité", "fait"),
+      ("Accord du chercheur sur la version montée", "Andrea Rouchon", "en cours")])
