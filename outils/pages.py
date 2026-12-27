@@ -1199,9 +1199,9 @@ dix_ans = svg("g3", "Taux de chômage au troisième trimestre : environ 10 % en 
 
 page("ce-graphique-dit-il-la-verite.html", "Ce graphique dit-il la vérité ?",
      "Avec les deux mêmes chiffres du chômage, 7,8 % et 8,2 %, on peut dessiner un graphique où il explose et un autre où il bouge à peine. Deux choses à regarder : d'où part l'échelle, et quelle durée il montre. Résumé, graphiques et sources de la vidéo de Hanna Bony.",
-     "Comprendre les chiffres · à paraître le dimanche 27 décembre",
+     "Comprendre les chiffres · sortie le dimanche 27 décembre",
      "",
-     "à paraître le dimanche 27 décembre 2026",
+     "sortie le dimanche 27 décembre 2026",
      [("La question", "Le chômage passe de 7,8 % à 8,2 % en un an. Est-ce qu'il explose ?"),
       ("La réponse", "Ça dépend du graphique qu'on vous montre. Avant de le croire, regardez deux choses : d'où part l'échelle, et quelle durée il montre."),
       ("Résumé", "Au troisième trimestre 2026, le chômage est à 8,2 % ; un an plus tôt, il était à 7,8 %. Avec ces deux chiffres, on peut dessiner deux graphiques. Sur le premier, la barre de 2026 est trois fois plus haute que celle de 2025 : on dirait que le chômage a triplé. Sur le second, les deux barres font presque la même taille. La seule différence, c'est l'échelle : sur le premier, elle part de 7,6 ; sur le second, de 0. Le vrai écart, c'est 0,4 point, soit 150 000 chômeurs de plus en un an : ce n'est pas rien, mais ce n'est pas trois fois plus. Autre piège, la durée : sur un an, le chômage monte ; dix ans plus tôt, il était autour de 10 %. Sur dix ans, il a baissé."),

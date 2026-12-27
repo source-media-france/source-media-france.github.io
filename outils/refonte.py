@@ -124,6 +124,7 @@ YT = {
     "aide-au-developpement-c-est-quoi": "MB2hKlNI2CY",
     "loyer-et-violences": "kKqGJDX30u4",
     "points-ou-pourcentage": "oOZDuaOLS5s",
+    "ce-graphique-dit-il-la-verite": "gDjnYvCfWDc",
 }
 def en_ligne(v):
     """Une vidéo est « sortie » dès que son identifiant YouTube est dans YT."""
