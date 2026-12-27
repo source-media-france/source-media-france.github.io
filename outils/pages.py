@@ -113,7 +113,9 @@ def liste_sources(items):
     return "<ol>\n" + "\n".join(f"    <li>{x}</li>" for x in items) + "\n  </ol>"
 
 def tableau(lignes, entetes=("Chiffre", "Valeur", "Source et statut")):
-    s = '<div class="table-scroll"><table>\n    <tr>' + "".join(f"<th>{h}</th>" for h in entetes) + "</tr>\n"
+    # une valeur longue (une phrase) prendrait toute la largeur : colonnes fixes et retour à la ligne
+    longue = any(len(re.sub("<[^>]+>", "", l[1])) > 30 for l in lignes)
+    s = '<div class="table-scroll"><table' + (' class="valeurs-longues"' if longue else '') + '>\n    <tr>' + "".join(f"<th>{h}</th>" for h in entetes) + "</tr>\n"
     for l in lignes:
         s += "    <tr>" + "".join("<td" + (MONO_C if i == 1 else "") + ">" + c + "</td>" for i, c in enumerate(l)) + "</tr>\n"
     return s + "  </table></div>"
@@ -1873,7 +1875,7 @@ def nuage_c3(uid, titre, nommes=False):
 
 suspects_c3 = '''<div class="tuiles">
     <div class="tuile"><p class="quoi">L'histoire</p><p>Une étude de 2000 trouve <strong>moins de corruption perçue</strong> dans les pays de tradition protestante et dans les anciennes colonies britanniques. <span class="crochet">Treisman, 2000</span></p></div>
-    <div class="tuile"><p class="quoi">Les institutions</p><p>Le fait que la démocratie soit <strong>installée depuis plusieurs décennies</strong>, ou même la façon d'élire les députés. <span class="crochet">Treisman, 2000</span> <span class="crochet">Persson, Tabellini et Trebbi, 2003</span></p></div>
+    <div class="tuile"><p class="quoi">Les institutions</p><p>Le fait que la démocratie soit <strong>installée depuis plusieurs décennies</strong>, ou même la façon d'élire les députés. <span class="crochet">Treisman, 2000</span> <span class="crochet long">Persson, Tabellini et Trebbi, 2003</span></p></div>
     <div class="tuile"><p class="quoi">L'éducation</p><p>Là où on va le plus à l'école, on observe moins de corruption. Même entre États américains : <strong>les plus diplômés ont moins d'agents publics condamnés</strong> pour des faits de corruption. <span class="crochet">Svensson, 2005</span> <span class="crochet">Glaeser et Saks, 2006</span></p></div>
     <div class="tuile"><p class="quoi">La presse</p><p>Là où elle est plus libre, <strong>la corruption paraît plus faible</strong>. <span class="crochet">Brunetti et Weder, 2003</span></p></div>
   </div>'''
@@ -1895,7 +1897,7 @@ page("pourquoi-la-corruption-varie.html", "Pourquoi la corruption varie-t-elle d
       ("Sources principales", '<span class="crochet long"><a href="https://www.transparency.org/en/cpi/2025">Transparency International, Indice de perception de la corruption 2025</a></span> <span class="crochet long"><a href="https://doi.org/10.1257/089533005774357860">Svensson, 2005, Journal of Economic Perspectives</a></span> <span class="crochet long"><a href="https://doi.org/10.1016/j.worlddev.2018.05.013">Jetter et Parmeter, 2018, World Development</a></span>'),
       ("La limite", "Il s'agit surtout de corrélations : un suspect n'est pas un coupable. Une presse plus libre fait-elle reculer la corruption, ou les pays les moins corrompus laissent-ils la presse plus libre ? Difficile à trancher. Et la plupart de ces études mesurent la corruption perçue, pas la corruption elle-même : c'était le sujet de l'épisode 2."),
       ("Thème", '<a href="corruption.html">Corruption</a> · épisode 3 · avant : <a href="peut-on-mesurer-la-corruption.html">peut-on mesurer la corruption ?</a>')],
-     f'''<p class="chapeau">89 sur 100 pour le Danemark, 9 pour la Somalie et le Soudan du Sud : dans l'Indice de perception de la corruption 2025, les écarts entre les pays sont immenses <span class="crochet">Transparency International, février 2026</span>. Pourquoi la corruption semble-t-elle varier autant d'un pays à l'autre ?</p>
+     f'''<p class="chapeau">89 sur 100 pour le Danemark, 9 pour la Somalie et le Soudan du Sud : dans l'Indice de perception de la corruption 2025, les écarts entre les pays sont immenses <span class="crochet long">Transparency International, février 2026</span>. Pourquoi la corruption semble-t-elle varier autant d'un pays à l'autre ?</p>
 
   <figure class="figure">
     {echelle_ipc3()}

@@ -192,6 +192,21 @@ td { border-bottom: 1px solid var(--gris-clair); }
 tr:last-child td { border-bottom: 1.5px solid var(--encre); }
 td.mono, th.mono { font-family: var(--mono); font-size: 0.85rem; white-space: nowrap; }
 .table-scroll { overflow-x: auto; }
+/* Tableau des chiffres quand une valeur est une phrase : la source garde la moitié de la largeur ;
+   sur téléphone, les trois cases s'empilent */
+.valeurs-longues { table-layout: fixed; }
+.valeurs-longues th:nth-child(1) { width: 27%; }
+.valeurs-longues th:nth-child(2) { width: 26%; }
+.valeurs-longues td { overflow-wrap: break-word; padding-right: 1rem; line-height: 1.4; }
+.valeurs-longues td.mono { white-space: normal; }
+@media (max-width: 599px) {
+  .valeurs-longues tr:first-child { display: none; }
+  .valeurs-longues, .valeurs-longues tbody, .valeurs-longues tr, .valeurs-longues td { display: block; width: auto; }
+  .valeurs-longues td { border: 0; padding: 0.1rem 0; }
+  .valeurs-longues td:first-child { font-weight: 700; padding-top: 0.7rem; }
+  .valeurs-longues td:last-child, .valeurs-longues tr:last-child td:last-child { border-bottom: 1px solid var(--gris-clair); padding-bottom: 0.7rem; }
+  .valeurs-longues tr:last-child td { border-bottom: 0; }
+}
 
 /* Deux colonnes « montre / ne montre pas » : empilées sur téléphone */
 .montre { display: grid; gap: 1rem; margin: 1.2rem 0; }
