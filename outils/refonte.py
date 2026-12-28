@@ -84,19 +84,6 @@ V = [
  dict(t="Le loyer protège-t-il des violences conjugales ?", th="violences", date="2026-12-21", a="HB", page="loyer-et-violences.html", x="Ce qu'une étude sur San Francisco a trouvé : quand le loyer pèse moins, il y a moins de tensions d'argent dans le couple, et moins de violences."),
 ]
 
-# Les carrousels : date de publication, page de la vidéo dont ils reprennent le contenu.
-CARROUSELS = [
-    ("2026-12-02", "immigre-ou-etranger.html"), ("2026-12-02", "presentation-du-media.html"),
-    ("2026-12-03", "dette-publique-c-est-quoi.html"), ("2026-12-04", "corruption-definition.html"),
-    ("2026-12-05", "taille-des-classes.html"), ("2026-12-08", "moyenne-mediane.html"),
-    ("2026-12-09", "tribunaux-specialises.html"), ("2026-12-10", "migrant-ou-refugie.html"),
-    ("2026-12-12", "dette-publique-pourquoi-elle-augmente.html"), ("2026-12-16", "peut-on-mesurer-la-corruption.html"),
-    ("2026-12-18", "un-million-un-milliard.html"), ("2026-12-20", "penalite-de-l-enfant.html"),
-    ("2026-12-22", "aide-au-developpement-c-est-quoi.html"), ("2026-12-24", "loyer-et-violences.html"),
-    ("2026-12-28", "points-ou-pourcentage.html"), ("2026-12-30", "ce-graphique-dit-il-la-verite.html"),
-    ("2027-01-02", "aide-au-developpement-est-elle-inefficace.html"), ("2027-01-05", "pourquoi-la-corruption-varie.html"),
-]
-
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 def date_long(iso, jour=True):
@@ -254,24 +241,6 @@ def etiquette_cal(v):
     if v.get("page"):
         return f'<a class="cal-video {etat}" href="{v["page"]}" data-fiche="fiche-{V.index(v)}" aria-label="{v["t"]}, {aide}">{corps}</a>'
     return f'<span class="cal-video {etat}" data-fiche="fiche-{V.index(v)}" aria-label="{v["t"]}, {aide}">{corps}</span>'
-def etiquette_carrousel(page):
-    v = next(v for v in V if v.get("page") == page)
-    nom = PERS[v["a"]][0].split()[0]
-    return (f'<a class="cal-video carrousel" href="{page}" data-fiche="fiche-c-{page[:-5]}" aria-label="Carrousel : {v["t"]}">'
-            f'<span class="cal-theme">Carrousel</span><span class="cal-titre">{v["t"]}</span><span class="cal-qui">{nom}</span></a>')
-def fiche_carrousel(iso, page):
-    """La fiche d'un carrousel : ce qu'il reprend, et le lien vers la page de sa vidéo."""
-    v = next(v for v in V if v.get("page") == page)
-    nom, titre, etab = PERS[v["a"]]
-    return f'''  <template id="fiche-c-{page[:-5]}">
-    <article class="carte">
-      <span class="format">Carrousel · {TH[v["th"]][0]} · {date_long(iso)}</span>
-      <h3><a href="{page}">{v["t"]}</a></h3>
-      <p>La vidéo reprise en images, à faire défiler sur nos réseaux.</p>
-      <p class="avec">Avec <strong>{nom}</strong><span class="qui-titre">{titre} · {etab}</span></p>
-    </article>
-    <p><a class="fiche-lien" href="{page}">Voir la page et ses sources</a></p>
-  </template>'''
 def fiche_cal(v):
     """Ce qui s'ouvre au clic dans le calendrier : la carte de la vidéo, sa miniature si elle est sortie, le lien vers sa page."""
     img = f'<img src="../assets/videos/{v["page"][:-5]}.jpg" alt="" width="600" height="1067">' if en_ligne(v) else ""
@@ -298,9 +267,8 @@ def grille_mois(annee, mois):
         else:
             vs = [v for v in V if v.get("date") == iso]
             n = "1<sup>er</sup>" if d.day == 1 else str(d.day)
-            cs = [p for j, p in CARROUSELS if j == iso]
-            etiq = "".join(etiquette_cal(v) for v in vs) + "".join(etiquette_carrousel(p) for p in cs)
-            classe = "cal-jour" + ("" if vs or cs else " vide") + (" charge" if len(vs) >= 3 else "")
+            etiq = "".join(etiquette_cal(v) for v in vs)
+            classe = "cal-jour" + ("" if vs else " vide") + (" charge" if len(vs) >= 3 else "")
             cases.append(f'      <div class="{classe}" data-jour="{iso}"><span class="cal-date"><span class="cal-jsem">{JOURS[d.weekday()]} </span>{n}<span class="cal-mois"> {MOIS[mois-1]}</span></span>{etiq}</div>')
         d += datetime.timedelta(days=1)
     entete = "".join(f'<div>{j}</div>' for j in JOURS_COURTS)
@@ -310,7 +278,7 @@ def grille_mois(annee, mois):
 {chr(10).join(cases)}
     </div>
   </div>'''
-dates_mois = sorted({(int(j[:4]), int(j[5:7])) for j in [v["date"] for v in V if v.get("date")] + [j for j, _ in CARROUSELS]})
+dates_mois = sorted({(int(j[:4]), int(j[5:7])) for j in [v["date"] for v in V if v.get("date")]})
 mois_cal = [dates_mois[0]]
 while mois_cal[-1] < max(dates_mois[-1], MOIS_OUVERT):
     an, mo = mois_cal[-1]
@@ -329,9 +297,9 @@ barre_mois = f'''  <div class="cal-barre" role="group" aria-label="Choisir un mo
     {"".join(boutons_mois)}
     <button type="button" class="cal-fleche" data-pas="1" aria-label="Mois suivant">→</button>
   </div>'''
-fiches_cal = chr(10).join([fiche_cal(v) for v in V if v.get("date")] + [fiche_carrousel(j, p) for j, p in CARROUSELS])
-legende = '''  <p class="cal-legende">Cliquez sur une vidéo ou un carrousel pour voir de quoi il s\'agit.<br><span class="cal-cle"><span class="cal-video en-ligne"><span class="cal-titre">En ligne</span></span> vidéo sortie</span> <span class="cal-cle"><span class="cal-video a-venir"><span class="cal-titre">À venir</span></span> vidéo prévue</span> <span class="cal-cle"><span class="cal-video carrousel"><span class="cal-titre">Carrousel</span></span> la vidéo en images</span> <span class="cal-cle"><span class="cal-pastille" aria-hidden="true"></span> aujourd'hui</span></p>'''
-main = f'''  <p>Toutes les sorties, vidéos et carrousels, jour par jour. Chaque vidéo a sa page, avec ses sources et ses données, et la vidéo elle-même dès sa sortie.</p>
+fiches_cal = chr(10).join(fiche_cal(v) for v in V if v.get("date"))
+legende = '''  <p class="cal-legende">Cliquez sur une vidéo pour voir de quoi il s\'agit.<br><span class="cal-cle"><span class="cal-video en-ligne"><span class="cal-titre">En ligne</span></span> vidéo sortie</span> <span class="cal-cle"><span class="cal-video a-venir"><span class="cal-titre">À venir</span></span> vidéo prévue</span> <span class="cal-cle"><span class="cal-pastille" aria-hidden="true"></span> aujourd'hui</span></p>'''
+main = f'''  <p>Toutes les sorties, jour par jour. Chaque vidéo a sa page, avec ses sources et ses données, et la vidéo elle-même dès sa sortie.</p>
 
   {num(1, "Mois par mois")}
 

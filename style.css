@@ -548,8 +548,6 @@ var { font-family: var(--serif); font-style: italic; }
 .cal-video { display: block; font-size: 0.78rem; line-height: 1.2; padding: 0.3rem 0.35rem; text-decoration: none; color: var(--encre); border: 1.5px solid var(--encre); overflow-wrap: break-word; }
 .cal-video.en-ligne { background: var(--jaune); }
 .cal-video.a-venir { background: var(--blanc); border-style: dashed; }
-.cal-video.carrousel { background: transparent; border-color: var(--gris); }
-.cal-video.carrousel .cal-titre { font-weight: 400; }
 a.cal-video:hover, a.cal-video:focus-visible, .cal-video[role=button]:hover, .cal-video[role=button]:focus-visible { background: var(--encre); color: var(--jaune); }
 .cal-video[role=button] { cursor: pointer; }
 /* Les boutons des mois (affichés par site.js, un mois à la fois) */
