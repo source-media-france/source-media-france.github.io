@@ -52,6 +52,11 @@ def verif(cle):
         return '<span class="crochet">à vérifier</span>' + st[len("à vérifier"):]
     return st
 
+# Corrections publiées, par page (à reporter aussi dans corrections.html, écrit à la main)
+CORRECTIONS = {
+ "ce-graphique-dit-il-la-verite.html": "<p><strong>Précision du 28 décembre 2026.</strong> Dans la vidéo, on dit que « l'échelle ne part pas de zéro ». Le terme exact est « axe tronqué » : c'est l'origine de l'axe qui change. L'échelle, c'est la correspondance entre les distances sur le graphique et les valeurs. La conclusion de la vidéo ne change pas. Merci à l'abonné, professeur de mathématiques, qui nous l'a signalé en commentaire.</p>",
+}
+
 def page(fname, titre, desc, sur, accroche, statut, fiche, explication, montre, sources, donnees, relecture):
     sections = []
     if fname in LEG:
@@ -79,7 +84,7 @@ def page(fname, titre, desc, sur, accroche, statut, fiche, explication, montre, 
         sections.append(("Les données et les calculs", donnees))
     rel = '<div class="table-scroll"><table>\n    <tr><th>Étape</th><th>Qui</th><th>Statut</th></tr>\n' + "\n".join(
         "    <tr><td>" + e + "</td><td" + (GRIS_C if q.startswith("à ") else "") + ">" + q + "</td><td" + (GRIS_C if s != "fait" else "") + ">" + s + "</td></tr>" for e, q, s in relecture) + '\n  </table></div>'
-    sections.append(("Corrections", '<p>Aucune correction pour l\'instant. Une erreur ? <a href="../corrections.html">Signalez-la</a>.</p>'))
+    sections.append(("Corrections", CORRECTIONS.get(fname, "<p>Aucune correction pour l'instant.</p>").replace("</p>", ' Une erreur ? <a href="../corrections.html">Signalez-la</a>.</p>')))
     body = "\n\n".join(f'  <h2><span class="num">{i}</span>{h}</h2>\n\n  {c}' for i, (h, c) in enumerate(sections, 1))
     head = re.sub(r'<title>.*?</title>', f'<title>{titre} · SOURCE ?</title>', HEAD)
     head = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{desc}">', head)
