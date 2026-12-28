@@ -4,7 +4,7 @@
    3. Mesure d'audience GoatCounter, sans cookie ni donnée personnelle.
    4. Lecteur vidéo : YouTube ne se charge qu'au clic sur la miniature.
    5. Petit labo « moyenne et médiane » : un curseur change le plus gros salaire.
-   6. Calendrier : marque le jour d'aujourd'hui, affiche un mois à la fois, ouvre la fiche d'une vidéo au clic. */
+   6. Calendrier : marque le jour d'aujourd'hui, affiche un mois à la fois, filtre par thème et par intervenant, ouvre la fiche d'une vidéo au clic. */
 
 /* Le compteur est posé ici, et pas dans les pages, pour qu'il couvre les onze d'un coup
    et toutes celles qu'on ajoutera. count.js lit l'adresse dans l'attribut data-goatcounter
@@ -123,34 +123,102 @@ document.querySelectorAll('[data-labo-moyenne]').forEach(function (labo) {
     montrer(passes - 1);
   }
 
-  /* La fiche d'une vidéo. */
+  /* Les vidéos d'un jour : on montre la première qui passe les filtres, et « + 4 » s'il y en a d'autres. */
+  var filtre = { theme: '', qui: '' };
+  function passe(v) {
+    return (!filtre.theme || v.dataset.theme === filtre.theme) && (!filtre.qui || v.dataset.qui === filtre.qui);
+  }
+  function visibles(jour) { return [].filter.call(jour.querySelectorAll('.cal-video'), passe); }
+  var jours = [].filter.call(document.querySelectorAll('.cal-jour[data-jour]'), function (j) { return j.querySelector('.cal-video'); });
+  jours.forEach(function (j) {
+    j.querySelectorAll('.cal-video').forEach(function (v) { v.dataset.nom = v.getAttribute('aria-label'); });
+  });
+  var compte = document.querySelector('.cal-compte');
+  var choixTheme = document.querySelector('.cal-filtres select');
+  var choixQui = document.querySelectorAll('.cal-filtres [data-qui]');
+  function appliquer() {
+    jours.forEach(function (j) {
+      var vus = visibles(j);
+      j.querySelectorAll('.cal-video').forEach(function (v) {
+        v.classList.toggle('vue', v === vus[0]);
+        v.classList.toggle('masque', v !== vus[0]);
+        v.setAttribute('aria-label', v === vus[0] && vus.length > 1 ? vus.length + ' vidéos, ' + j.dataset.nom : v.dataset.nom);
+      });
+      j.classList.toggle('vide', !vus.length);
+      j.classList.toggle('futur', !!vus.length && vus[0].classList.contains('a-venir'));
+      var plus = j.querySelector('.cal-plus');
+      if (plus) { plus.hidden = vus.length < 2; plus.textContent = '+' + (vus.length - 1); }
+    });
+    var n = 0;
+    document.querySelectorAll('.prog-groupe').forEach(function (g) {
+      var ici = 0;
+      g.querySelectorAll('.prog-ligne').forEach(function (l) { l.hidden = !passe(l); if (!l.hidden) ici++; });
+      g.hidden = !ici;
+      n += ici;
+    });
+    choixTheme.value = filtre.theme;
+    choixTheme.classList.toggle('choisi', !!filtre.theme);
+    choixQui.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.qui === filtre.qui ? 'true' : 'false'); });
+    compte.hidden = !filtre.theme && !filtre.qui;
+    compte.innerHTML = compte.hidden ? '' : '<strong>' + (n ? n + (n > 1 ? ' vidéos' : ' vidéo') : 'Aucune vidéo pour ce choix') + '</strong> <button type="button" class="cal-effacer">Tout afficher</button>';
+    /* Si le mois affiché n'a plus rien, on passe au mois le plus proche qui a une vidéo. */
+    var pleins = mois.map(function (m, k) { return k; }).filter(function (k) { return blocs[k].querySelector('.cal-video.vue'); });
+    if (pleins.length && pleins.indexOf(courant) < 0) {
+      montrer(pleins.sort(function (a, b) { return Math.abs(a - courant) - Math.abs(b - courant); })[0]);
+    }
+  }
+  choixTheme.addEventListener('change', function () { filtre.theme = choixTheme.value; appliquer(); });
+  choixQui.forEach(function (b) { b.addEventListener('click', function () { filtre.qui = b.dataset.qui; appliquer(); }); });
+  compte.addEventListener('click', function (e) {
+    if (!e.target.closest('.cal-effacer')) return;
+    filtre = { theme: '', qui: '' };
+    appliquer();
+    choixTheme.focus();
+  });
+  document.querySelector('.cal-filtres').hidden = false;
+  appliquer();
+
+  /* Dans le programme : « aujourd'hui » et « demain » à la place du jour. */
+  document.querySelectorAll('.prog-ligne.a-venir .prog-date[data-jour]').forEach(function (q) {
+    var ecart = Math.round((new Date(q.dataset.jour + 'T12:00') - new Date(iso + 'T12:00')) / 864e5);
+    if (ecart === 0 || ecart === 1) q.querySelector('small').textContent = ecart ? 'demain' : "aujourd'hui";
+  });
+
+  /* La fiche d'une vidéo, ou la liste d'un jour qui en a plusieurs. */
   var fiche = document.createElement('dialog');
   if (!fiche.showModal) return;
   fiche.className = 'fiche';
   document.body.appendChild(fiche);
-  fiche.addEventListener('click', function (e) {
-    if (e.target === fiche || e.target.closest('.fiche-fermer')) fiche.close();
-  });
+  function remplir(nom, contenu) {
+    fiche.innerHTML = '<div class="fiche-corps"><button type="button" class="fiche-fermer">Fermer</button></div>';
+    fiche.firstChild.appendChild(contenu);
+    fiche.setAttribute('aria-label', nom);
+    fiche.scrollTop = 0;
+    if (!fiche.open) fiche.showModal();
+  }
   function ouvrir(v) {
+    var jour = v.closest('.cal-jour');
+    var vus = jour ? visibles(jour) : [];
+    if (vus.length > 1) {
+      var liste = document.createElement('div');
+      var titre = document.createElement('h2');
+      titre.textContent = vus.length + ' vidéos, ' + jour.dataset.nom;
+      liste.appendChild(titre);
+      vus.forEach(function (x) {
+        liste.appendChild(document.querySelector('.prog-ligne[data-fiche="' + x.dataset.fiche + '"]').cloneNode(true));
+      });
+      remplir(titre.textContent, liste);
+      return true;
+    }
     var modele = document.getElementById(v.dataset.fiche);
     if (!modele) return false;
-    fiche.innerHTML = '<div class="fiche-corps"><button type="button" class="fiche-fermer">Fermer</button></div>';
-    fiche.firstChild.appendChild(modele.content.cloneNode(true));
-    fiche.setAttribute('aria-label', v.querySelector('.cal-titre').textContent);
-    fiche.showModal();
+    remplir(v.dataset.nom || v.getAttribute('aria-label'), modele.content.cloneNode(true));
     return true;
   }
-  document.querySelectorAll('.cal-video[data-fiche]').forEach(function (v) {
-    v.addEventListener('click', function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      if (ouvrir(v)) e.preventDefault();
-    });
-    if (v.tagName !== 'A') {
-      v.tabIndex = 0;
-      v.setAttribute('role', 'button');
-      v.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(v); }
-      });
-    }
+  document.addEventListener('click', function (e) {
+    if (e.target === fiche || e.target.closest('.fiche-fermer')) { fiche.close(); return; }
+    var v = e.target.closest('[data-fiche]');
+    if (!v || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (ouvrir(v)) e.preventDefault();
   });
 })();

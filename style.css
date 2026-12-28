@@ -537,20 +537,60 @@ var { font-family: var(--serif); font-style: italic; }
 .contrib-videos { margin: 0.2rem 0 0.6rem; padding-left: 1.2rem; }
 .contrib-videos li { margin-bottom: 0.25rem; }
 
-/* Calendrier en grille (videos/calendrier.html) : un mois, lundi → dimanche */
-.cal { width: min(62rem, calc(100vw - 48px)); margin: 1rem 0 2.2rem calc((100% - min(62rem, calc(100vw - 48px))) / 2); }
-.cal-entete, .cal-grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-.cal-entete div { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; color: var(--gris); padding: 0.2rem 0.35rem; }
-.cal-jour { background: var(--papier); min-height: 6.5rem; padding: 0.35rem; display: flex; flex-direction: column; gap: 0.3rem; }
-.cal-jour.hors { background: transparent; }
-.cal-date { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; align-self: flex-start; padding: 0 0.25em; }
-.cal-jsem, .cal-mois { display: none; }
-.cal-video { display: block; font-size: 0.78rem; line-height: 1.2; padding: 0.3rem 0.35rem; text-decoration: none; color: var(--encre); border: 1.5px solid var(--encre); overflow-wrap: break-word; }
-.cal-video.en-ligne { background: var(--jaune); }
-.cal-video.a-venir { background: var(--blanc); border-style: dashed; }
-a.cal-video:hover, a.cal-video:focus-visible, .cal-video[role=button]:hover, .cal-video[role=button]:focus-visible { background: var(--encre); color: var(--jaune); }
-.cal-video[role=button] { cursor: pointer; }
-/* Les boutons des mois (affichés par site.js, un mois à la fois) */
+/* Calendrier (videos/calendrier.html) : à gauche un mois en images, à droite le programme avec les titres */
+.cal-duo { width: min(68rem, calc(100vw - 48px)); margin: 1.4rem 0 2.2rem calc((100% - min(68rem, calc(100vw - 48px))) / 2); display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 10fr); gap: 0 2.6rem; align-items: start; }
+.cal-filtres, .cal-compte { grid-column: 1 / -1; }
+.cal-filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.6rem; padding: 0.8rem 0; border-top: 2px solid var(--encre); border-bottom: 2px solid var(--encre); }
+.cal-filtres[hidden], .cal-compte[hidden], .prog-ligne[hidden], .prog-groupe[hidden] { display: none; }
+.cal-filtres label, .cal-qui-nom { font-weight: 700; }
+.cal-filtres select, .cal-qui button, .cal-effacer { font-family: var(--sans); font-size: 1rem; font-weight: 700; min-height: 44px; background: var(--blanc); color: var(--encre); border: 1.5px solid var(--encre); border-radius: 0; cursor: pointer; }
+.cal-filtres select { margin-left: 0.4rem; padding: 0 0.6rem; max-width: 100%; }
+.cal-filtres select.choisi, .cal-qui button[aria-pressed=true] { background: var(--jaune); }
+.cal-qui { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cal-qui button { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0 0.8rem; }
+.cal-qui button img { width: 41px; height: 41px; object-fit: cover; object-position: top; margin-left: -0.8rem; }
+.cal-qui button:hover:not([aria-pressed=true]), .cal-effacer:hover { background: var(--papier); }
+.cal-filtres select:focus-visible, .cal-qui button:focus-visible, .cal-effacer:focus-visible, .cal-video:focus-visible, .prog-ligne:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+.cal-compte { margin: 0.9rem 0 0; }
+.cal-effacer { min-height: 36px; margin-left: 0.6rem; padding: 0 0.7rem; }
+.cal-gauche { position: sticky; top: 1rem; }
+.cal-entete, .cal-grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.cal-entete div { font-family: var(--mono); font-size: 0.72rem; color: var(--gris); text-align: center; padding: 0.2rem 0; }
+.cal-jour { position: relative; aspect-ratio: 1 / 1.06; display: grid; place-items: center; }
+.cal-date { font-family: var(--mono); font-size: 0.9rem; color: var(--gris); }
+.cal-jour:not(.vide) .cal-date { position: absolute; left: 0; top: 0; z-index: 2; background: var(--encre); color: var(--blanc); font-size: 0.8rem; font-weight: 700; line-height: 1.5; padding: 0 0.4em; pointer-events: none; }
+.cal-jour.futur:not(.vide) .cal-date { background: var(--jaune); color: var(--encre); }
+.cal-jour.aujourdhui { box-shadow: 0 0 0 2.5px var(--encre); }
+.cal-jour.aujourdhui.vide .cal-date { color: var(--encre); font-weight: 700; }
+.cal-video { position: absolute; inset: 0; overflow: hidden; display: none; cursor: pointer; }
+.cal-video.vue, .cal-date + .cal-video:not(.masque) { display: block; }
+.cal-video img, .prog-tete img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cal-jour:not(.vide):hover, .cal-jour:has(:focus-visible) { box-shadow: 0 0 0 4px var(--jaune), 0 0 0 6px var(--encre); z-index: 3; }
+.cal-sans { display: grid; place-items: center; width: 100%; height: 100%; background: var(--papier); font-size: 1.5rem; font-weight: 700; color: var(--encre); }
+.cal-plus { position: absolute; right: 0; bottom: 0; z-index: 2; background: var(--jaune); font-family: var(--mono); font-size: 0.85rem; font-weight: 700; line-height: 1.5; padding: 0 0.35em; pointer-events: none; }
+.cal-jour.vide .cal-plus, .cal-plus[hidden] { display: none; }
+.cal-legende { font-size: 0.9rem; margin-top: 1rem; }
+.cal-cle { display: inline-block; white-space: nowrap; margin-right: 1rem; }
+.cal-puce { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; background: var(--encre); color: var(--blanc); padding: 0.1rem 0.4em; }
+.cal-puce.a-venir { background: var(--jaune); color: var(--encre); }
+.cal-puce.aujourdhui { background: none; color: var(--encre); box-shadow: inset 0 0 0 2px var(--encre); }
+.cal-nom { margin: 1.4rem 0 0.4rem; }
+.cal-rien { margin: 1rem 0; }
+/* Le programme */
+.cal-droite h2 { margin: 0; padding: 1.4rem 0 0.5rem; border-bottom: 2px solid var(--encre); font-size: 1.35rem; }
+.prog-groupe + .prog-groupe { margin-top: 0.8rem; }
+.prog-ligne { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr) 64px; gap: 0.9rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--gris-clair); color: var(--encre); text-decoration: none; cursor: pointer; }
+button.prog-ligne { width: 100%; font: inherit; text-align: left; background: none; border-width: 0 0 1px; border-radius: 0; }
+button.cal-video { width: 100%; height: 100%; padding: 0; border: 0; font: inherit; }
+.prog-ligne:hover, button.prog-ligne:hover { background: var(--papier); }
+.prog-ligne:hover .prog-titre { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+.prog-date b { display: block; width: fit-content; font-size: 2rem; line-height: 1.05; }
+.prog-ligne.a-venir .prog-date b { background: var(--jaune); padding: 0 0.15em; }
+.prog-date small { display: block; font-family: var(--mono); font-size: 0.72rem; font-weight: 700; margin-top: 0.2rem; }
+.prog-titre { display: block; font-weight: 700; font-size: 1.1rem; line-height: 1.25; }
+.prog-de { display: block; font-size: 0.92rem; line-height: 1.35; color: var(--gris); margin-top: 0.15rem; }
+.prog-tete { width: 64px; height: 68px; }
+/* Les boutons des mois (affichés par site.js, un mois à la fois) et la fiche d'une vidéo */
 .cal-barre { display: flex; flex-wrap: wrap; gap: 6px; margin: 1rem 0; }
 .cal-barre[hidden], .cal-bloc[hidden] { display: none; }
 .cal-barre button, .fiche-fermer { font-family: var(--sans); font-size: 1rem; font-weight: 700; line-height: 1.2; min-height: 44px; padding: 0.5rem 0.9rem; background: var(--blanc); color: var(--encre); border: 1.5px solid var(--encre); border-radius: 0; cursor: pointer; }
@@ -559,8 +599,6 @@ a.cal-video:hover, a.cal-video:focus-visible, .cal-video[role=button]:hover, .ca
 .cal-barre button:disabled { color: var(--gris); border-color: var(--gris-clair); cursor: default; }
 .cal-barre button:focus-visible, .fiche-fermer:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
 .cal-actif .cal-nom { display: none; }
-.cal-rien { margin: 1rem 0; }
-/* La fiche d'une vidéo, ouverte au clic dans le calendrier */
 .fiche { width: min(34rem, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 0; border: 2px solid var(--encre); background: var(--blanc); color: var(--encre); }
 .fiche::backdrop { background: rgba(17, 17, 17, 0.7); }
 .fiche-corps { padding: 1.1rem; display: flow-root; }
@@ -571,31 +609,19 @@ a.cal-video:hover, a.cal-video:focus-visible, .cal-video[role=button]:hover, .ca
 .fiche .carte .avec { padding-top: 0.8rem; }
 .fiche-lien { display: inline-block; margin-top: 1rem; padding: 0.6rem 0.9rem; background: var(--jaune); color: var(--encre); font-weight: 700; text-decoration: none; }
 .fiche-lien:hover, .fiche-lien:focus-visible { background: var(--encre); color: var(--jaune); }
-.cal-theme { display: block; font-family: var(--mono); font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 0.15rem; }
-.cal-titre { display: block; font-weight: 700; }
-.cal-qui { display: block; font-size: 0.7rem; margin-top: 0.15rem; }
-.cal-jour.aujourdhui { box-shadow: inset 0 0 0 3px var(--encre); }
-.cal-jour.aujourdhui .cal-date, .cal-pastille { background: var(--encre); color: var(--jaune); }
-.cal-legende { font-size: 0.9rem; line-height: 2.1; }
-.cal-cle { display: inline-block; white-space: nowrap; margin-right: 0.9rem; }
-.cal-legende .cal-video { display: inline-block; margin: 0 0.25rem 0 0; padding: 0.05rem 0.4rem; }
-.cal-pastille { display: inline-block; width: 1.6em; height: 1.1em; vertical-align: -0.15em; margin: 0 0.25rem 0 0; }
-/* Jour chargé (le lancement : cinq vidéos) : étiquettes compactes, le titre seul */
-.cal-jour.charge { gap: 0.2rem; }
-.cal-jour.charge .cal-theme, .cal-jour.charge .cal-qui { display: none; }
-.cal-jour.charge .cal-video { font-size: 0.7rem; padding: 0.15rem 0.3rem; }
-.cal-jour.charge .cal-titre { font-weight: 600; }
-@media (max-width: 699px) {
-  .cal-jour.charge .cal-theme, .cal-jour.charge .cal-qui { display: block; }
-  .cal-jour.charge .cal-video { font-size: 0.9rem; padding: 0.3rem 0.35rem; }
-  .cal { width: auto; margin: 1rem 0 2rem; }
-  .cal-entete, .cal-barre .cal-fleche { display: none; }
-  .cal-grille { display: block; }
-  .cal-jour.hors, .cal-jour.vide { display: none; }
-  .cal-jour.vide.aujourdhui { display: flex; }
-  .cal-jour { min-height: 0; margin-bottom: 6px; padding: 0.5rem; }
-  .cal-jsem, .cal-mois { display: inline; }
-  .cal-date { font-size: 0.85rem; }
-  .cal-jour.aujourdhui .cal-date::after { content: " · aujourd'hui"; }
-  .cal-video { font-size: 0.9rem; }
+.fiche h2 { margin: 0 0 0.5rem; font-size: 1.35rem; }
+.fiche .prog-tete img { float: none; width: 100%; height: 100%; margin: 0; }
+@media (max-width: 860px) {
+  .cal-duo { display: block; width: auto; margin: 1rem 0 2rem; }
+  .cal-gauche { position: static; }
+  .cal-barre .cal-fleche { display: none; }
+  .cal-filtres label { display: flex; align-items: center; width: 100%; }
+  .cal-filtres select { flex: 1; min-width: 0; }
+  .cal-qui-nom { width: 100%; }
+}
+@media (max-width: 480px) {
+  .cal-entete, .cal-grille { gap: 3px; }
+  .cal-jour:not(.vide) .cal-date, .cal-plus { font-size: 0.7rem; }
+  .prog-ligne { grid-template-columns: 3.7rem minmax(0, 1fr) 56px; gap: 0.7rem; }
+  .prog-tete { width: 56px; height: 60px; }
 }

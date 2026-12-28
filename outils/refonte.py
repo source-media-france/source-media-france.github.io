@@ -1,6 +1,6 @@
 # Refonte du 25 novembre 2026 : menus, calendrier, pages par thème, À propos en plusieurs pages,
 # contribuer (formulaire), contact. Lancer depuis site/ : python3 -I refonte.py
-import os, re, glob, sys, datetime
+import os, re, glob, sys, datetime, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 SITE = os.getcwd()
@@ -191,7 +191,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 <meta name="description" content="{desc}">
 <link rel="icon" href="{p}assets/logo/logo-jaune.png">
 {FONTS}
-<link rel="stylesheet" href="{p}style.css?v=20261227b">
+<link rel="stylesheet" href="{p}style.css?v=20261228">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -213,7 +213,7 @@ def doc(fname, titre, desc, sur, h1, sous, main, cur, sous_voix="nous"):
 </div></main>
 
 {footer(p)}
-<script src="{p}site.js?v=20261227b"></script>
+<script src="{p}site.js?v=20261228"></script>
 </body>
 </html>
 '''
@@ -225,25 +225,45 @@ def num(i, t, ident=None):
     return f'<h2{idattr}><span class="num">{i}</span>{t}</h2>'
 
 # ------------------------------------------------------------------ 1. Calendrier
-# Une grille par mois (lundi → dimanche). Sur téléphone, le CSS la transforme en liste des seuls
-# jours qui ont une vidéo. site.js n'affiche qu'un mois à la fois (boutons des mois et flèches),
-# marque le jour J et ouvre la fiche d'une vidéo au clic. Sans JavaScript : tous les mois à la
-# suite, et chaque vidéo mène à sa page.
+# Deux vues des mêmes vidéos : le calendrier en images (une grille par mois, un visage par sortie)
+# et le programme (la liste, avec les titres). site.js n'affiche qu'un mois à la fois, marque le
+# jour J, filtre les deux vues par thème et par intervenant, et ouvre la fiche d'une vidéo au clic.
+# Sans JavaScript : tous les mois à la suite, tout le programme, et chaque vidéo mène à sa page.
 # Les mois vont du premier au dernier mois daté, et au moins jusqu'à MOIS_OUVERT.
 MOIS_OUVERT = (2027, 1)
+MOIS_COURTS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 JOURS_COURTS = ["Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam.", "Dim."]
-def etiquette_cal(v):
-    theme = TH[v["th"]][0] + (f" · ép. {v['ep']}" if v.get("ep") else "")
+def affiche(v):
+    """La petite miniature d'une vidéo (240 × 427), fabriquée à partir de assets/videos/<page>.jpg ; vide s'il n'y en a pas."""
+    if not v.get("page"): return ""
+    nom = v["page"][:-5] + ".jpg"
+    grande, petite = os.path.join(SITE, "assets/videos", nom), os.path.join(SITE, "assets/videos/mini", nom)
+    if not os.path.exists(grande): return ""
+    if not os.path.exists(petite) or os.path.getmtime(petite) < os.path.getmtime(grande):
+        os.makedirs(os.path.dirname(petite), exist_ok=True)
+        subprocess.run(["sips", "-z", "427", "240", grande, "--out", petite], check=True, stdout=subprocess.DEVNULL)
+    return f'<img src="../assets/videos/mini/{nom}" alt="" width="240" height="427" loading="lazy">'
+def lien_cal(v, classe, corps):
+    """Une vidéo cliquable, dans la grille ou dans le programme : un lien si elle a une page, sinon un bouton (site.js)."""
+    balise, href = ("a", f' href="{v["page"]}"') if v.get("page") else ("button", "")
     etat = "en-ligne" if en_ligne(v) else "a-venir"
-    aide = "en ligne" if en_ligne(v) else "à venir"
-    nom = PERS[v["a"]][0].split()[0] if v.get("a") else ""
-    corps = f'<span class="cal-theme">{theme}</span><span class="cal-titre">{v["t"]}</span>' + (f'<span class="cal-qui">{nom}</span>' if nom else "")
-    if v.get("page"):
-        return f'<a class="cal-video {etat}" href="{v["page"]}" data-fiche="fiche-{V.index(v)}" aria-label="{v["t"]}, {aide}">{corps}</a>'
-    return f'<span class="cal-video {etat}" data-fiche="fiche-{V.index(v)}" aria-label="{v["t"]}, {aide}">{corps}</span>'
+    typ = "" if v.get("page") else ' type="button"'
+    return f'<{balise}{typ} class="{classe} {etat}"{href} data-fiche="fiche-{V.index(v)}" data-theme="{v["th"]}" data-qui="{v["a"]}" aria-label="{v["t"]}, {"en ligne" if en_ligne(v) else "à venir"}">{corps}</{balise}>'
+def tete(v):
+    return affiche(v) or '<span class="cal-sans" aria-hidden="true">?</span>'
+def insecable(t):
+    return re.sub(r" ([?:!»%])", "\u00a0\\1", t).replace("« ", "«\u00a0")
+def ligne_prog(v):
+    if v.get("date"):
+        d = datetime.date.fromisoformat(v["date"])
+        quand = f'<span class="prog-date" data-jour="{v["date"]}"><b>{d.day}</b><small>{JOURS_COURTS[d.weekday()].lower()} {MOIS_COURTS[d.month-1]}</small></span>'
+    else:
+        quand = '<span class="prog-date"><small>bientôt</small></span>'
+    ep = f" · épisode {v['ep']}" if v.get("ep") else ""
+    return "    " + lien_cal(v, "prog-ligne", f'{quand}<span class="prog-texte"><span class="prog-titre">{insecable(v["t"])}</span><span class="prog-de">{PERS[v["a"]][0]} · {TH[v["th"]][0]}{ep}</span></span><span class="prog-tete">{tete(v)}</span>')
 def fiche_cal(v):
     """Ce qui s'ouvre au clic dans le calendrier : la carte de la vidéo, sa miniature si elle est sortie, le lien vers sa page."""
-    img = f'<img src="../assets/videos/{v["page"][:-5]}.jpg" alt="" width="600" height="1067">' if en_ligne(v) else ""
+    img = affiche(v).replace("/mini/", "/").replace('width="240" height="427"', 'width="600" height="1067"')
     lien = ""
     if v.get("page"):
         lien = f'<p><a class="fiche-lien" href="{v["page"]}">{"Voir la vidéo et ses sources" if en_ligne(v) else "Lire la page et ses sources"}</a></p>'
@@ -267,9 +287,9 @@ def grille_mois(annee, mois):
         else:
             vs = [v for v in V if v.get("date") == iso]
             n = "1<sup>er</sup>" if d.day == 1 else str(d.day)
-            etiq = "".join(etiquette_cal(v) for v in vs)
-            classe = "cal-jour" + ("" if vs else " vide") + (" charge" if len(vs) >= 3 else "")
-            cases.append(f'      <div class="{classe}" data-jour="{iso}"><span class="cal-date"><span class="cal-jsem">{JOURS[d.weekday()]} </span>{n}<span class="cal-mois"> {MOIS[mois-1]}</span></span>{etiq}</div>')
+            etiq = "".join(lien_cal(v, "cal-video", tete(v)) for v in vs) + (f'<span class="cal-plus" aria-hidden="true">+{len(vs)-1}</span>' if len(vs) > 1 else "")
+            classe = "cal-jour" + ("" if vs else " vide")
+            cases.append(f'      <div class="{classe}" data-jour="{iso}" data-nom="{date_long(iso).replace("<sup>er</sup>", "er")}"><span class="cal-date">{n}</span>{etiq}</div>')
         d += datetime.timedelta(days=1)
     entete = "".join(f'<div>{j}</div>' for j in JOURS_COURTS)
     return f'''  <div class="cal">
@@ -297,25 +317,51 @@ barre_mois = f'''  <div class="cal-barre" role="group" aria-label="Choisir un mo
     {"".join(boutons_mois)}
     <button type="button" class="cal-fleche" data-pas="1" aria-label="Mois suivant">→</button>
   </div>'''
-fiches_cal = chr(10).join(fiche_cal(v) for v in V if v.get("date"))
-legende = '''  <p class="cal-legende">Cliquez sur une vidéo pour voir de quoi il s\'agit.<br><span class="cal-cle"><span class="cal-video en-ligne"><span class="cal-titre">En ligne</span></span> vidéo sortie</span> <span class="cal-cle"><span class="cal-video a-venir"><span class="cal-titre">À venir</span></span> vidéo prévue</span> <span class="cal-cle"><span class="cal-pastille" aria-hidden="true"></span> aujourd'hui</span></p>'''
-main = f'''  <p>Toutes les sorties, jour par jour. Chaque vidéo a sa page, avec ses sources et ses données, et la vidéo elle-même dès sa sortie.</p>
+fiches_cal = chr(10).join(fiche_cal(v) for v in V)
+legende = '''  <p class="cal-legende"><span class="cal-cle"><span class="cal-puce">12</span> en ligne</span> <span class="cal-cle"><span class="cal-puce a-venir">12</span> à venir</span> <span class="cal-cle"><span class="cal-puce aujourdhui">12</span> aujourd'hui</span></p>'''
+# Les filtres : seulement les thèmes et les personnes qui ont au moins une vidéo.
+options = "".join(f'<option value="{k}">{n}</option>' for k, n, _, _ in THEMES if any(v["th"] == k for v in V))
+def visage(k):
+    """La miniature la plus récente de la personne, pour son bouton."""
+    vs = sorted([v for v in V if v["a"] == k and v.get("date") and affiche(v)], key=lambda v: v["date"])
+    return affiche(vs[-1]).replace(' loading="lazy"', "") if vs else ""
+boutons_qui = "".join(f'<button type="button" data-qui="{k}" aria-pressed="false" aria-label="{PERS[k][0]}">{visage(k)}{PERS[k][0].split()[0]}</button>' for k in PERS if any(v["a"] == k for v in V))
+filtres = f'''  <div class="cal-filtres" hidden>
+    <label>Thème <select data-filtre="theme"><option value="">Tous les thèmes</option>{options}</select></label>
+    <div class="cal-qui" role="group" aria-label="Intervenant"><span class="cal-qui-nom">Avec</span><button type="button" data-qui="" aria-pressed="true">Tout le monde</button>{boutons_qui}</div>
+  </div>
+  <p class="cal-compte" aria-live="polite" hidden></p>'''
+def groupe(titre, vs, ident):
+    return f'''  <section class="prog-groupe" id="{ident}">
+  <h2>{titre}</h2>
+  <div class="prog">
+{chr(10).join(ligne_prog(v) for v in vs)}
+  </div>
+  </section>''' if vs else ""
+datees = sorted([v for v in V if v.get("date")], key=lambda v: v["date"])
+programme = (chr(10) + chr(10)).join(g for g in (
+    groupe("Prochainement", [v for v in datees if not en_ligne(v)], "prochainement"),
+    groupe("Bientôt", [v for v in V if not v.get("date") and not v.get("pilote")], "bientot"),
+    groupe("Déjà en ligne", [v for v in datees[::-1] if en_ligne(v)], "en-ligne")) if g)
+main = f'''  <p>Toutes les sorties, passées et à venir. Cliquez sur une vidéo pour voir de quoi il s'agit.</p>
 
-  {num(1, "Mois par mois")}
+  <div class="cal-duo">
+{filtres}
 
+  <div class="cal-gauche">
 {barre_mois}
-
-{legende}
 
 {(chr(10) + chr(10)).join(blocs_mois)}
 
+{legende}
+  </div>
+
+  <div class="cal-droite">
+{programme}
+  </div>
+  </div>
+
 {fiches_cal}
-
-  {num(2, "Bientôt", "bientot")}
-
-  <p>Ces vidéos sont écrites ou tournées. Leur date de sortie sera ajoutée ici.</p>
-
-{cartes([v for v in V if not v.get("date") and not v.get("pilote")], montrer_theme=True)}
 '''
 doc("videos/calendrier.html", "Le calendrier des sorties · SOURCE ?",
     "Les dates de sortie des vidéos SOURCE ? à partir du 1er décembre 2026, et les vidéos prévues.",
