@@ -54,7 +54,7 @@ def verif(cle):
 
 # Corrections publiées, par page (à reporter aussi dans corrections.html, écrit à la main)
 CORRECTIONS = {
- "ce-graphique-dit-il-la-verite.html": "<p><strong>Précision du 28 décembre 2026.</strong> Dans la vidéo, on dit que « l'échelle ne part pas de zéro ». Le terme exact est « axe tronqué » : c'est l'origine de l'axe qui change. L'échelle, c'est la correspondance entre les distances sur le graphique et les valeurs. La conclusion de la vidéo ne change pas. Merci à l'abonné, professeur de mathématiques, qui nous l'a signalé en commentaire.</p>",
+ "ce-graphique-dit-il-la-verite.html": "<p><strong>Précision du 28 décembre 2026.</strong> Dans la vidéo, on dit que « l'échelle ne part pas de zéro ». Le terme exact est « axe tronqué » : c'est l'origine de l'axe qui change. L'échelle, c'est la correspondance entre les distances sur le graphique et les valeurs. La conclusion de la vidéo ne change pas. Merci à l'abonné, professeur de mathématiques, qui nous l'a signalé en commentaire sous la vidéo, sur YouTube.</p>",
 }
 
 def page(fname, titre, desc, sur, accroche, statut, fiche, explication, montre, sources, donnees, relecture):
