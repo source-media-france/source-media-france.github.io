@@ -23,6 +23,7 @@ EXPL = {
  "pourquoi-la-corruption-varie.html": "La richesse compte, mais pas seulement : à revenu égal, les écarts restent grands. L'État de droit, l'éducation ou une démocratie ancienne reviennent souvent, mais ce sont surtout des corrélations.",
  "ce-graphique-dit-il-la-verite.html": "Avant de croire un graphique, deux questions : d'où part l'échelle, et quelle durée il montre. Avec le chômage, sur un an puis sur dix ans.",
  "penalite-de-l-enfant.html": "Après une naissance, le salaire des mères décroche et celui des pères ne bouge pas : c'est la pénalité de l'enfant, mesurée en France et dans 134 pays.",
+ "depenses-d-education.html": "En part du PIB, un peu plus que la moyenne de l'OCDE ; par élève, à peine plus ; et un peu moins une fois corrigée la façon de compter les retraites des fonctionnaires.",
  "points-ou-pourcentage.html": "Le taux de la taxe foncière à Paris est passé de 13,5 % à 20,5 % : 7 points de plus, ou 52 % de plus. La même hausse, dite de deux façons.",
  "aide-au-developpement-c-est-quoi.html": "De l'argent public, donné ou prêté par des pays riches à des pays plus pauvres : d'où il vient, par où il passe, et ce qu'il pèse dans le budget.",
  "aide-au-developpement-est-elle-inefficace.html": "Cinquante ans de recherche en trois périodes : pas de consensus d'abord, des effets sous conditions ensuite, puis des études projet par projet qui montrent que l'aide compte.",
@@ -1990,3 +1991,125 @@ page("pourquoi-la-corruption-varie.html", "Pourquoi la corruption varie-t-elle d
      ]),
      [("Écriture du script", "Andrea Rouchon", "fait"), ("Tournage et montage", "comité", "fait"),
       ("Accord du chercheur sur la version montée", "Andrea Rouchon", "en cours")])
+
+# =====================================================================================
+# 16. La France dépense-t-elle plus que les autres pays pour l'école ? (Marine, dépenses d'éducation 1)
+# Tout vient du dossier Marine (Depense_educ.docx, Dep_Educ1_coulisse.csv, Depeduc1_1 à 3.png, tableaux de l'OCDE,
+# note de la DEPP) et du montage Marine/montage/depeduc-v1. Chiffres vérifiés le 29 décembre 2026 dans la note de
+# la DEPP, le classeur de l'OCDE (tableaux C1.4 et C1.5) et le chapitre 3 de l'IPP.
+DEPP_2642 = "https://www.education.gouv.fr/depp/en-2025-1992-milliards-d-euros-consacres-l-education-soit-67-du-pib-506005"
+OCDE_RSE26 = "https://www.oecd.org/fr/publications/regards-sur-l-education-2026_cba0b622-fr.html"
+IPP_CAS = "https://www.ipp.eu/publication/retraites-des-fonctionnaires-detat-faut-il-changer-la-convention-comptable/"
+PALE_DE = "#DDD9CC"
+
+def barres_de(uid, titre, rows, vmax, repere=None):
+    """Barres verticales à partir de 0. rows = [(nom, valeur, style)] avec style "jaune", "noir" ou "pale" ;
+    repere = valeur de la ligne en tirets (la moyenne de l'OCDE)."""
+    x0, x1, y0, y1 = 40, 600, 250, 50
+    Y = lambda v: y0 - v / vmax * (y0 - y1)
+    n = len(rows); pas = (x1 - x0) / n; lb = min(130, pas * 0.6)
+    b = []
+    for i, (nom, v, style) in enumerate(rows):
+        cx = x0 + pas * (i + 0.5); pale = style == "pale"
+        fill = JAUNE if style == "jaune" else PALE_DE if pale else ENCRE
+        b.append(f'<rect x="{cx - lb / 2:.1f}" y="{Y(v):.1f}" width="{lb:.1f}" height="{y0 - Y(v):.1f}" fill="{fill}"' + ('' if pale else f' stroke="{ENCRE}" stroke-width="1.5"') + '/>')
+        yv = Y(repere) if repere and 0 < repere - v < vmax * 0.08 else Y(v)   # juste sous la ligne en tirets : le chiffre passe au-dessus
+        b.append(texte(round(cx, 1), round(yv - 10, 1), fr(v, 1) + " %", 20, gras=not pale, cls="gris" if pale else ""))
+        for k, l in enumerate(nom.split("\n")):
+            b.append(texte(round(cx, 1), y0 + 24 + 18 * k, l, 15, gras=not pale, cls="gris" if pale else ""))
+    if repere:
+        b.append(f'<line x1="{x0}" y1="{Y(repere):.1f}" x2="{x1}" y2="{Y(repere):.1f}" stroke="{ENCRE}" stroke-width="1.5" stroke-dasharray="6 5"/>')
+    b.append(f'<line x1="{x0}" y1="{y0}" x2="{x1}" y2="{y0}" stroke="{ENCRE}" stroke-width="2"/>')
+    return svg(uid, titre, 640, 300, "".join(b))
+
+cotisation_de = svg("v3", "Pour un salaire hors primes de 100, l'État compte 74 de cotisation retraite. Le taux recalculé par l'IPP, celui d'un régime qui compterait autant de cotisants par retraité que la moyenne, est de 35.", 640, 250,
+    texte(40, 28, "salaire, hors primes", 15, anchor="start", gras=True) + f'<rect x="40" y="38" width="500" height="34" fill="{ENCRE}"/>' + texte(552, 61, "100", 16, anchor="start", gras=True) +
+    texte(40, 106, "cotisation retraite comptée par l'État", 15, anchor="start", gras=True) + f'<rect x="40" y="116" width="370" height="34" fill="{JAUNE}" stroke="{ENCRE}" stroke-width="1.5"/>' + texte(422, 139, "74", 16, anchor="start", gras=True) +
+    texte(40, 184, "cotisation recalculée par l'IPP, avec une démographie moyenne", 15, anchor="start", cls="gris") + f'<rect x="40" y="194" width="173.5" height="34" fill="{PALE_DE}"/>' + texte(225, 217, "35", 16, anchor="start", cls="gris"))
+
+page("depenses-d-education.html", "La France dépense-t-elle plus que les autres pays pour l'école ?",
+     "En part du PIB, un peu plus que la moyenne de l'OCDE ; par élève, à peine plus ; et un peu moins une fois corrigée la façon de compter les retraites des fonctionnaires. Résumé, graphiques, calcul et sources de la vidéo de Marine de Talancé.",
+     "Éducation · bientôt",
+     "",
+     PRETE,
+     [("La question", "199 milliards d'euros pour l'éducation en 2025, dont près de 82 % d'argent public : la France dépense-t-elle plus d'argent public que les autres pays pour son école ?"),
+      ("La réponse", "Ça dépend de la façon de compter. En part du PIB, un peu plus que la moyenne de l'OCDE : 4,4 % contre 3,9 %. Par élève, à peine plus : l'équivalent de 22,6 % de ce que produit un habitant, contre 21,3 %. Et une fois corrigée la façon dont la France compte les retraites de ses fonctionnaires, un peu moins : 20,5 %."),
+      ("Résumé", "Pour comparer des pays très différents, on fait comme pour deux familles : on ne regarde pas combien elles dépensent dans l'absolu, mais combien par rapport à ce qu'elles gagnent. Pour un pays, c'est le PIB. En 2023, du CP aux études supérieures, la dépense publique d'éducation représente 4,4 % du PIB en France, contre 3,9 % en moyenne dans l'OCDE. Mais tous les pays n'ont pas autant de jeunes à scolariser : par élève, l'écart est deux fois plus petit. Reste les retraites : pour chaque enseignant, l'État compte une cotisation de 74 % du salaire hors primes, qui paie aussi les pensions des fonctionnaires déjà retraités. L'école paraît donc plus chère qu'elle ne l'est. Une fois cette cotisation corrigée, la France passe un peu sous la moyenne de l'OCDE."),
+      ("Avec", MT),
+      ("Sources principales", f'<span class="crochet long"><a href="{DEPP_2642}">DEPP, Note d\'information n° 26.42, 2026</a></span> <span class="crochet long"><a href="{OCDE_RSE26}">OCDE, Regards sur l\'éducation 2026</a></span> <span class="crochet long"><a href="{IPP_CAS}">Aubert, Pedrono, Tô et Tochev, IPP, 2025</a></span>'),
+      ("La limite", "Le dernier chiffre, 20,5 %, n'est pas un chiffre publié : c'est un calcul de Marine de Talancé, à partir des écarts mesurés par l'IPP. Seule la France est corrigée. Et ces moyennes, du CP aux études supérieures, cachent de grandes différences selon les niveaux."),
+      ("Thème", '<a href="education.html">Éducation</a>')],
+     f'''<p class="chapeau">199 milliards d'euros : c'est ce que la France a dépensé pour son système éducatif en 2025. Près de 82 % de ces dépenses sont de l'argent public <span class="crochet">DEPP, 2026</span>. Mais est-ce que la France dépense plus d'argent public que les autres pays pour son école ?</p>
+
+  <h3>Comme pour deux familles</h3>
+
+  <p>Difficile de comparer des pays si différents. On fait donc ce qu'on ferait pour comparer deux familles : ce qui compte, ce n'est pas combien on dépense dans l'absolu, mais combien on dépense par rapport à ce qu'on gagne. Pour un pays, ce qu'il gagne, c'est le PIB : la valeur de ce qu'il a produit sur un an.</p>
+
+  <figure class="figure">
+    {barres_de("v1", "Dépenses publiques d'éducation en 2023, du CP aux études supérieures : 4,4 % du PIB en France, 3,9 % en moyenne dans l'OCDE.", [("France", 4.4, "jaune"), ("Moyenne OCDE", 3.9, "noir")], 5.2, 3.9)}
+    <figcaption>Les dépenses publiques d'éducation en 2023, en pourcentage du PIB, du CP aux études supérieures. En France, c'est 12,5 % de plus que la moyenne de l'OCDE.<span class="src">[OCDE, Regards sur l'éducation 2026, tableau C1.4]</span></figcaption>
+  </figure>
+
+  <h3>Par élève, l'écart est deux fois plus petit</h3>
+
+  <p>Mais deux familles n'ont pas forcément le même nombre d'enfants. C'est la même chose pour les pays : certains ont plus de jeunes à scolariser, et c'est logique qu'ils dépensent plus. Alors on regarde ce que reçoit chaque élève, comparé à ce que produit en moyenne un habitant.</p>
+
+  <figure class="figure">
+    {barres_de("v2", "Dépenses publiques par élève en 2023 : l'équivalent de 22,6 % du PIB par habitant en France, 21,3 % en moyenne dans l'OCDE.", [("France", 22.6, "jaune"), ("Moyenne OCDE", 21.3, "noir")], 26, 21.3)}
+    <figcaption>Les dépenses publiques par élève, chaque année, en pourcentage de ce que produit un habitant (le PIB par habitant). C'est toujours un peu plus en France : 6 % de plus, contre 12,5 % avec la première mesure.<span class="src">[OCDE, Regards sur l'éducation 2026, tableau C1.5, en ligne]</span></figcaption>
+  </figure>
+
+  <h3>Dernière chose : les retraites</h3>
+
+  <p>Quand on calcule ce que coûte un enseignant, on prend deux choses : son salaire et sa cotisation retraite. En France, l'État compte une cotisation élevée : 74 % du salaire, hors primes <span class="crochet">IPP, 2025</span>.</p>
+
+  <figure class="figure">
+    {cotisation_de}
+    <figcaption>Pour 100 euros de salaire hors primes d'un fonctionnaire civil, l'État compte 74 euros de cotisation retraite (taux de 2023). Avec autant de cotisants par retraité que la moyenne, l'IPP calcule qu'il en faudrait 35 (taux recalculé pour 2020).<span class="src">[Aubert, Pedrono, Tô et Tochev, IPP, 2025]</span></figcaption>
+  </figure>
+
+  <p>Ces cotisations paient aussi les pensions de tous les fonctionnaires de l'État déjà retraités. Et ils sont nombreux, pour peu d'actifs. C'est comme une addition où on aurait ajouté une partie de la table d'à côté : l'école paraît plus chère qu'elle ne l'est. À l'école, la dépense par élève serait ainsi gonflée de 9,5 % environ.</p>
+
+  <figure class="figure">
+    {barres_de("v4", "Dépenses publiques par élève en 2023, retraites corrigées : la France passe de 22,6 % à 20,5 % du PIB par habitant, un peu sous la moyenne de l'OCDE, 21,3 %.", [("France" + chr(10) + "avant", 22.6, "pale"), ("France" + chr(10) + "après", 20.5, "jaune"), ("Moyenne" + chr(10) + "OCDE", 21.3, "noir")], 26, 21.3)}
+    <figcaption>Les dépenses publiques par élève, une fois les retraites corrigées. Seule la France est corrigée.<span class="src">[Calcul : M. de Talancé, 2026, d'après OCDE, 2026, et IPP, 2025]</span></figcaption>
+  </figure>
+
+  <p>Donc : la France dépense un peu plus en pourcentage du PIB, à peine plus quand on regarde par élève, et un peu moins une fois qu'on corrige pour les retraites. Mais ces statistiques cachent de grandes disparités selon les niveaux. Ça, c'est une autre histoire.</p>
+
+  <h3>Dans les coulisses : d'où viennent les 20,5 %</h3>
+
+  <p>Le dernier chiffre de la vidéo n'est publié nulle part : Marine de Talancé l'a calculé. Voici le calcul, étape par étape, pour que chacun puisse le refaire.</p>
+
+  {tableau([
+    ["1. Ce que l'IPP mesure", "La dépense par élève affichée et la dépense corrigée des retraites, en 2023 : 8 450 et 7 726 euros dans le premier degré, 11 320 et 10 334 euros dans le second degré, 13 060 et 12 259 euros dans le supérieur.", "IPP, 2025, chapitre 3, figure 4.4"],
+    ["2. La part à garder", "Dépense corrigée divisée par dépense affichée : 0,9136 pour l'école (moyenne du premier et du second degré), 0,9387 pour le supérieur.", "calcul"],
+    ["3. Ce que la France dépense", "Toutes sources de financement confondues, en 2023 : 3,693 % du PIB pour l'école, 1,658 % pour le supérieur.", "OCDE, 2026, tableau C1.4"],
+    ["4. Le surplus dû aux retraites", "3,693 × (1 − 0,9136) + 1,658 × (1 − 0,9387) = 0,319 + 0,102 = 0,421 point de PIB.", "calcul"],
+    ["5. La dépense publique corrigée", "Tout le surplus est de l'argent public : 4,392 − 0,421 = 3,971 % du PIB.", "calcul"],
+    ["6. Par élève", "Le nombre d'élèves ne change pas : 22,629 × 3,971 ÷ 4,392 = 20,46 % du PIB par habitant, dit 20,5 %. La moyenne de l'OCDE est de 21,339 % : la France passe 4 % en dessous.", "calcul"],
+  ], entetes=("Étape", "Le calcul", "D'où ça vient"))}
+
+  <p>Deux choses à garder en tête. D'abord, l'IPP applique lui-même cette règle de proportion aux chiffres de l'OCDE : la méthode n'est pas inventée pour la vidéo. Ensuite, seule la France est corrigée. L'IPP écrit qu'à sa connaissance, aucun autre pays n'affiche un taux de cotisation aussi élevé pour ses fonctionnaires, mais il n'a pas refait le calcul pays par pays.</p>''',
+     ("Ce qu'elle montre, ce qu'elle ne montre pas",
+      ["Que la réponse change avec la façon de compter : en part du PIB, par élève, ou une fois les retraites corrigées.", "Que par élève, l'écart entre la France et la moyenne de l'OCDE est deux fois plus petit qu'en part du PIB.", "Que la façon dont l'État compte les retraites de ses fonctionnaires fait paraître l'école plus chère qu'elle ne l'est."],
+      ["Si la France dépense assez, ou bien, pour son école : la vidéo compare des montants, pas des résultats.", "Les différences entre l'école primaire, le collège, le lycée et le supérieur : ces moyennes vont du CP aux études supérieures.", "Ce que donnerait la même correction dans les autres pays : seule la France est corrigée."],
+      "Elle montre", "Elle ne montre pas"),
+     liste_sources([
+       f'<strong>Bagot L., Dutey C., de Fornel C., Liogier V. et Rousseau S.</strong>, « En 2025, 199,2 milliards d\'euros consacrés à l\'éducation, soit 6,7 % du PIB », <em>Note d\'information</em> n° 26.42, DEPP, 2026. Les 199 milliards et la part d\'argent public. Accès libre. <a href="{DEPP_2642}">education.gouv.fr/depp</a> · <a href="https://doi.org/10.48464/ni-26-42">doi.org/10.48464/ni-26-42</a>',
+       f'<strong>OCDE</strong>, <em>Regards sur l\'éducation 2026</em>, tableaux C1.4 et C1.5 (en ligne). Les dépenses publiques d\'éducation en part du PIB et par élève. Accès libre. <a href="{OCDE_RSE26}">oecd.org</a> · <a href="https://stat.link/ax7gjn">les tableaux</a>',
+       f'<strong>Aubert P., Pedrono M., Tô M. et Tochev T.</strong>, « Retraites des fonctionnaires d\'État : faut-il changer la convention comptable ? », <em>Perspectives budgétaires</em>, chapitre 3, Institut des politiques publiques, juin 2025. La cotisation de 74 % et la dépense par élève corrigée. Accès libre. <a href="{IPP_CAS}">ipp.eu</a>',
+     ]),
+     tableau([
+       ["Dépense d'éducation de la France, 2025", "199,2 milliards d'euros", "vérifié dans la source le 29 décembre 2026 : DEPP, Note d'information n° 26.42 ; chiffre provisoire ; la vidéo dit 199 milliards"],
+       ["Part d'argent public", "81,8 %", "idem ; État 55,3 %, collectivités territoriales 22,9 %, autres administrations publiques 3,6 % ; la vidéo dit « près de 82 % »"],
+       ["Dépense publique d'éducation, France, 2023", "4,4 % du PIB", "vérifié dans la source le 29 décembre 2026 : OCDE, tableau C1.4 ; du primaire au supérieur, recherche comprise ; valeur exacte 4,392"],
+       ["Idem, moyenne de l'OCDE", "3,9 % du PIB", "idem ; valeur exacte 3,903 ; écart avec la France : 12,5 %"],
+       ["Dépense publique par élève, France, 2023", "22,6 % du PIB par habitant", "vérifié dans la source le 29 décembre 2026 : OCDE, tableau C1.5, en ligne ; valeur exacte 22,629"],
+       ["Idem, moyenne de l'OCDE", "21,3 % du PIB par habitant", "idem ; valeur exacte 21,339 ; écart avec la France : 6,0 %, soit 2,1 fois moins qu'en part du PIB"],
+       ["Cotisation retraite comptée par l'État pour un fonctionnaire civil", "74,28 % du salaire hors primes", "vérifié dans la source le 29 décembre 2026 : IPP, 2025, chapitre 3 ; taux de 2023 ; la vidéo dit 74 %"],
+       ["Dépense par élève gonflée par les retraites, à l'école", "9,37 % dans le premier degré, 9,54 % dans le second", "idem ; 6,53 % dans le supérieur ; la vidéo dit 9,5 %"],
+       ["Dépense publique par élève, France, retraites corrigées", "20,5 % du PIB par habitant", "calcul de Marine de Talancé, refait le 29 décembre 2026 : voir « Dans les coulisses » ; valeur exacte 20,46 ; seule la France est corrigée"],
+     ]),
+     [("Écriture du script", "Marine de Talancé", "fait"), ("Tournage et montage", "comité", "fait"),
+      ("Accord de la chercheuse sur la version montée", "Marine de Talancé", "en cours")])

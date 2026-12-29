@@ -62,8 +62,8 @@ V = [
       x="On ne mesure jamais la corruption en entier, mais on en mesure des traces : des avis, des pots-de-vin déclarés, de l'argent qui n'arrive pas, des routes qui coûtent moins que prévu."),
  dict(t="Pourquoi la corruption varie-t-elle d'un pays à l'autre ?", th="corruption", ep=3, date="2027-01-01", a="AR", page="pourquoi-la-corruption-varie.html",
       x="La richesse compte, mais pas seulement : à revenu égal, les écarts restent grands. L'État de droit, l'éducation ou une démocratie ancienne reviennent souvent, mais ce sont surtout des corrélations."),
- dict(t="Les dépenses d'éducation en France", th="education", date="2027-01-03", a="MT",
-      x="Combien la France dépense pour l'école, et ce que la recherche en dit."),
+ dict(t="La France dépense-t-elle plus que les autres pays pour l'école ?", th="education", date="2027-01-03", a="MT", page="depenses-d-education.html",
+      x="En part du PIB, un peu plus que la moyenne de l'OCDE ; par élève, à peine plus ; et un peu moins une fois corrigée la façon de compter les retraites des fonctionnaires."),
  # calendrier voté à la réunion du 14 décembre 2026 (reunions/2026-12-14-reunion-4)
  dict(t="Avoir un enfant, ça change votre salaire ?", th="inegalites", date="2026-12-17", a="MT", page="penalite-de-l-enfant.html",
       x="Après une naissance, le salaire des mères décroche et celui des pères ne bouge pas : c'est la pénalité de l'enfant, mesurée en France et dans 134 pays."),
