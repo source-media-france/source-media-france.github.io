@@ -1768,9 +1768,9 @@ apd_resultats = '''<div class="tuiles">
 
 page("aide-au-developpement-est-elle-inefficace.html", "L'aide au développement est-elle inefficace ?",
      "Ce n'est pas ce que disent les études récentes : en moyenne, les projets d'aide comptent pour les populations locales. Trois périodes de recherche, expliquées en images, avec les sources de la vidéo de Marin Ferry.",
-     "Aide au développement · épisode 2 · à paraître le mardi 29 décembre",
+     "Aide au développement · épisode 2 · sortie le mardi 29 décembre",
      "",
-     "à paraître le mardi 29 décembre 2026",
+     "sortie le mardi 29 décembre 2026",
      [("La question", "L'aide publique au développement est accusée d'être inutile. Ces accusations sont-elles fondées ?"),
       ("La réponse", "Ce n'est pas ce que disent les études récentes. Depuis une dizaine d'années, des données localisées projet par projet montrent qu'en moyenne l'aide réduit la mortalité infantile et la dénutrition, améliore l'accès à l'éducation et favorise l'activité des entreprises proches des projets."),
       ("Résumé", "« Dépenses inutiles », « gaspillage » : l'aide publique au développement est très fortement remise en cause depuis près d'un an. Or son efficacité est un des thèmes les plus étudiés en économie du développement. Ces travaux s'analysent en trois périodes. Des années 1970 au début des années 2000, la recherche étudie l'effet de l'aide sur la croissance, sans parvenir à un consensus : selon les études, l'effet est nul ou positif. Des années 2000 au milieu des années 2010, avec de meilleures données et de meilleures méthodes, les études trouvent des effets positifs, mais sous conditions : des pays mieux gouvernés, des pays plus vulnérables, des donateurs qui se coordonnent. Depuis dix ans, on dispose de données localisées pour chaque projet : en moyenne, l'aide réduit la mortalité infantile et la dénutrition, améliore l'accès à l'éducation, réduit les inégalités d'accès aux services publics et favorise l'activité des entreprises. Réduire l'aide est donc un choix politique : l'argument de son inefficacité ne correspond pas à ce que disent les études récentes."),

@@ -112,6 +112,7 @@ YT = {
     "loyer-et-violences": "kKqGJDX30u4",
     "points-ou-pourcentage": "oOZDuaOLS5s",
     "ce-graphique-dit-il-la-verite": "gDjnYvCfWDc",
+    "aide-au-developpement-est-elle-inefficace": "vPBfbGYudbM",
 }
 def en_ligne(v):
     """Une vidéo est « sortie » dès que son identifiant YouTube est dans YT."""
