@@ -106,4 +106,10 @@ LEG.update({
      "Série Aide au développement, épisode 2.", AVEC_MF,
      "Script relu et validé par Lisa Chauvet, professeure des universités (Université Paris 1 Panthéon-Sorbonne).",
      "Sources : Burnside et Dollar (2000), American Economic Review ; Guillaumont et Chauvet (2001), Journal of Development Studies ; Collier et Hoeffler (2004), European Economic Review ; Angeles et Neanidis (2009), Journal of Development Economics ; Djankov, Montalvo et Reynal-Querol (2009), Journal of Comparative Economics ; Kotsadam et al. (2018), World Development."],
+ 'depenses-d-education.html': ["La France dépense-t-elle plus que les autres pour l'école ?",
+     "Ça dépend de la façon de compter. En part du PIB, un peu plus que la moyenne de l'OCDE : 4,4 % contre 3,9 %. Par élève, à peine plus : l'équivalent de 22,6 % de ce que produit un habitant, contre 21,3 %. Et une fois corrigée la façon dont la France compte les retraites de ses fonctionnaires, un peu moins : 20,5 %.",
+     "À garder en tête : le dernier chiffre est un calcul de Marine de Talancé, à partir des écarts mesurés par l'Institut des politiques publiques ; seule la France est corrigée. Et ces moyennes, du CP aux études supérieures, cachent de grandes différences selon les niveaux.",
+     AVEC_MT,
+     "Script relu par Moussa Kheddache, doctorant en économie de l'éducation (Université Gustave Eiffel).",
+     "Sources : Bagot, Dutey, de Fornel, Liogier et Rousseau (2026), Note d'information n° 26.42, DEPP ; OCDE (2026), Regards sur l'éducation 2026 ; Aubert, Pedrono, Tô et Tochev (2025), Perspectives budgétaires, chapitre 3, Institut des politiques publiques."],
 })

@@ -1993,7 +1993,7 @@ page("pourquoi-la-corruption-varie.html", "Pourquoi la corruption varie-t-elle d
       ("Accord du chercheur sur la version montée", "Andrea Rouchon", "en cours")])
 
 # =====================================================================================
-# 16. La France dépense-t-elle plus que les autres pays pour l'école ? (Marine, dépenses d'éducation 1)
+# 16. La France dépense-t-elle plus que les autres pour l'école ? (Marine, dépenses d'éducation 1)
 # Tout vient du dossier Marine (Depense_educ.docx, Dep_Educ1_coulisse.csv, Depeduc1_1 à 3.png, tableaux de l'OCDE,
 # note de la DEPP) et du montage Marine/montage/depeduc-v1. Chiffres vérifiés le 29 décembre 2026 dans la note de
 # la DEPP, le classeur de l'OCDE (tableaux C1.4 et C1.5) et le chapitre 3 de l'IPP.
@@ -2027,15 +2027,16 @@ cotisation_de = svg("v3", "Pour un salaire hors primes de 100, l'État compte 74
     texte(40, 106, "cotisation retraite comptée par l'État", 15, anchor="start", gras=True) + f'<rect x="40" y="116" width="370" height="34" fill="{JAUNE}" stroke="{ENCRE}" stroke-width="1.5"/>' + texte(422, 139, "74", 16, anchor="start", gras=True) +
     texte(40, 184, "cotisation recalculée par l'IPP, avec une démographie moyenne", 15, anchor="start", cls="gris") + f'<rect x="40" y="194" width="173.5" height="34" fill="{PALE_DE}"/>' + texte(225, 217, "35", 16, anchor="start", cls="gris"))
 
-page("depenses-d-education.html", "La France dépense-t-elle plus que les autres pays pour l'école ?",
+page("depenses-d-education.html", "La France dépense-t-elle plus que les autres pour l'école ?",
      "En part du PIB, un peu plus que la moyenne de l'OCDE ; par élève, à peine plus ; et un peu moins une fois corrigée la façon de compter les retraites des fonctionnaires. Résumé, graphiques, calcul et sources de la vidéo de Marine de Talancé.",
-     "Éducation · bientôt",
+     "Éducation · à paraître le dimanche 3 janvier",
      "",
-     PRETE,
+     "à paraître le dimanche 3 janvier 2027",
      [("La question", "199 milliards d'euros pour l'éducation en 2025, dont près de 82 % d'argent public : la France dépense-t-elle plus d'argent public que les autres pays pour son école ?"),
       ("La réponse", "Ça dépend de la façon de compter. En part du PIB, un peu plus que la moyenne de l'OCDE : 4,4 % contre 3,9 %. Par élève, à peine plus : l'équivalent de 22,6 % de ce que produit un habitant, contre 21,3 %. Et une fois corrigée la façon dont la France compte les retraites de ses fonctionnaires, un peu moins : 20,5 %."),
       ("Résumé", "Pour comparer des pays très différents, on fait comme pour deux familles : on ne regarde pas combien elles dépensent dans l'absolu, mais combien par rapport à ce qu'elles gagnent. Pour un pays, c'est le PIB. En 2023, du CP aux études supérieures, la dépense publique d'éducation représente 4,4 % du PIB en France, contre 3,9 % en moyenne dans l'OCDE. Mais tous les pays n'ont pas autant de jeunes à scolariser : par élève, l'écart est deux fois plus petit. Reste les retraites : pour chaque enseignant, l'État compte une cotisation de 74 % du salaire hors primes, qui paie aussi les pensions des fonctionnaires déjà retraités. L'école paraît donc plus chère qu'elle ne l'est. Une fois cette cotisation corrigée, la France passe un peu sous la moyenne de l'OCDE."),
       ("Avec", MT),
+      ("Relecture scientifique", 'Script relu et validé par <a class="chercheur" href="https://www.linkedin.com/in/moussa-kheddache-18a82322b/">Moussa Kheddache</a>, doctorant en économie de l\'éducation, Université Gustave Eiffel'),
       ("Sources principales", f'<span class="crochet long"><a href="{DEPP_2642}">DEPP, Note d\'information n° 26.42, 2026</a></span> <span class="crochet long"><a href="{OCDE_RSE26}">OCDE, Regards sur l\'éducation 2026</a></span> <span class="crochet long"><a href="{IPP_CAS}">Aubert, Pedrono, Tô et Tochev, IPP, 2025</a></span>'),
       ("La limite", "Le dernier chiffre, 20,5 %, n'est pas un chiffre publié : c'est un calcul de Marine de Talancé, à partir des écarts mesurés par l'IPP. Seule la France est corrigée. Et ces moyennes, du CP aux études supérieures, cachent de grandes différences selon les niveaux."),
       ("Thème", '<a href="education.html">Éducation</a>')],
@@ -2111,5 +2112,5 @@ page("depenses-d-education.html", "La France dépense-t-elle plus que les autres
        ["Dépense par élève gonflée par les retraites, à l'école", "9,37 % dans le premier degré, 9,54 % dans le second", "idem ; 6,53 % dans le supérieur ; la vidéo dit 9,5 %"],
        ["Dépense publique par élève, France, retraites corrigées", "20,5 % du PIB par habitant", "calcul de Marine de Talancé, refait le 29 décembre 2026 : voir « Dans les coulisses » ; valeur exacte 20,46 ; seule la France est corrigée"],
      ]),
-     [("Écriture du script", "Marine de Talancé", "fait"), ("Tournage et montage", "comité", "fait"),
-      ("Accord de la chercheuse sur la version montée", "Marine de Talancé", "en cours")])
+     [("Écriture du script", "Marine de Talancé", "fait"), ("Relecture scientifique", "Moussa Kheddache", "fait"), ("Tournage et montage", "comité", "fait"),
+      ("Accord de la chercheuse sur la version montée", "Marine de Talancé", "fait")])

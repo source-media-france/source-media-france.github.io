@@ -62,7 +62,7 @@ V = [
       x="On ne mesure jamais la corruption en entier, mais on en mesure des traces : des avis, des pots-de-vin déclarés, de l'argent qui n'arrive pas, des routes qui coûtent moins que prévu."),
  dict(t="Pourquoi la corruption varie-t-elle d'un pays à l'autre ?", th="corruption", ep=3, date="2027-01-01", a="AR", page="pourquoi-la-corruption-varie.html",
       x="La richesse compte, mais pas seulement : à revenu égal, les écarts restent grands. L'État de droit, l'éducation ou une démocratie ancienne reviennent souvent, mais ce sont surtout des corrélations."),
- dict(t="La France dépense-t-elle plus que les autres pays pour l'école ?", th="education", date="2027-01-03", a="MT", page="depenses-d-education.html",
+ dict(t="La France dépense-t-elle plus que les autres pour l'école ?", th="education", date="2027-01-03", a="MT", page="depenses-d-education.html",
       x="En part du PIB, un peu plus que la moyenne de l'OCDE ; par élève, à peine plus ; et un peu moins une fois corrigée la façon de compter les retraites des fonctionnaires."),
  # calendrier voté à la réunion du 14 décembre 2026 (reunions/2026-12-14-reunion-4)
  dict(t="Avoir un enfant, ça change votre salaire ?", th="inegalites", date="2026-12-17", a="MT", page="penalite-de-l-enfant.html",
@@ -541,6 +541,9 @@ CONTRIB = [
     # ajouté le 21 décembre 2026 à la demande d'Hanna : relecteur de la vidéo de Marine sur la pénalité de l'enfant
     dict(nom="Emmanuel Valat", titre="Maître de conférences en économie", etab="Université Gustave Eiffel, laboratoire ERUDITE", liens=[("Site", "https://sites.google.com/site/emmanuelvalat/")],
          relu=["penalite-de-l-enfant.html"]),
+    # ajouté le 31 décembre 2026 : relecteur de la vidéo de Marine sur les dépenses d'éducation (nom et profil donnés par Hanna le 30 décembre)
+    dict(nom="Moussa Kheddache", titre="Doctorant en économie de l'éducation", etab="Université Gustave Eiffel", liens=[("LinkedIn", "https://www.linkedin.com/in/moussa-kheddache-18a82322b/")],
+         relu=["depenses-d-education.html"]),
 ]
 VP = {v["page"]: v for v in V if v.get("page")}
 def video_contrib(page):
